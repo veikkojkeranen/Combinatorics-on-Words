@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enhanced Carpi Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+  :root{
+    --bg:#FBFBF8; --ink:#1D2230; --ink-soft:#505769; --ink-faint:#80869A; --rule:#D9DBD2;
+    --accent:#2F4F8A; --panel:#F1F2EC; --fig:#FFFFFF; --hl:#7A5FC8; --node:#9AA0B2;
+    --try-bg:#EFEAFB; --try-edge:#C9BDF0; --try-ink:#5B3FB0;
+    /* letter colours of the 2005 note: a pink, b green, c dark yellow, d blue */
+    --la:#E23CC4; --lb:#2DB52D; --lc:#C9A000; --ld:#1F6FE0;
+    --fa:#F06BD8; --fb:#4CD24C; --fc:#F2CC1C; --fd:#3D8BF2;
+    --gray:#A3A7B3; --ok:#2E8B57; --bad:#C0392B; --und:#D98E04;
+    --sq:rgba(122,95,200,.20);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#15171E; --ink:#E7E8E2; --ink-soft:#B0B5C4; --ink-faint:#7C8296; --rule:#33374A;
+      --accent:#8FAAE6; --panel:#1E212B; --fig:#1A1D26; --hl:#C9B8FF; --node:#5A6075; --try-bg:#2A2440; --try-edge:#4D4180; --try-ink:#D9CCFF;
+      --la:#F27BDD; --lb:#5ED65E; --lc:#F0CB33; --ld:#66A6FF;
+      --fa:#D044B8; --fb:#2E9E2E; --fc:#C7A111; --fd:#2B6FCF;
+      --gray:#6B7080; --ok:#5CC98A; --bad:#F07060; --und:#F2B13C; --sq:rgba(201,184,255,.22);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#15171E; --ink:#E7E8E2; --ink-soft:#B0B5C4; --ink-faint:#7C8296; --rule:#33374A;
+    --accent:#8FAAE6; --panel:#1E212B; --fig:#1A1D26; --hl:#C9B8FF; --node:#5A6075; --try-bg:#2A2440; --try-edge:#4D4180; --try-ink:#D9CCFF;
+    --la:#F27BDD; --lb:#5ED65E; --lc:#F0CB33; --ld:#66A6FF;
+    --fa:#D044B8; --fb:#2E9E2E; --fc:#C7A111; --fd:#2B6FCF;
+    --gray:#6B7080; --ok:#5CC98A; --bad:#F07060; --und:#F2B13C; --sq:rgba(201,184,255,.22);
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"STIX Two Text",Cambria,"Times New Roman",serif; font-size:18px; line-height:1.6; }
+  .page{ max-width:1180px; margin:0 auto; padding:56px 16px 90px; }
+  header{ margin-bottom:28px; }
+  h1{ font-weight:600; font-size:clamp(1.75rem,4.4vw,2.35rem); line-height:1.14; margin:0 0 20px; text-wrap:balance; }
+  h1 .sub{ display:block; font-weight:400; font-style:italic; color:var(--ink-soft); font-size:0.72em; margin-top:8px; }
+  .byline{ font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; font-size:13px; color:var(--ink-soft);
+           display:flex; gap:14px; flex-wrap:wrap; padding-top:16px; border-top:1px solid var(--rule); }
+  .byline b{ color:var(--ink); }
+  h2{ font-size:0.82rem; font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; font-weight:600; letter-spacing:0.1em;
+      text-transform:uppercase; color:var(--accent); margin:56px 0 14px; }
+  h3{ font-size:1.02rem; font-weight:600; margin:22px 0 6px; }
+  p{ max-width:820px; margin:0 0 1em; }
+  a{ color:var(--accent); }
+  code, .m{ font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; font-size:0.86em; }
+  .w{ font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; font-weight:700; }
+  .a{ color:var(--la); } .b{ color:var(--lb); } .c{ color:var(--lc); } .d{ color:var(--ld); }
+  .A,.B,.C,.D{ font-family:"STIX Two Text",serif; font-style:italic; font-weight:700; }
+  .A{ color:var(--la); } .B{ color:var(--lb); } .C{ color:var(--lc); } .D{ color:var(--ld); }
+  .ui{ font-family:system-ui,sans-serif; font-size:14px; color:var(--ink-soft); }
+  .bar{ display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin:8px 0; }
+  .seg{ display:inline-flex; gap:4px; flex-wrap:wrap; }
+  .seg button{ font-family:system-ui,sans-serif; font-size:13.5px; color:var(--ink); background:transparent; border:1px solid var(--rule); border-radius:4px; padding:2px 9px; cursor:pointer; }
+  .seg button:hover{ border-color:var(--ink-faint); }
+  .seg button.on{ background:var(--panel); border-color:var(--ink-soft); box-shadow:inset 0 0 0 1px var(--ink-soft); }
+  .frame{ background:var(--fig); border:1px solid var(--rule); border-radius:6px; padding:8px; }
+  .scroll{ overflow-x:auto; }
+  .cols{ display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:22px; margin-top:12px; }
+  @media (max-width:860px){ .cols{ grid-template-columns:1fr; } }
+  .box{ border:1px solid var(--rule); border-radius:6px; padding:10px 12px; background:var(--fig); min-width:0; }
+  .box h3{ margin-top:0; }
+  .list{ max-height:520px; overflow-y:auto; border-top:1px solid var(--rule); margin-top:8px; padding-top:6px; }
+  .list button{ display:flex; gap:8px; align-items:baseline; width:100%; text-align:left; font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--ink); background:transparent; border:0; border-bottom:1px dotted var(--rule); padding:3px 4px; cursor:pointer; }
+  .list button:hover{ background:var(--panel); }
+  .list button.on{ background:var(--panel); box-shadow:inset 3px 0 0 var(--hl); }
+  .list .tag{ font-size:11px; padding:0 5px; border-radius:3px; border:1px solid var(--rule); color:var(--ink-soft); }
+  .list .st-dangerous{ color:var(--bad); border-color:var(--bad); }
+  .list .st-undecided{ color:var(--und); border-color:var(--und); }
+  .list .st-trivial{ color:var(--ok); border-color:var(--ok); }
+  .muted{ color:var(--ink-faint); }
+  .try{ display:inline-block; font-family:system-ui,sans-serif; font-size:14px; font-weight:600; color:var(--try-ink); background:var(--try-bg); border:1px solid var(--try-edge); border-radius:999px; padding:3px 12px; margin:8px 0 2px; }
+  .try::before{ content:"▸ "; }
+  .readout{ font-family:"JetBrains Mono",monospace; font-size:12.5px; color:var(--ink-soft); margin:6px 2px 0; overflow-wrap:anywhere; }
+  ul, ol{ max-width:820px; padding-left:1.4em; } li{ margin:5px 0; }
+  figure{ margin:18px 0; max-width:1000px; } figcaption{ font-size:15px; color:var(--ink-soft); margin-top:8px; max-width:820px; }
+  .eq{ font-family:"JetBrains Mono",monospace; font-size:14.5px; background:var(--panel); border-radius:4px; padding:6px 10px; margin:8px 0 14px; max-width:820px; overflow-x:auto; white-space:pre; line-height:1.55; }
+  table.t{ border-collapse:collapse; font-size:15px; margin:8px 0 14px; }
+  table.t td, table.t th{ border-bottom:1px solid var(--rule); padding:3px 10px; text-align:left; vertical-align:top; }
+  table.t th{ font-family:system-ui,sans-serif; font-size:13px; color:var(--ink-soft); font-weight:600; }
+  table.t td.n{ text-align:right; font-family:"JetBrains Mono",monospace; font-size:13.5px; }
+  .tw{ overflow-x:auto; max-width:100%; }
+  .key{ border-left:3px solid var(--hl); background:var(--panel); border-radius:0 6px 6px 0; padding:10px 16px; margin:18px 0; max-width:860px; }
+  .key ol{ margin:4px 0; }
+  .thm{ border:1px solid var(--rule); border-radius:6px; padding:10px 14px; margin:14px 0; max-width:820px; background:var(--fig); }
+  .thm b.h{ font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-right:6px; }
+  ol.refs{ font-size:15px; color:var(--ink-soft); } ol.refs li{ overflow-wrap:anywhere; }
+  footer{ margin-top:60px; font-size:14px; color:var(--ink-soft); border-top:1px solid var(--rule); padding-top:12px; }
+  svg text{ font-family:"JetBrains Mono",monospace; }
+  .frame svg, #dshort svg{ max-width:100%; height:auto; display:block; }
+  .nw{ white-space:nowrap; }
+  .frame + .frame{ margin-top:8px; }
+  .exlab{ font-family:system-ui,sans-serif; font-size:13px; font-weight:600; color:var(--accent); margin:0 2px 2px; }
+  .frame .seg{ margin:6px 2px 2px; }
+  .legend{ display:flex; flex-wrap:wrap; gap:6px 16px; font-family:system-ui,sans-serif; font-size:13px; color:var(--ink-soft); margin:6px 0; }
+  .legend i{ display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>An enhanced Carpi test
+    <span class="sub">Where long abelian squares hide in short image words: cut triples, letter patterns and a realizability reduction for abelian square-free morphisms over four letters</span></h1>
+  <div class="byline"><b>V. Keränen</b><span>Working notes, 21 November 2026</span><span>Continuing preliminary observations of 28 July 2005</span><span>Drawn with Claude Code</span></div>
+</header>
+
+<p>In July 2005, the author wrote down some preliminary observations under the title <i>Enhanced Carpi's test for morphisms</i> [1], a Mathematica notebook whose drawings were all made with Mathematica. The claim was that the global structure of a long abelian square in an image word <i>h</i>(<i>w</i>) can be hidden in, or be visible from, factors of short image words: one or two blocks may be enough, where Carpi's test of 1993 [2] looks at three blocks at a time (condition (iii) of Proposition 1 in section 2). The note worked through examples: a factor <i>u</i><sub>1</sub><i>u</i><sub>2</sub> inside <span class="C">C</span><span class="D">D</span> or inside <span class="A">A</span>, a harmless case <span class="D">D</span><span class="D">D</span><span class="C">C</span>, and the twins of <i>g</i><sub>98</sub> inside <span class="A">A</span><span class="D">D</span><span class="A">A</span>, which could not be reduced to fewer than three blocks. It ended with a task: formalise the equivalence of Carpi's prefix condition and the approach of checking differences of short factors inside blocks.</p>
+<p>This page does that for endomorphisms of four letters, and checks the result by computer on <i>g</i><sub>85</sub>, <i>g</i><sub>98</sub>, <i>g</i><sub>109</sub> and some families of candidate morphisms. All the computations can be repeated with the Python scripts listed in section 8.</p>
+
+<div class="key">
+<b>Main observations</b>
+<ol>
+  <li><b>One picture covers all cases.</b> Every abelian square of <i>g</i>(<i>w</i>) that crosses at least two block boundaries is fixed by three cuts, in blocks of the letters <i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>. Whether the cuts can be seen in one block, two blocks or only three depends on the <b>letter pattern</b> of (<i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>): <i>XXX</i> needs one block, <i>XXY</i> and <i>XYY</i> need two adjacent blocks, <i>XYX</i> needs three blocks of two letters (the <span class="A">A</span><span class="D">D</span><span class="A">A</span> of <i>g</i><sub>98</sub>), and <i>XYZ</i> needs three letters (section 3).</li>
+  <li><b>The morphism and the language separate.</b> Each cut triple gives a class (<i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>; <i>κ</i>) with <i>κ</i> ∈ ℤ⁴. The morphism is not a2f exactly when some class is <b>realizable</b>, which means that some a2f word <i>x</i><sub>0</sub><i>u</i><i>x</i><sub>1</sub><i>v</i><i>x</i><sub>2</sub> has ψ(<i>u</i>) − ψ(<i>v</i>)&nbsp;= <i>κ</i>. Realizability depends on the a2f language only, not on the morphism (section 4).</li>
+  <li><b>Carpi's eight forms seem to be all of the harmless cases.</b> Carpi's condition (iii) lists eight vectors <i>κ</i> for each letter triple. None of them is realizable. Every other class with ‖<i>κ</i>‖<sub>1</sub> ≤ 6 (the sum of the absolute values of the four coordinates of <i>κ</i>) is realized by an a2f word of length at most 23. This supports the conjecture of [3] that Carpi's sufficient conditions are also necessary over four letters.</li>
+  <li><b>The morphisms <i>g</i><sub>85</sub> and <i>g</i><sub>109</sub> pass, and <i>g</i><sub>98</sub> fails in exactly one way.</b> For <i>g</i><sub>85</sub> and <i>g</i><sub>109,1</sub> every integral cut triple is one of Carpi's harmless forms. The morphism <i>g</i><sub>98</sub> has exactly one dangerous class up to symmetry: the <i>XYX</i> twins inside <span class="A">A</span><span class="D">D</span><span class="A">A</span> of 2005, with the 7-letter witness <span class="w">acadbca</span> (section 5).</li>
+  <li><b>In the test families, one or two blocks were always enough.</b> Of the 339 one-letter mutants of <i>g</i><sub>85</sub>, 338 already have an abelian square inside one block and one inside a pair of blocks. Among 16 384 variants of the <i>g</i><sub>109</sub> pattern, exactly the 12 published ones pass condition (i), and all 12 pass the full test. All the others fail inside one block or one pair. A candidate that passes (i) but still fails, like <i>g</i><sub>98</sub>, did not occur (section 6).</li>
+</ol>
+</div>
+
+<h2>1 · Blocks and colours</h2>
+<p>We work with endomorphisms <i>g</i> of {<span class="w a">a</span>, <span class="w b">b</span>, <span class="w c">c</span>, <span class="w d">d</span>}*. As in the 2005 note, the image words of the letters are called <b>blocks</b> and written with capitals, <span class="A">A</span>&nbsp;= <i>g</i>(<span class="w a">a</span>), <span class="B">B</span>&nbsp;= <i>g</i>(<span class="w b">b</span>), <span class="C">C</span>&nbsp;= <i>g</i>(<span class="w c">c</span>), <span class="D">D</span>&nbsp;= <i>g</i>(<span class="w d">d</span>), and drawn with the same colours: pink, green, dark yellow and blue. The Parikh vector of a word <i>w</i> is ψ(<i>w</i>)&nbsp;= (#a, #b, #c, #d) ∈ ℤ⁴. The block vectors ψ(<span class="A">A</span>), …, ψ(<span class="D">D</span>) are the rows of a 4 × 4 matrix <i>M</i>. They are assumed to be linearly independent (Carpi's condition (ii)); this holds for every morphism on this page. The lattice they generate is <i>G</i>&nbsp;= ℤψ(<span class="A">A</span>) + … + ℤψ(<span class="D">D</span>).</p>
+<figure>
+  <div class="frame scroll" id="fig1"></div>
+  <figcaption>The four blocks of <i>g</i><sub>85</sub>, drawn letter by letter; every cell is one letter. The morphism <i>g</i><sub>85</sub> is <b>cyclic</b>: <span class="B">B</span>, <span class="C">C</span> and <span class="D">D</span> come from <span class="A">A</span> by the letter shift a→b→c→d→a, so the four stripes are the same pattern in four colourings.</figcaption>
+</figure>
+
+<h2>2 · Carpi's test as cut triples</h2>
+<p>The starting point is Carpi's sufficient condition [2], in the form restated in [3] for abelian squares (the case <i>n</i>&nbsp;=&nbsp;2), together with its reformulation in [3] for substitutions.</p>
+<div class="thm"><b class="h">Proposition 1</b> (Carpi [2]; [3, Proposition 1] with <i>n</i>&nbsp;=&nbsp;2). Let <i>h</i> : Σ* → Δ* be a morphism, and let <i>G</i><sub><i>h</i></sub> be the subgroup of ℤ<sup>Δ</sup> generated by ψ(<i>h</i>(Σ)). Then <i>h</i> is a2f provided that
+<ol style="margin:4px 0;list-style:lower-roman">
+<li><i>h</i>(<i>w</i>) is a2f for every a2f word <i>w</i> ∈ Σ* of length 2;</li>
+<li><i>h</i> is commutatively injective, that is, the set ψ(<i>h</i>(Σ)) is linearly independent;</li>
+<li>for all letters <i>a</i><sub>0</sub>, <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub> ∈ Σ and proper prefixes <i>p</i><sub><i>i</i></sub> ∈ PREF(<i>h</i>(<i>a</i><sub><i>i</i></sub>)) ∖ {<i>h</i>(<i>a</i><sub><i>i</i></sub>)} such that <span class="nw">ψ(<i>p</i><sub>0</sub>) − 2ψ(<i>p</i><sub>1</sub>) + ψ(<i>p</i><sub>2</sub>) ∈ <i>G</i><sub><i>h</i></sub></span>, there are integers δ<sub><i>i</i></sub> ∈ {0, 1} with <span class="nw">ψ(<i>p</i><sub>0</sub>) − 2ψ(<i>p</i><sub>1</sub>) + ψ(<i>p</i><sub>2</sub>)</span>&nbsp;= <span class="nw">δ<sub>0</sub>ψ(<i>h</i>(<i>a</i><sub>0</sub>)) − 2δ<sub>1</sub>ψ(<i>h</i>(<i>a</i><sub>1</sub>)) + δ<sub>2</sub>ψ(<i>h</i>(<i>a</i><sub>2</sub>))</span>.</li>
+</ol>
+If Card(Σ) ≥ 6, then an a2f morphism always satisfies (i)–(iii).</div>
+<div class="thm"><b class="h">Proposition 2</b> ([3]). Let σ : Σ* → Δ* be a commutatively functional substitution, that is, all image words of a letter have the same Parikh vector, and let <i>G</i><sub>σ</sub> be the subgroup of ℤ<sup>Δ</sup> generated by ψ({σ(<i>x</i>) | <i>x</i> ∈ Σ}). Then σ is a2f provided that
+<ol style="margin:4px 0;list-style:lower-roman">
+<li>σ(<i>w</i>) is an a2f set for every a2f word <i>w</i> ∈ Σ* of length 2;</li>
+<li>σ is commutatively injective, that is, the set ψ({σ(<i>x</i>) | <i>x</i> ∈ Σ}) is linearly independent;</li>
+<li>for all letters <i>a</i><sub>0</sub>, <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub> ∈ Σ and prefixes <i>p</i><sub><i>i</i></sub> ∈ PREF(σ(<i>a</i><sub><i>i</i></sub>)) such that <span class="nw">ψ(<i>p</i><sub>0</sub>) − 2ψ(<i>p</i><sub>1</sub>) + ψ(<i>p</i><sub>2</sub>) ∈ <i>G</i><sub>σ</sub></span>, there are integers δ<sub><i>i</i></sub> ∈ {0, 1} with <span class="nw">ψ(<i>p</i><sub>0</sub>) − 2ψ(<i>p</i><sub>1</sub>) + ψ(<i>p</i><sub>2</sub>)</span>&nbsp;= <span class="nw">δ<sub>0</sub>ψ(<i>X</i><sub>0</sub>) − 2δ<sub>1</sub>ψ(<i>X</i><sub>1</sub>) + δ<sub>2</sub>ψ(<i>X</i><sub>2</sub>)</span>, where ψ(<i>X</i><sub><i>i</i></sub>) is the unique element of ψ(σ(<i>a</i><sub><i>i</i></sub>)).</li>
+</ol></div>
+<p>In [3], Proposition 1 is applied to the twelve endomorphisms <i>g</i><sub>109,<i>i</i></sub> and their combinations, and Proposition 2 completes the proof that the substitution σ<sub>109</sub> is a2f. On this page <i>h</i>&nbsp;= <i>g</i> is an endomorphism of Σ&nbsp;= Δ&nbsp;= {<span class="w a">a</span>, <span class="w b">b</span>, <span class="w c">c</span>, <span class="w d">d</span>}, and (i)–(iii) of Proposition 1 are called <b>Carpi's conditions</b>. For a commutatively functional substitution, everything below works in the same way, with the blocks <i>X</i><sub>0</sub>, <i>X</i><sub>1</sub>, <i>X</i><sub>2</sub> running through all choices of image words, as in Proposition 2. The rest of this section reads condition (iii) geometrically.</p>
+<p>Let <i>uv</i> be an abelian square in <i>g</i>(<i>w</i>), where <i>w</i> is a2f. Suppose that <i>uv</i> does not lie inside the image of two consecutive letters; those abelian squares are excluded by Carpi's condition (i), that every <i>g</i>(<i>xy</i>) with letters <i>x</i> ≠ <i>y</i> is a2f. Then the start of <i>u</i>, the border between <i>u</i> and <i>v</i>, and the end of <i>v</i> lie in three different blocks <i>X</i><sub>0</sub>, <i>X</i><sub>1</sub>, <i>X</i><sub>2</sub>, where <i>X</i><sub><i>i</i></sub>&nbsp;= <i>g</i>(<i>x</i><sub><i>i</i></sub>), and</p>
+<p style="text-align:center"><i>w</i>&nbsp;= … <i>x</i><sub>0</sub> <i>u</i>′ <i>x</i><sub>1</sub> <i>v</i>′ <i>x</i><sub>2</sub> …,&nbsp;&nbsp; <i>U</i>&nbsp;= <i>g</i>(<i>u</i>′),&nbsp; <i>V</i>&nbsp;= <i>g</i>(<i>v</i>′).</p>
+<p>Cut each block at the place where the abelian square starts, turns or ends: <i>X</i><sub><i>i</i></sub>&nbsp;= <i>p</i><sub><i>i</i></sub><i>s</i><sub><i>i</i></sub>, where <i>s</i><sub><i>i</i></sub> is not empty. The offset <i>o</i><sub><i>i</i></sub>&nbsp;= |<i>p</i><sub><i>i</i></sub>| is the position of the cut in the block. Then <i>u</i>&nbsp;= <i>s</i><sub>0</sub><i>U</i><i>p</i><sub>1</sub> and <i>v</i>&nbsp;= <i>s</i><sub>1</sub><i>V</i><i>p</i><sub>2</sub>, as in Fig. 1 of [3]:</p>
+<figure>
+  <div class="frame scroll" id="fig2"></div>
+  <figcaption>A cut triple. The abelian square is fixed by the three blocks <i>X</i><sub>0</sub>, <i>X</i><sub>1</sub>, <i>X</i><sub>2</sub> and by the three offsets; everything between them is the image <i>U</i> or <i>V</i> of a preimage word and enters only through its Parikh vector.</figcaption>
+</figure>
+<p>Comparing Parikh vectors exactly as in [3]:</p>
+<div class="eq">Δ  = ψ(p0) − 2ψ(p1) + ψ(p2)                      (Carpi's second difference)
+τ  = ψ(s1 p2) − ψ(s0 p1) = ψ(X1) − ψ(X0) + Δ
+uv is an abelian square   ⇔   ψ(U) − ψ(V) = τ.</div>
+<p>Here τ is the difference that the two halves must balance. Since <i>U</i> and <i>V</i> are images, <span class="nw">ψ(<i>U</i>) − ψ(<i>V</i>)&nbsp;= (ψ(<i>u</i>′) − ψ(<i>v</i>′))·<i>M</i></span>. So an abelian square needs τ ∈ <i>G</i>, that is Δ ∈ <i>G</i>, and then</p>
+<div class="eq">κ = τ·M⁻¹ ∈ ℤ⁴   and   ψ(u′) − ψ(v′) = κ.</div>
+<p>The cut triple is <b>integral</b> when <i>κ</i> is an integer vector. We write its <b>class</b> as (<i>x</i><sub>0</sub><i>x</i><sub>1</sub><i>x</i><sub>2</sub>; <i>κ</i>). For a given morphism there are 4³ · |<span class="A">A</span>|³ cut triples; for <i>g</i><sub>85</sub> that is 39 million, of which only 1420 are integral.</p>
+<p>To measure how large a class is, write κ&nbsp;= (κ<sub>1</sub>, κ<sub>2</sub>, κ<sub>3</sub>, κ<sub>4</sub>), with coordinates in the order of the letters <span class="nw">a, b, c, d</span>, and use the norms</p>
+<div class="eq">‖κ‖₁ = |κ₁| + |κ₂| + |κ₃| + |κ₄|,     ‖κ‖∞ = max(|κ₁|, |κ₂|, |κ₃|, |κ₄|).</div>
+<p>For example, κ&nbsp;=&nbsp;(1,&nbsp;0,&nbsp;0,&nbsp;−1) has ‖κ‖<sub>1</sub>&nbsp;=&nbsp;2 and ‖κ‖<sub>∞</sub>&nbsp;=&nbsp;1. Because κ&nbsp;= ψ(<i>u</i>′) − ψ(<i>v</i>′), the norm ‖κ‖<sub>1</sub> counts the letter occurrences of <i>u</i>′ and <i>v</i>′ that are left over when equal letters on the two sides are paired off. So it is at least the length difference ||<i>u</i>′| − |<i>v</i>′||, and κ&nbsp;=&nbsp;0 would mean that <i>u</i>′<i>v</i>′ is itself an abelian square. A small norm means that the two sides of <i>x</i><sub>1</sub> in the preimage are nearly balanced. The 2005 note [1] mostly writes such differences in the opposite order, second half minus first half, as in ψ(<i>v</i>′) − ψ(<i>u</i>′); with that order every κ on this page changes its sign. Every Carpi form below has ‖κ‖<sub>1</sub> ≤ 3, and the classes that occur for <i>g</i><sub>85</sub>, <i>g</i><sub>98</sub> and <i>g</i><sub>109,1</sub> are just as small (section 4).</p>
+<h3>Carpi's harmless forms</h3>
+<p>Carpi's condition (iii) asks that whenever Δ ∈ <i>G</i>, Δ&nbsp;= δ<sub>0</sub>ψ(<i>X</i><sub>0</sub>) − 2δ<sub>1</sub>ψ(<i>X</i><sub>1</sub>) + δ<sub>2</sub>ψ(<i>X</i><sub>2</sub>) for some δ<sub><i>i</i></sub> ∈ {0, 1}. In terms of <i>κ</i>, with <i>e</i><sub><i>i</i></sub> the unit vector of the letter <i>x</i><sub><i>i</i></sub>, this says</p>
+<div class="eq">κ = (δ0 − 1)·e0 + (1 − 2δ1)·e1 + δ2·e2,     δ0, δ1, δ2 ∈ {0, 1}.</div>
+<p>Each of the eight forms says where an abelian square of the preimage word <i>x</i><sub>0</sub><i>u</i>′<i>x</i><sub>1</sub><i>v</i>′<i>x</i><sub>2</sub> is. The value of δ<sub>1</sub> tells whether <i>x</i><sub>1</sub> goes to the second half (δ<sub>1</sub>&nbsp;=&nbsp;0) or to the first half (δ<sub>1</sub>&nbsp;=&nbsp;1); δ<sub>0</sub>&nbsp;=&nbsp;0 puts <i>x</i><sub>0</sub> at the start of the first half; δ<sub>2</sub>&nbsp;=&nbsp;1 puts <i>x</i><sub>2</sub> at the end of the second half. So a class in Carpi's form can never come from an a2f preimage. It is <b>harmless</b>, whatever the morphism is.</p>
+<div class="tw"><table class="t" id="formtab"></table></div>
+<p>Example 2 of the 2005 note is exactly such a harmless case. The figure below follows its pictures step by step and shows why two blocks are enough to see that nothing can go wrong.</p>
+<figure>
+  <div class="frame scroll"><div class="exlab">Example 2 of [1] · a harmless case of DDC · pattern XXY</div><div id="ex2"></div></div>
+  <figcaption>The cut triple lies in the blocks <span class="D">D</span>, <span class="D">D</span>, <span class="C">C</span>, and its second difference is Carpi's form with δ<sub>0</sub>&nbsp;= δ<sub>1</sub>&nbsp;= δ<sub>2</sub>&nbsp;=&nbsp;1: ψ(<i>p</i><sub>2</sub>) − 2ψ(<i>p</i><sub>1</sub>) + ψ(<i>p</i><sub>0</sub>)&nbsp;= ψ(<span class="C">C</span>) − ψ(<span class="D">D</span>), so <span class="nw">κ&nbsp;=&nbsp;(0,&nbsp;0,&nbsp;1,&nbsp;−1)</span>. The four rows use four pairs of words, which are kept apart by their marks: <i>ũ</i>, <i>ṽ</i> in row 1 are the halves of a would-be abelian square that fails; <i>u</i>*, <i>v</i>* in row 2 are the halves of the shortest abelian square; <i>u</i>, <i>v</i> in row 3 are the halves of the general abelian square, as in section 2; and the primed words in row 4 are preimage words, as <i>u</i>′, <i>v</i>′ are in section 2. In row 1 the images <i>U</i> and <i>V</i> of section 2 are empty, and the halves <i>ũ</i>&nbsp;= <i>s</i><sub>0</sub><i>p</i><sub>1</sub> and <i>ṽ</i>&nbsp;= <i>s</i><sub>1</sub><i>p</i><sub>2</sub> differ by <span class="nw">ψ(<i>ṽ</i>) − ψ(<i>ũ</i>)&nbsp;= ψ(<span class="C">C</span>) − ψ(<span class="D">D</span>)</span>. The shortest repair in row 2 puts one <span class="C">C</span> into the first half and one <span class="D">D</span> into the second; this gives the abelian square <i>u</i>*<i>v</i>* with <i>u</i>*&nbsp;= <i>s</i><sub>0</sub><span class="C">C</span><i>p</i><sub>1</sub> and <i>v</i>*&nbsp;= <i>s</i><sub>1</sub><span class="D">D</span><i>p</i><sub>2</sub> in <i>g</i>(<span class="w">dcddc</span>), that is, the preimage words are <i>u</i>′&nbsp;= <span class="w c">c</span> and <i>v</i>′&nbsp;= <span class="w d">d</span>, and the preimage <span class="w">dcddc</span> is not a2f. In general (row 3) the blocks are separated by images <span class="nw"><i>U</i><sub>1</sub>&nbsp;= <i>g</i>(<i>u</i>′<sub>1</sub>)</span>, <span class="nw"><i>U</i><sub>2</sub>&nbsp;= <i>g</i>(<i>u</i>′<sub>2</sub>)</span>, <span class="nw"><i>V</i><sub>1</sub>&nbsp;= <i>g</i>(<i>v</i>′<sub>1</sub>)</span>, <span class="nw"><i>V</i><sub>2</sub>&nbsp;= <i>g</i>(<i>v</i>′<sub>2</sub>)</span>, and <i>uv</i> is an abelian square exactly when <span class="nw">ψ(<i>U</i><sub>1</sub><i>U</i><sub>2</sub>)&nbsp;= ψ(<i>V</i><sub>1</sub><i>V</i><sub>2</sub>)</span>. Since <i>M</i> is invertible, this means <span class="nw">ψ(<i>u</i>′<sub>1</sub><i>u</i>′<sub>2</sub>)&nbsp;= ψ(<i>v</i>′<sub>1</sub><i>v</i>′<sub>2</sub>)</span>, so the preimage (row 4), with <span class="nw"><i>u</i>′&nbsp;= <i>u</i>′<sub>1</sub><span class="w c">c</span><i>u</i>′<sub>2</sub></span> and <span class="nw"><i>v</i>′&nbsp;= <i>v</i>′<sub>1</sub><span class="w d">d</span><i>v</i>′<sub>2</sub></span>, always contains the abelian square <span class="nw"><i>u</i>′<sub>1</sub><span class="w c">c</span><i>u</i>′<sub>2</sub><span class="w d">d</span> · <i>v</i>′<sub>1</sub><span class="w d">d</span><i>v</i>′<sub>2</sub><span class="w c">c</span></span>. So no a2f word realizes this class, whatever the blocks are.</figcaption>
+</figure>
+
+<h2>3 · Letter patterns: one, two or three blocks</h2>
+<p>The second difference Δ depends on the offsets and on the letters <i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>. When some of these letters are equal, the second difference becomes a difference of factors of one block, or of two adjacent blocks. This is the precise form of the 2005 observation. There are five letter patterns:</p>
+<figure>
+  <div class="frame scroll" id="fig3"></div>
+  <figcaption>The five letter patterns, drawn in the colours of <i>g</i><sub>98</sub>. The three cuts are the marks 0, 1, 2. Each row shows the shortest piece of image word in which Δ can be read off. The grey braces are the two factors <i>u</i><sub>1</sub>, <i>u</i><sub>2</sub> of the 2005 note.</figcaption>
+</figure>
+<ul>
+  <li><b><i>XXX</i>, one block.</b> If <i>o</i><sub>0</sub> ≤ <i>o</i><sub>1</sub> ≤ <i>o</i><sub>2</sub>, then <i>u</i><sub>1</sub>&nbsp;= <i>X</i>[<i>o</i><sub>0</sub>, <i>o</i><sub>1</sub>) and <i>u</i><sub>2</sub>&nbsp;= <i>X</i>[<i>o</i><sub>1</sub>, <i>o</i><sub>2</sub>) are adjacent factors of <i>X</i>, and <span class="nw">Δ&nbsp;= ψ(<i>u</i><sub>2</sub>) − ψ(<i>u</i><sub>1</sub>)</span>. This is Example 3 of [1]. The reversed order <i>o</i><sub>2</sub> ≤ <i>o</i><sub>1</sub> ≤ <i>o</i><sub>0</sub> gives the same Δ and the same class: these are the <b>twins</b> <i>s</i><sub><i>A</i></sub><span class="A">A</span><i>p</i><sub><i>A</i></sub> and <i>u</i><sub>1</sub><i>u</i><sub>2</sub> of [1], with total length 2|<i>X</i>|. If <i>o</i><sub>1</sub> is outside [<i>o</i><sub>0</sub>, <i>o</i><sub>2</sub>], then <span class="nw">Δ&nbsp;= −ψ(<i>u</i><sub>1</sub>) − 2ψ(<i>u</i><sub>2</sub>)</span> for two adjacent factors, which is Example 4 of [1].</li>
+</ul>
+<p>Examples 3 and 4 are the purest form of the 2005 claim: a structure of two adjacent factors inside <em>one</em> block already decides an abelian square that runs over nine blocks. In each figure the upper frame redraws the note's pictures, which were drawn with Mathematica, and the lower frame shows the same kind of situation in a real candidate morphism from section 6, with the actual letters. That candidate, <span class="nw">“<i>g</i><sub>85</sub> (<span class="w">cacd</span>→<span class="w">adba</span> at 3–6)”</span>, is <i>g</i><sub>85</sub> with the letters 3–6 of <i>g</i><sub>85</sub>(<span class="w a">a</span>) rewritten from <span class="w">cacd</span> to <span class="w">adba</span>: <span class="w">abcacdcb…</span> becomes <span class="w">abadbacb…</span>, and the other blocks are again its cyclic shifts.</p>
+<figure>
+  <div class="frame scroll"><div class="exlab">Example 3 of [1] · ψ(u₂) − ψ(u₁)&nbsp;= ψ(A) − ψ(B) inside A · pattern XXX</div><div id="ex3"></div></div>
+  <div class="frame scroll"><div class="exlab">The same kind of situation in the candidate <span class="nw">“<i>g</i><sub>85</sub> (<span class="w">cacd</span>→<span class="w">adba</span> at 3–6)”</span></div><div id="ex3r"></div></div>
+  <figcaption>Row 1 is the first picture of Example 3: two adjacent factors <i>u</i><sub>1</sub><i>u</i><sub>2</sub> of the single block <span class="A">A</span>. Row 2 shows what this one block forces. In <i>g</i>(<span class="w">acadacbda</span>)&nbsp;= <span class="A">A</span><span class="C">C</span><span class="A">A</span><span class="D">D</span><span class="A">A</span><span class="C">C</span><span class="B">B</span><span class="D">D</span><span class="A">A</span> the three cuts sit in three copies of <span class="A">A</span>: at the start of <i>s</i><sub>A</sub>, between <i>u</i><sub>1</sub> and <i>u</i><sub>2</sub>, and after <i>p</i><sub>A</sub>. Then ψ(<i>v</i>) − ψ(<i>u</i>)&nbsp;= ψ(<i>u</i><sub>2</sub>) − ψ(<i>u</i><sub>1</sub>) − (ψ(<span class="A">A</span>) − ψ(<span class="B">B</span>))&nbsp;=&nbsp;0, although <span class="w">acadacbda</span> is a2f. The inserted <span class="C">C</span> and <span class="D">D</span> only keep the preimage a2f. Everything else about the long abelian square is fixed by <i>u</i><sub>1</sub><i>u</i><sub>2</sub>. Its twin is <i>s</i><sub>A</sub><span class="A">A</span><i>p</i><sub>A</sub>, the cut triple with <i>o</i><sub>0</sub> and <i>o</i><sub>2</sub> swapped, and |<i>s</i><sub>A</sub><span class="A">A</span><i>p</i><sub>A</sub>| + |<i>u</i><sub>1</sub><i>u</i><sub>2</sub>|&nbsp;=&nbsp;2|<span class="A">A</span>|. In the lower frame the candidate has the class (<span class="w">aaa</span>; (0,&nbsp;1,&nbsp;0,&nbsp;−1)): two adjacent factors of length 32 with <span class="nw">ψ(<i>u</i><sub>2</sub>) − ψ(<i>u</i><sub>1</sub>)&nbsp;= ψ(<span class="B">B</span>) − ψ(<span class="D">D</span>)</span>, and the 5-letter a2f word <span class="w">abada</span> is already enough to produce the abelian square. In it the preimage words of section 2 are <i>u</i>′&nbsp;= <span class="w b">b</span> and <i>v</i>′&nbsp;= <span class="w d">d</span>, so ψ(<i>u</i>′) − ψ(<i>v</i>′)&nbsp;=&nbsp;(0,&nbsp;1,&nbsp;0,&nbsp;−1).</figcaption>
+</figure>
+<figure>
+  <div class="frame scroll"><div class="exlab">Example 4 of [1] · ψ(u₁) + 2ψ(u₂)&nbsp;= ψ(A) − ψ(B) inside A · pattern XXX, middle cut outside</div><div id="ex4"></div></div>
+  <div class="frame scroll"><div class="exlab">The same kind of situation in the candidate <span class="nw">“<i>g</i><sub>85</sub> (<span class="w">cacd</span>→<span class="w">adba</span> at 3–6)”</span></div><div id="ex4r"></div></div>
+  <figcaption>Row 1 is the picture of Example 4. The factors are the same kind as in Example 3, but the middle cut is now at the end of <i>u</i><sub>2</sub>, outside the interval between the other two cuts, so <i>u</i><sub>2</sub> is counted twice. In <i>g</i>(<span class="w">acbdacada</span>)&nbsp;= <span class="A">A</span><span class="C">C</span><span class="B">B</span><span class="D">D</span><span class="A">A</span><span class="C">C</span><span class="A">A</span><span class="D">D</span><span class="A">A</span> (row 2) the abelian square is <i>u</i>&nbsp;= <i>u</i><sub>2</sub><i>s</i><sub>A</sub><span class="C">C</span><span class="B">B</span><span class="D">D</span><i>p</i><sub>A</sub><i>u</i><sub>1</sub><i>u</i><sub>2</sub>, <i>v</i>&nbsp;= <i>s</i><sub>A</sub><span class="C">C</span><span class="A">A</span><span class="D">D</span><i>p</i><sub>A</sub>, and ψ(<i>v</i>) − ψ(<i>u</i>)&nbsp;= ψ(<span class="A">A</span>) − ψ(<span class="B">B</span>) − (ψ(<i>u</i><sub>1</sub>) + 2ψ(<i>u</i><sub>2</sub>))&nbsp;=&nbsp;0. The factors <i>u</i><sub>1</sub>, <i>u</i><sub>2</sub> live inside one block, while the preimage words <i>u</i>′, <i>v</i>′ of section 2 are the letters between the three <span class="w a">a</span>’s: in row 2, <i>u</i>′&nbsp;= <span class="w">cbd</span> and <i>v</i>′&nbsp;= <span class="w">cad</span>, so ψ(<i>u</i>′) − ψ(<i>v</i>′)&nbsp;=&nbsp;(−1,&nbsp;1,&nbsp;0,&nbsp;0) and the abelian square of row 2 belongs to the class (<span class="w">aaa</span>; (−1,&nbsp;1,&nbsp;0,&nbsp;0)).<span style="display:block;margin-top:6px"></span>The lower frame has the same shape. The cuts (<i>o</i><sub>0</sub>, <i>o</i><sub>1</sub>, <i>o</i><sub>2</sub>)&nbsp;=&nbsp;(34,&nbsp;76,&nbsp;33) lie in three copies of <span class="A">A</span>, <i>u</i><sub>1</sub>&nbsp;= <span class="A">A</span>[33, 34) is a single letter, <i>u</i><sub>2</sub>&nbsp;= <span class="A">A</span>[34, 76) has 42 letters, and the middle cut is at the end of <i>u</i><sub>2</sub>. Only the right-hand side differs: the actual letters give <span class="nw">ψ(<i>u</i><sub>1</sub>) + 2ψ(<i>u</i><sub>2</sub>)&nbsp;=&nbsp;2ψ(<span class="A">A</span>) − ψ(<span class="D">D</span>)</span>, not ψ(<span class="A">A</span>) − ψ(<span class="B">B</span>). The lengths agree, 1 + 2·42&nbsp;=&nbsp;85&nbsp;=&nbsp;2·85 − 85, whereas ψ(<span class="A">A</span>) − ψ(<span class="B">B</span>) would have length 0 for blocks of equal length. Which preimages turn this into an abelian square? Since <i>x</i><sub>0</sub>&nbsp;= <i>x</i><sub>1</sub>&nbsp;= <i>x</i><sub>2</sub>&nbsp;= <span class="w a">a</span>, section 2 gives <span class="nw">τ&nbsp;= Δ&nbsp;= −ψ(<i>u</i><sub>1</sub>) − 2ψ(<i>u</i><sub>2</sub>)&nbsp;= ψ(<span class="D">D</span>) − 2ψ(<span class="A">A</span>)</span>, and <i>uv</i>&nbsp;= <i>s</i><sub>0</sub><i>g</i>(<i>u</i>′)<i>p</i><sub>1</sub> · <i>s</i><sub>1</sub><i>g</i>(<i>v</i>′)<i>p</i><sub>2</sub> is an abelian square exactly when <span class="nw">(ψ(<i>u</i>′) − ψ(<i>v</i>′))·<i>M</i>&nbsp;= ψ(<span class="D">D</span>) − 2ψ(<span class="A">A</span>)&nbsp;=&nbsp;(−2,&nbsp;0,&nbsp;0,&nbsp;1)·<i>M</i></span>. The matrix <i>M</i> is invertible, so this happens exactly when <span class="nw">ψ(<i>u</i>′) − ψ(<i>v</i>′)&nbsp;=&nbsp;(−2,&nbsp;0,&nbsp;0,&nbsp;1)</span>: <i>v</i>′ has two <span class="w a">a</span>’s more than <i>u</i>′, and <i>u</i>′ has one <span class="w d">d</span> more than <i>v</i>′. That is the class (<span class="w">aaa</span>; (−2,&nbsp;0,&nbsp;0,&nbsp;1)). The witness found by the search is <span class="w">a·dcdb·a·cadab·a</span>&nbsp;= <span class="w">adcdbacadaba</span>, which is a2f, with <i>u</i>′&nbsp;= <span class="w">dcdb</span> and <i>v</i>′&nbsp;= <span class="w">cadab</span>. Its image, drawn under the block, contains the abelian square <i>uv</i> with |<i>u</i>|&nbsp;= |<i>v</i>|&nbsp;=&nbsp;467.</figcaption>
+</figure>
+<ul>
+  <li><b><i>XXY</i> and <i>XYY</i>, two blocks.</b> Two cuts are in blocks of the same letter, so their difference is a factor of that block. The third difference joins a suffix of one block to a prefix of the other, so it is a factor of <i>XY</i>. For <i>XYY</i>, Δ&nbsp;= ψ(<i>Y</i>[<i>o</i><sub>1</sub>, <i>o</i><sub>2</sub>)) − ψ(<i>s</i><sub>0</sub><i>p</i><sub>1</sub>) + ψ(<i>X</i>) when <i>o</i><sub>1</sub> ≤ <i>o</i><sub>2</sub>. This is Example 1 of [1], where <i>u</i><sub>1</sub><i>u</i><sub>2</sub> sits in <span class="C">C</span><span class="D">D</span>.</li>
+</ul>
+<figure>
+  <div class="frame scroll"><div class="exlab">Example 1 of [1] · ψ(u₂) − ψ(u₁)&nbsp;= ψ(A) − ψ(B) inside the two blocks CD · pattern XXY</div><div id="ex1"></div></div>
+  <figcaption>Row 1 is the first picture of Example 1: <i>u</i><sub>1</sub> starts inside <span class="C">C</span> and ends inside <span class="D">D</span>, and <i>u</i><sub>2</sub> follows inside <span class="D">D</span>. In <i>g</i>(<span class="w">dacdbc</span>)&nbsp;= <span class="D">D</span><span class="A">A</span><span class="C">C</span><span class="D">D</span><span class="B">B</span><span class="C">C</span> (row 2) the halves <i>u</i>&nbsp;= <i>s</i><sub>1</sub><span class="A">A</span><i>p</i><sub>0</sub><i>s</i><sub>0</sub><i>p</i><sub>1</sub> and <i>v</i>&nbsp;= <i>u</i><sub>2</sub><i>s</i><sub>1</sub><span class="B">B</span><i>p</i><sub>0</sub> satisfy ψ(<i>v</i>) − ψ(<i>u</i>)&nbsp;= ψ(<i>u</i><sub>2</sub>) − ψ(<i>u</i><sub>1</sub>) − (ψ(<span class="A">A</span>) − ψ(<span class="B">B</span>))&nbsp;=&nbsp;0, although <span class="w">dacdbc</span> is a2f. The labels <i>p</i><sub>0</sub>, <i>s</i><sub>0</sub>, <i>p</i><sub>1</sub>, <i>s</i><sub>1</sub> are those of the note. In the notation of section 2 the cuts lie in <span class="D">D</span>, <span class="D">D</span>, <span class="C">C</span> at the offsets |<i>p</i><sub>1</sub><i>u</i><sub>2</sub>|, |<i>p</i><sub>1</sub>| and |<i>p</i><sub>0</sub>|, and <span class="nw">κ&nbsp;= ψ(<span class="w">ac</span>) − ψ(<span class="w">b</span>)&nbsp;=&nbsp;(1,&nbsp;−1,&nbsp;1,&nbsp;0)</span>, which is not a Carpi form. Real <i>XXY</i> and <i>XYY</i> classes of this kind can be opened in the explorer of section 5 under <span class="nw">“<i>g</i><sub>85</sub> (<span class="w">cacd</span>→<span class="w">adba</span> at 3–6)”</span> and <span class="nw">“<i>g</i><sub>85</sub> (<span class="w">ca</span>→<span class="w">db</span> at 84–85)”</span>.</figcaption>
+</figure>
+<ul>
+  <li><b><i>XYX</i>, three blocks of two letters.</b> The two outer cuts are in blocks of the same letter, but the inner cut sits between them, so <i>u</i><sub>1</sub>&nbsp;= <i>s</i><sub>0</sub><i>p</i><sub>1</sub> and <i>u</i><sub>2</sub>&nbsp;= <i>s</i><sub>1</sub><i>p</i><sub>2</sub> together need <i>X</i><i>Y</i><i>X</i>. Swapping <i>o</i><sub>0</sub> and <i>o</i><sub>2</sub> again gives a twin of the same class, and |<i>u</i><sub>1</sub><i>u</i><sub>2</sub>| + |<i>ū</i><sub>1</sub><i>ū</i><sub>2</sub>|&nbsp;=&nbsp;2|<i>XY</i>|. These are the <i>g</i><sub>98</sub> twins of Example 5 of [1], which cannot be reduced to fewer blocks.</li>
+</ul>
+<figure>
+  <div class="frame scroll"><div class="exlab">Example 5 of [1] · the twins of <i>g</i><sub>98</sub> inside ADA · pattern XYX</div><div id="ex5"></div></div>
+  <figcaption>The note writes <span class="A">A</span>&nbsp;= <i>g</i><sub>98</sub>(a) and <span class="D">D</span>&nbsp;= <i>g</i><sub>98</sub>(b). On this page these blocks are called <span class="A">A</span> and <span class="B">B</span>, and the note's <span class="B">B</span> is our <span class="D">D</span>&nbsp;= <i>g</i><sub>98</sub>(d). Row 1 draws the real blocks letter by letter, with both cut triples of one twin pair: (60,&nbsp;64,&nbsp;68) above, giving <i>u</i><sub>1</sub>&nbsp;= <i>s</i><sub>0</sub><i>p</i><sub>1</sub> and <i>u</i><sub>2</sub>&nbsp;= <i>s</i><sub>1</sub><i>p</i><sub>2</sub>, and its twin (68,&nbsp;64,&nbsp;60) below, giving the factors <i>ū</i><sub>1</sub> and <i>ū</i><sub>2</sub>. Both satisfy ψ(<i>u</i><sub>2</sub>) − ψ(<i>u</i><sub>1</sub>)&nbsp;= ψ(<span class="A">A</span>) − ψ(<span class="D">D</span>), which is the note's ψ(<span class="A">A</span>) − ψ(<span class="B">B</span>). Unlike Examples 1–4, neither factor fits into one or two blocks: <i>u</i><sub>1</sub> crosses <span class="nw">from the first <span class="A">A</span></span> into <span class="B">B</span>, and <i>u</i><sub>2</sub> crosses from <span class="B">B</span> <span class="nw">into the second <span class="A">A</span></span>. Row 2 is the abelian square that this three-block structure forces in <i>g</i><sub>98</sub>(<span class="w">acabcda</span>).</figcaption>
+</figure>
+<ul>
+  <li><b><i>XYZ</i>, three letters.</b> No reduction: this is Carpi's test in full.</li>
+</ul>
+<p>The <b>span</b> of a class is the number of blocks needed to see it: 1 for <i>XXX</i>, 2 for <i>XXY</i> and <i>XYY</i>, 3 for <i>XYX</i> and <i>XYZ</i>. The pattern also fixes which of Carpi's eight forms coincide. For <i>XXX</i> the eight forms collapse to five different vectors, for <i>XYX</i> to six; for <i>XXY</i>, <i>XYY</i> and <i>XYZ</i> they are eight different vectors.</p>
+
+<h2>4 · The reduction: realizable classes</h2>
+<p>Section 2 turns the question about the morphism into a question about the a2f language:</p>
+<div class="thm"><b class="h">Proposition.</b> Let <i>g</i> satisfy Carpi's conditions (i) and (ii). A class (<i>x</i><sub>0</sub><i>x</i><sub>1</sub><i>x</i><sub>2</sub>; <i>κ</i>) is <b>realizable</b> if there is an a2f word <i>x</i><sub>0</sub><i>u</i>′<i>x</i><sub>1</sub><i>v</i>′<i>x</i><sub>2</sub> with ψ(<i>u</i>′) − ψ(<i>v</i>′)&nbsp;= <i>κ</i>. Then <i>g</i> is a2f if and only if no integral cut triple of <i>g</i> has a realizable class.</div>
+<p><i>Proof.</i> If an integral cut triple has a realizable class, put <i>w</i>&nbsp;= <i>x</i><sub>0</sub><i>u</i>′<i>x</i><sub>1</sub><i>v</i>′<i>x</i><sub>2</sub>. By the equivalence of section 2, the cuts give an abelian square in <i>g</i>(<i>w</i>), and <i>w</i> is a2f. Conversely, an abelian square of <i>g</i>(<i>w</i>) that is not inside some <i>g</i>(<i>xy</i>), with letters <i>x</i> and <i>y</i>, has its three cuts in three different blocks, and the letters of <i>w</i> around them form an a2f factor that realizes the class of the cut triple. ∎</p>
+<p>The proposition sorts the classes of a morphism into three kinds:</p>
+<ul>
+  <li><b style="color:var(--ok)">harmless</b>: the vector <i>κ</i> is one of Carpi's eight forms; it can never be realized;</li>
+  <li><b style="color:var(--bad)">dangerous</b>: an a2f witness word has been found, and the morphism is not a2f; the page checks every witness by locating the abelian square in <i>g</i>(witness);</li>
+  <li><b style="color:var(--und)">undecided</b>: neither.</li>
+</ul>
+<p>Carpi's theorem uses only the first kind: if every integral class is harmless, <i>g</i> is a2f. The interesting question is whether there are any non-realizable classes outside Carpi's forms. Such classes would make Carpi's condition sufficient but not necessary, and an enhanced test would have to know them. To find out, we enumerated all a2f words over four letters up to length 23 (with the first two letters fixed to <span class="w"><span class="a">a</span><span class="b">b</span></span>, which loses nothing up to renaming letters), recorded every class (<i>x</i><sub>0</sub><i>x</i><sub>1</sub><i>x</i><sub>2</sub>; <i>κ</i>) they realize together with its shortest witness, and supplemented this by a search in <i>g</i><sub>85</sub>²(<span class="w a">a</span>) for longer witnesses.</p>
+<figure>
+  <div class="frame scroll" id="fig4"></div>
+  <div class="legend"><span><i style="background:var(--ok)"></i>Carpi form (never realizable)</span><span><i style="background:var(--hl)"></i>realized by an a2f word of length ≤ 23</span><span><i style="background:var(--und)"></i>not realized up to length 23</span></div>
+  <figcaption>All classes with ‖<i>κ</i>‖<sub>1</sub> ≤ 8, by letter pattern and by ‖<i>κ</i>‖<sub>1</sub>. Each column shows how the classes with that norm divide into the three kinds; the number above a column is the length of the longest shortest witness among them. <span class="nw">Hover over a column for the numbers.</span></figcaption>
+</figure>
+<p id="atlas-text"></p>
+<div class="thm"><b class="h">Conjecture R.</b> For all letters <i>x</i><sub>0</sub>, <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> and every <i>κ</i> ∈ ℤ⁴ that is not one of Carpi's eight forms, there is an a2f word <i>x</i><sub>0</sub><i>u</i>′<i>x</i><sub>1</sub><i>v</i>′<i>x</i><sub>2</sub> over four letters with ψ(<i>u</i>′) − ψ(<i>v</i>′)&nbsp;= <i>κ</i>.</div>
+<p>By the proposition, Conjecture R implies that Carpi's conditions (i)–(iii) are not only sufficient but also necessary for an endomorphism of four letters with independent block vectors. That is the conjecture stated in [3, section 1]. The point of the reduction is that Conjecture R no longer mentions any morphism. It is a statement about which Parikh differences of the two sides of a letter can occur in a2f words. For large ‖<i>κ</i>‖ the statement may well fail, because a2f words cannot carry too many copies of one letter. But only the classes that actually occur in cut triples matter, and those have small <i>κ</i>: for <i>g</i><sub>85</sub>, <i>g</i><sub>98</sub> and <i>g</i><sub>109,1</sub> every integral class has ‖<i>κ</i>‖<sub>∞</sub> ≤ 2 and ‖<i>κ</i>‖<sub>1</sub> ≤ 3, well inside the range where the enumeration is complete.</p>
+
+<h2>5 · Running the test</h2>
+<p>The explorer below lists every integral class of a morphism, with dangerous classes first. Selecting a class draws one of its cut triples in the actual blocks, the short piece of image word that carries it (section 3), and, if there is a witness, the preimage word and its image with the abelian square marked. The morphisms <i>g</i><sub>85</sub> and <i>g</i><sub>109,1</sub> have only harmless classes, and <i>g</i><sub>98</sub> has one dangerous class up to the symmetries. The last three entries are candidates from section 6 whose block is a2f but which fail condition (i). For each of them, a dangerous class of span 1, 2 or 3 shows how the cut-triple layers see the failure. They are window variants of <i>g</i><sub>85</sub> (section 6), and each name says which letters of <i>g</i><sub>85</sub>(<span class="w a">a</span>) were rewritten, with positions counted from 1. The three were chosen as the first variants found whose smallest dangerous class has span 1, 2 and 3, respectively, and they are listed in that order.</p>
+<div class="bar"><span class="ui">morphism</span><span class="seg" id="msel"></span></div>
+<div class="readout" id="minfo"></div>
+<div class="frame scroll" style="margin-top:8px"><div id="msum"></div></div>
+<div class="cols">
+  <div class="box"><h3>Integral classes</h3>
+    <div class="ui" id="lhead"></div>
+    <div class="list" id="clist"></div></div>
+  <div class="box"><h3 id="dtitle">Class</h3>
+    <div id="dinfo" class="ui"></div>
+    <div class="scroll" id="dshort"></div>
+    <div class="scroll" id="dwit"></div>
+    <div class="readout" id="dread"></div></div>
+</div>
+<p class="try">Choose <i>g</i><sub>98</sub> and look at the first class</p>
+<p id="g98-text"></p>
+<h3>Dangerous classes and iterated words</h3>
+<p>A dangerous class shows that the morphism is not a2f: some a2f word is mapped onto a word that contains an abelian square. It does not mean that such an abelian square appears in the words one actually generates, because the witness words of a dangerous class need not occur in them. The proposition of section 4 makes this precise. If <i>g</i> satisfies conditions (i) and (ii), then for an a2f word <i>w</i> the image <i>g</i>(<i>w</i>) contains an abelian square if and only if <i>w</i> has a factor <i>x</i><sub>0</sub><i>u</i>′<i>x</i><sub>1</sub><i>v</i>′<i>x</i><sub>2</sub> that realizes one of the dangerous classes of <i>g</i>. So <i>g</i> can still be applied safely to every a2f word that avoids these factors.</p>
+<p>The morphism <i>g</i><sub>98</sub> is the standard example [3, 7]. It is not a2f, since already the 7-letter word <span class="w"><span class="a">a</span><span class="c">c</span><span class="a">a</span><span class="b">b</span><span class="c">c</span><span class="d">d</span><span class="a">a</span></span> is mapped onto a word with an abelian square. Still, <i>g</i><sub>98</sub> can be iterated, and together with <i>g</i><sub>85</sub> it generates an infinite a2f DT0L language [7]. In the terms of this page, the four dangerous classes of <i>g</i><sub>98</sub> are <span class="nw">(<span class="w">aba</span>; (1,&nbsp;0,&nbsp;0,&nbsp;−1))</span> and its cyclic shifts <span class="nw">(<span class="w">bcb</span>; (−1,&nbsp;1,&nbsp;0,&nbsp;0))</span>, <span class="nw">(<span class="w">cdc</span>; (0,&nbsp;−1,&nbsp;1,&nbsp;0))</span> and <span class="nw">(<span class="w">dad</span>; (0,&nbsp;0,&nbsp;−1,&nbsp;1))</span>, and the a2f words that realize them do not occur as factors in the words of that language. We checked this for the words obtained from <span class="w a">a</span> by all compositions of <i>g</i><sub>85</sub> and <i>g</i><sub>98</sub> of length at most 2 (lengths 85 to 9604, all factors) and of length 3 (lengths 614 125 to 941 192, factors with <span class="nw">|<i>x</i><sub>0</sub><i>u</i>′| ≤ 1500</span>). None of them contains a factor that realizes one of the four classes, so <i>g</i><sub>98</sub> maps all of them onto a2f words, in agreement with [7]. This is also a practical test for such languages: instead of searching the long image words for abelian squares, it is enough to search the much shorter preimage words for the Parikh differences of the few dangerous classes.</p>
+
+<h2>6 · Test families: are one or two blocks enough?</h2>
+<p>To see where failures are found, we ran the test on three families of cyclic morphisms. In each, <i>g</i>(<span class="w b">b</span>), <i>g</i>(<span class="w c">c</span>), <i>g</i>(<span class="w d">d</span>) come from <i>g</i>(<span class="w a">a</span>) by the cyclic letter shift.</p>
+<ul>
+  <li><b>One-letter mutants of <i>g</i><sub>85</sub>.</b> Swap two adjacent different letters of <i>g</i><sub>85</sub>(<span class="w a">a</span>), or replace one letter by another: 339 candidates.</li>
+  <li><b>The <i>g</i><sub>109</sub> pattern.</b> Here <span class="A">A</span>&nbsp;= <i>p</i><sub>16</sub><i>w</i><sub>4</sub><i>u</i><sub>27</sub><i>w</i><sub>3</sub><i>s</i><sub>59</sub> as in [3, (1)], but with <i>w</i><sub>4</sub> any of the 24 permutations of abcd and <i>w</i><sub>3</sub> any of the 6 permutations of acd: 144 candidates, among them the 12 of σ109.</li>
+  <li><b>Free slots.</b> The same pattern with arbitrary words w₄ ∈ {a,b,c,d}⁴ and w₃ ∈ {a,b,c,d}³: 16 384 candidates.</li>
+  <li><b>Window variants of <i>g</i><sub>85</sub>.</b> Rewrite any 4 consecutive letters of <i>g</i><sub>85</sub>(<span class="w a">a</span>) in all 256 ways and keep the blocks that stay a2f: 21 candidates. In the explorer of section 5, a name such as <span class="nw">“<i>g</i><sub>85</sub> (<span class="w">cacd</span>→<span class="w">adba</span> at 3–6)”</span> says which letters were rewritten and where.</li>
+</ul>
+<figure>
+  <div class="frame scroll" id="fig6"></div>
+  <figcaption>Top three bars: where each candidate fails. Pink: an abelian square inside the block <span class="A">A</span>. Green: an abelian square inside some <i>g</i>(<i>xy</i>) with letters <i>x</i> ≠ <i>y</i>. These are one- and two-block failures in the plainest sense. Bottom bar: candidates with an a2f block that fail condition (i), coloured by the smallest span of a dangerous cut-triple class.</figcaption>
+</figure>
+<p id="fam-text"></p>
+
+<h2>7 · Toward a general test</h2>
+<p>The results suggest a test that works in layers, with the cheap and local layers first:</p>
+<ol>
+  <li><b>One block.</b> The blocks <span class="A">A</span>, <span class="B">B</span>, <span class="C">C</span>, <span class="D">D</span> are a2f, and no two adjacent factors <i>u</i><sub>1</sub><i>u</i><sub>2</sub> of a block give a non-harmless <i>XXX</i> class. This is a condition on each block alone. It applies to a block before the other blocks are known, for example while a search is extending a candidate <span class="A">A</span>.</li>
+  <li><b>Two blocks.</b> Every <i>g</i>(<i>xy</i>) is a2f (condition (i)), and the <i>XXY</i> and <i>XYY</i> classes, read in factors of <i>XY</i>, are harmless.</li>
+  <li><b>Three blocks of two letters.</b> The <i>XYX</i> classes, read in <i>XYX</i>, are harmless. This is where <i>g</i><sub>98</sub> fails.</li>
+  <li><b>Three letters.</b> The <i>XYZ</i> classes are harmless.</li>
+</ol>
+<p>Each layer is a necessary condition for <i>g</i> to be a2f, provided its dangerous classes are certified by witnesses. Together, the layers are Carpi's test, and by the proposition they are a complete test whenever every class they meet is either harmless or realized. For a search, the classes of layer 1 depend only on <span class="A">A</span>, and for cyclic morphisms all of <i>G</i> is known from ψ(<span class="A">A</span>). So this layer can prune candidate image words long before the morphism is complete. Section 6 shows how strong the plainest form of it already is: in the families tested there, 338 of 339 mutants and 16 366 of 16 384 slot variants fail already because the block itself contains an abelian square.</p>
+<h3>The three-letter case</h3>
+<p>For ternary aa2f and aa2fr words the same bookkeeping applies with the a2f language replaced by the target language. Two things change. The short repetitions that the language allows (<i>xx</i> and <i>xxx</i> for aa2f) must be excluded from the image side. And Carpi's eight forms are no longer automatically harmless, because a preimage abelian square like <i>x</i><sub>1</sub><i>x</i><sub>1</sub> may be allowed. The harmless set must be recomputed for the language, and the analogue of Conjecture R tested in the same way as in section 4. That is the next step.</p>
+
+<h2>8 · Programs and data</h2>
+<p>The scripts are in <code>research_4to3/carpi/</code>:</p>
+<ul>
+  <li><code>carpi_lib.py</code>: blocks of <i>g</i><sub>85</sub>, <i>g</i><sub>98</sub> and <i>g</i><sub>109,1</sub>; cut triples; integral classes; Carpi's forms; witness search and verification.</li>
+  <li><code>realizable.py L</code>: enumerates all a2f words up to length <i>L</i> and writes the table of realized classes, <code>realizable_L.json</code>.</li>
+  <li><code>atlas.py</code>: the counts behind the figure of section 4.</li>
+  <li><code>run_mutants.py</code>, <code>run_families.py</code>, <code>family.py</code>: the families of section 6.</li>
+  <li><code>export_page_data.py</code> and <code>build_page.py</code>: the data embedded in this page, and the page itself from <code>template.html</code>.</li>
+</ul>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>V. Keränen, Enhanced Carpi's test for morphisms (preliminary observations), Rovaniemi Polytechnic, 28 July 2005. Mathematica notebook <code>EnhancedCarpi'sTest.nb</code>, with drawings made in Mathematica; PDF <a href="../../Conjecture_EnhancedCarpi'sTest.pdf">Conjecture_EnhancedCarpi'sTest.pdf</a>.</li>
+  <li>A. Carpi, On abelian power-free morphisms, <i>Internat. J. Algebra Comput.</i> 3 (1993) 151–167.</li>
+  <li>V. Keränen, A powerful abelian square-free substitution over 4 letters, <i>Theoret. Comput. Sci.</i> 410 (2009) 3893–3900, <a href="https://doi.org/10.1016/j.tcs.2009.05.027">doi:10.1016/j.tcs.2009.05.027</a>.</li>
+  <li>V. Keränen, Abelian squares are avoidable on 4 letters, in: <i>Automata, Languages and Programming (ICALP 1992)</i>, Lecture Notes in Computer Science 623, Springer, 1992, 41–52.</li>
+  <li>A. Carpi, On the number of abelian square-free words on four letters, <i>Discrete Appl. Math.</i> 81 (1998) 155–167.</li>
+  <li>A. Carpi, On abelian squares and substitutions, <i>Theoret. Comput. Sci.</i> 218 (1999) 61–81.</li>
+  <li>V. Keränen, On abelian square-free DT0L-languages over 4 letters, in: T. Harju, J. Karhumäki (eds.), <i>Proc. WORDS'03</i>, TUCS General Publication, Turku, 2003, 95–109.</li>
+  <li>P. A. B. Pleasants, Non-repetitive sequences, <i>Proc. Cambridge Philos. Soc.</i> 68 (1970) 267–274.</li>
+  <li>V. Keränen, Structures, programs, graphics and music of a2f strings, <a href="https://algebra.fi/keranen/StructuresGraphicsMusic.html">algebra.fi/keranen/StructuresGraphicsMusic.html</a>.</li>
+</ol>
+
+<footer>
+  Source: <code>research_4to3/carpi/template.html</code>, built by <code>research_4to3/carpi/build_page.py</code> from <code>page_data.json</code>. All figures are drawn in the page from the embedded data.
+</footer>
+</div>
+<script>
+const DATA = /*DATA*/;
+const LET = 'abcd', CAP = 'ABCD';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const FILL = x => `var(--f${x})`, INK = x => `var(--l${x})`;
+const esc = s => String(s).replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]);
+const colourWord = w => [...w].map(x => `<span class="${x}">${x}</span>`).join('');
+const psi = s => { const v = [0, 0, 0, 0]; for (const x of s) v[LET.indexOf(x)]++; return v; };
+const gn = s => esc(s).replace(/\bg(\d+)((?:,\d+)?)/g, '<i>g</i><sub>$1$2</sub>');   // pretty morphism names (HTML)
+const SUBD = '₀₁₂₃₄₅₆₇₈₉', gs = s => s.replace(/\bg(\d+)/g, (m, d) => '<tspan font-style="italic">g</tspan>' + [...d].map(t => SUBD[t]).join(''));   // (SVG)
+const vec = v => '(' + v.map(x => String(x).replace('-', '−')).join(', ') + ')';
+const SPAN = { XXX: 1, XXY: 2, XYY: 2, XYX: 3, XYZ: 3 };
+
+// letter stripe: a word drawn as coloured cells
+function stripe(w, x0, y, cw, h) {
+  let s = '';
+  for (let i = 0; i < w.length; i++) s += `<rect x="${(x0 + i * cw).toFixed(2)}" y="${y}" width="${(cw + 0.3).toFixed(2)}" height="${h}" fill="${FILL(w[i])}"/>`;
+  return s;
+}
+function blockBox(x, y, w, h, X, lab) {
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="1.4"/>` +
+    (lab ? `<text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--fig)" stroke-width="3">${lab}</text>` : '');
+}
+function brace(x1, x2, y, lab, up, col) {
+  const d = up ? -6 : 6, c = col || 'var(--ink-soft)';
+  return `<path d="M${x1},${y} L${x1},${y + d} L${x2},${y + d} L${x2},${y}" fill="none" stroke="${c}" stroke-width="1.3"/>` +
+    `<text x="${(x1 + x2) / 2}" y="${y + d + (up ? -5 : 14)}" text-anchor="middle" font-size="12.5" fill="${c}">${lab}</text>`;
+}
+
+// ---------- Fig 1: blocks of g85
+(function () {
+  const m = DATA.morphisms[0].blocks, cw = 9.6, h = 26;
+  let s = '';
+  LET.split('').forEach((x, r) => {
+    const y = 8 + r * 40;
+    s += `<text x="4" y="${y + 18}" font-size="16" font-weight="700" fill="${INK(x)}">${x}</text><text x="20" y="${y + 18}" font-size="14" fill="var(--ink-soft)">→</text>`;
+    s += stripe(m[x], 40, y, cw, h) + blockBox(40, y, m[x].length * cw, h, x, '');
+    s += `<text x="${40 + m[x].length * cw + 8}" y="${y + 18}" font-size="15" font-weight="700" fill="${INK(x)}">${CAP[r]}</text>`;
+  });
+  document.getElementById('fig1').innerHTML = `<svg viewBox="0 0 900 168" width="900" height="168">${s}</svg>`;
+})();
+
+// ---------- Fig 2: cut triple schematic
+(function () {
+  const y = 30, h = 30;
+  const B = [[60, 'a', 'X₀'], [400, 'b', 'X₁'], [740, 'c', 'X₂']], W = 200, cut = [0.62, 0.45, 0.38];
+  let s = '';
+  B.forEach(([x, l, lab], i) => {
+    s += `<rect x="${x}" y="${y}" width="${W}" height="${h}" fill="${FILL(l)}" opacity=".85"/>` + blockBox(x, y, W, h, l, '');
+    s += `<text x="${x + W / 2}" y="${y - 8}" text-anchor="middle" font-size="14" fill="var(--ink)">${lab}</text>`;
+    const cx = x + cut[i] * W;
+    s += `<line x1="${cx}" x2="${cx}" y1="${y - 4}" y2="${y + h + 4}" stroke="var(--ink)" stroke-width="2.4"/>`;
+    s += brace(x, cx, y + h + 3, `p${'₀₁₂'[i]}`, false) + brace(cx, x + W, y + h + 3, `s${'₀₁₂'[i]}`, false);
+  });
+  s += `<text x="330" y="${y + 20}" text-anchor="middle" font-size="16" fill="var(--ink-soft)">… U …</text><text x="670" y="${y + 20}" text-anchor="middle" font-size="16" fill="var(--ink-soft)">… V …</text>`;
+  const c0 = 60 + cut[0] * W, c1 = 400 + cut[1] * W, c2 = 740 + cut[2] * W;
+  s += brace(c0, c1, y + h + 44, 'u = s₀ U p₁', false, 'var(--hl)') + brace(c1, c2, y + h + 44, 'v = s₁ V p₂', false, 'var(--hl)');
+  document.getElementById('fig2').innerHTML = `<svg viewBox="0 0 1000 150" width="1000" height="150">${s}</svg>`;
+})();
+
+// ---------- Carpi forms table
+(function () {
+  const rows = [];
+  for (const d0 of [0, 1]) for (const d1 of [0, 1]) for (const d2 of [0, 1]) {
+    const parts = []; if (d0 - 1) parts.push('−e₀'); parts.push(d1 ? '−e₁' : '+e₁'); if (d2) parts.push('+e₂');
+    const first = (d0 ? '' : 'x₀ ') + 'u′' + (d1 ? ' x₁' : '');
+    const second = (d1 ? '' : 'x₁ ') + 'v′' + (d2 ? ' x₂' : '');
+    rows.push(`<tr><td class="n">${d0}${d1}${d2}</td><td class="m">${parts.join(' ').replace(/^\+/, '')}</td><td class="m">${first} | ${second}</td></tr>`);
+  }
+  document.getElementById('formtab').innerHTML = `<tr><th>δ₀δ₁δ₂</th><th>κ</th><th>abelian square forced in the preimage x₀u′x₁v′x₂</th></tr>` + rows.join('');
+})();
+
+// ---------- Fig 3: the five patterns, drawn with g98 blocks
+(function () {
+  const m = DATA.morphisms[1].blocks, cw = 2.6, h = 20;
+  const rows = [
+    ['XXX', 'one block', ['a'], [[0, 22], [0, 46], [0, 70]]],
+    ['XXY', 'two blocks', ['a', 'b'], [[0, 70], [0, 40], [1, 30]]],
+    ['XYY', 'two blocks', ['a', 'b'], [[0, 60], [1, 30], [1, 66]]],
+    ['XYX', 'three blocks, two letters', ['a', 'd', 'a'], [[0, 60], [1, 64], [2, 68]]],
+    ['XYZ', 'three letters', ['a', 'b', 'c'], [[0, 60], [1, 50], [2, 40]]]];
+  let s = '', y = 16;
+  for (const [pat, txt, bl, cuts] of rows) {
+    s += `<text x="0" y="${y + 15}" font-size="14" font-weight="700" fill="var(--ink)">${pat}</text><text x="0" y="${y + 32}" font-size="11.5" fill="var(--ink-soft)">${txt}</text>`;
+    let x = 190; const X0 = [];
+    bl.forEach(l => { X0.push(x); s += stripe(m[l], x, y, cw, h) + blockBox(x, y, m[l].length * cw, h, l, ''); s += `<text x="${x + m[l].length * cw / 2}" y="${y - 3}" text-anchor="middle" font-size="12" font-weight="700" fill="${INK(l)}">${l.toUpperCase()}</text>`; x += m[l].length * cw + 6; });
+    const px = cuts.map(([b, o]) => X0[b] + o * cw);
+    px.forEach((p, i) => { s += `<line x1="${p}" x2="${p}" y1="${y - 2}" y2="${y + h + 2}" stroke="var(--ink)" stroke-width="2.2"/><text x="${p}" y="${y + h + 13}" text-anchor="middle" font-size="11" fill="var(--ink)">${i}</text>`; });
+    const lo = Math.min(px[0], px[1]), hi = Math.max(px[0], px[1]), lo2 = Math.min(px[1], px[2]), hi2 = Math.max(px[1], px[2]);
+    s += brace(lo, hi, y + h + 17, 'u₁', false, 'var(--gray)') + brace(lo2, hi2, y + h + 17, 'u₂', false, 'var(--gray)');
+    y += 78;
+  }
+  document.getElementById('fig3').innerHTML = `<svg viewBox="0 0 1000 ${y}" width="1000" height="${y}">${s}</svg>`;
+})();
+
+// ---------- Fig 4: realizability atlas
+(function () {
+  const pats = ['XXX', 'XXY', 'XYY', 'XYX', 'XYZ'], W = 190, H = 150, bw = 17;
+  let s = '', tot = { trivial: 0, real: 0, not: 0 }, notSmall = 0, maxLen = {};
+  pats.forEach((p, k) => {
+    const cells = DATA.atlas[p], by = [];
+    for (let n = 0; n <= 8; n++) by.push({ trivial: 0, real: 0, not: 0, mx: 0 });
+    for (const [c, st, len] of cells) { const n = c.reduce((a, b) => a + Math.abs(b), 0); by[n][st]++; tot[st]++; if (len) by[n].mx = Math.max(by[n].mx, len); if (st === 'not' && n <= 6) notSmall++; }
+    const x0 = 10 + k * (W + 6);
+    s += `<text x="${x0 + W / 2}" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${p}</text>`;
+    by.forEach((b, n) => {
+      const all = b.trivial + b.real + b.not, x = x0 + 12 + n * (bw + 3);
+      let yy = 30 + H;
+      for (const [st, col] of [['trivial', 'var(--ok)'], ['real', 'var(--hl)'], ['not', 'var(--und)']]) {
+        const hh = all ? b[st] / all * H : 0;
+        if (hh > 0) s += `<rect x="${x}" y="${yy - hh}" width="${bw}" height="${hh}" fill="${col}" opacity="${st === 'real' ? .55 : .9}"><title>${p}, ‖κ‖₁ = ${n}: ${b.trivial} Carpi forms, ${b.real} realized, ${b.not} not realized up to length 23${b.mx ? '; longest shortest witness ' + b.mx : ''}</title></rect>`;
+        yy -= hh;
+      }
+      if (b.mx) s += `<text x="${x + bw / 2}" y="${27}" text-anchor="middle" font-size="9.5" fill="var(--ink-faint)">${b.mx}</text>`;
+      s += `<text x="${x + bw / 2}" y="${30 + H + 13}" text-anchor="middle" font-size="10.5" fill="var(--ink-soft)">${n}</text>`;
+    });
+  });
+  s += `<text x="500" y="${30 + H + 30}" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">‖κ‖₁</text>`;
+  document.getElementById('fig4').innerHTML = `<svg viewBox="0 0 1000 ${H + 66}" width="1000" height="${H + 66}">${s}</svg>`;
+  document.getElementById('atlas-text').innerHTML = `Over the five patterns there are ${tot.trivial + tot.real + tot.not} classes with ‖<i>κ</i>‖<sub>1</sub> ≤ 8. Of these, ${tot.trivial} are Carpi forms, and none of these is realized, as it should be. Of the others, ${tot.real} are realized by a2f words of length at most 23. All non-Carpi classes up to ‖<i>κ</i>‖<sub>1</sub> = 6 are realized except ${notSmall}; these few have a coefficient ±4 and need longer witnesses. For the patterns <i>XXX</i>, <i>XXY</i> and <i>XYZ</i>, a targeted search in the a2f word <i>g</i><sub>85</sub>²(<span class="w a">a</span>) of length 7225 found witnesses for 56 of the 59 classes with ‖<i>κ</i>‖<sub>1</sub> ≤ 7 left open by the enumeration, with lengths from 26 to 1966. The orange share also shrinks every time the length bound grows: from length 20 to 23, the unrealized classes with ‖<i>κ</i>‖<sub>1</sub> = 7 went down from 214 to 86. So there is no sign of a non-realizable class outside Carpi's forms; the unrealized ones are only waiting for longer words.`;
+})();
+
+// ---------- Explorer
+const st = { m: 0, k: 0 };
+function deltas(c, x) {
+  // which Carpi form, if any: c = (d0-1)e0 + (1-2d1)e1 + d2 e2
+  const [x0, x1, x2] = [...x].map(t => LET.indexOf(t));
+  for (const d0 of [0, 1]) for (const d1 of [0, 1]) for (const d2 of [0, 1]) {
+    const v = [0, 0, 0, 0]; v[x0] += d0 - 1; v[x1] += 1 - 2 * d1; v[x2] += d2;
+    if (v.every((t, i) => t === c[i])) return [d0, d1, d2];
+  }
+  return null;
+}
+function renderMorph() {
+  const M = DATA.morphisms[st.m];
+  document.getElementById('msel').innerHTML = DATA.morphisms.map((m, i) => `<button class="${i === st.m ? 'on' : ''}" data-i="${i}">${gn(m.name)}</button>`).join('');
+  document.querySelectorAll('#msel button').forEach(b => b.onclick = () => { st.m = +b.dataset.i; st.k = 0; renderMorph(); });
+  const L = M.blocks.a.length;
+  const nInt = M.classes.reduce((a, r) => a + r.n, 0);
+  document.getElementById('minfo').innerHTML = `${gn(M.note)} · modulus ${L} · det M = ${M.det} · ${M.classes.length} integral classes, ${nInt} integral cut triples with x₀ = a (cyclic symmetry) · A = <span class="w">${colourWord(M.blocks.a)}</span>`;
+  // summary chart: integral triples per pattern and status
+  const pats = ['XXX', 'XXY', 'XYY', 'XYX', 'XYZ'], cnt = {};
+  for (const p of pats) cnt[p] = { trivial: 0, dangerous: 0, undecided: 0 };
+  for (const r of M.classes) cnt[r.p][r.s] += r.n;
+  const mx = Math.max(...pats.map(p => cnt[p].trivial + cnt[p].dangerous + cnt[p].undecided), 1);
+  let s = '';
+  pats.forEach((p, i) => {
+    const y = 6 + i * 22; let x = 120;
+    s += `<text x="0" y="${y + 13}" font-size="12.5" fill="var(--ink)">${p} <tspan fill="var(--ink-faint)">span ${SPAN[p]}</tspan></text>`;
+    for (const [k, col] of [['dangerous', 'var(--bad)'], ['undecided', 'var(--und)'], ['trivial', 'var(--ok)']]) {
+      const w = cnt[p][k] / mx * 600; if (w > 0) s += `<rect x="${x}" y="${y}" width="${w}" height="16" fill="${col}" opacity=".8"><title>${p}: ${cnt[p][k]} ${k} cut triples</title></rect>`; x += w;
+    }
+    s += `<text x="${x + 6}" y="${y + 13}" font-size="11.5" fill="var(--ink-soft)">${cnt[p].trivial} harmless${cnt[p].dangerous ? ', ' + cnt[p].dangerous + ' dangerous' : ''}${cnt[p].undecided ? ', ' + cnt[p].undecided + ' undecided' : ''}</text>`;
+  });
+  document.getElementById('msum').innerHTML = `<svg viewBox="0 0 1000 116" width="1000" height="116">${s}</svg>`;
+  const nd = M.classes.filter(r => r.s === 'dangerous').length, nu = M.classes.filter(r => r.s === 'undecided').length;
+  document.getElementById('lhead').innerHTML = `Classes: ${nd} dangerous, ${nu} undecided, ${M.classes.length - nd - nu} harmless. Columns: letters x₀x₁x₂, κ, pattern, number of cut triples.`;
+  document.getElementById('clist').innerHTML = M.classes.map((r, i) =>
+    `<button data-i="${i}" class="${i === st.k ? 'on' : ''}"><span class="w">${colourWord(r.x)}</span><span>${vec(r.c)}</span><span class="muted">${r.p}</span><span class="muted">×${r.n}</span><span class="tag st-${r.s}">${r.s === 'trivial' ? 'harmless' : r.s}</span></button>`).join('');
+  document.querySelectorAll('#clist button').forEach(b => b.onclick = () => { st.k = +b.dataset.i; document.querySelectorAll('#clist button').forEach(q => q.classList.toggle('on', q === b)); renderClass(); });
+  renderClass();
+}
+function renderClass() {
+  const M = DATA.morphisms[st.m], r = M.classes[st.k], B = M.blocks;
+  const [o0, o1, o2] = r.cuts[0], xs = [...r.x];
+  const X = xs.map(x => B[x]);
+  const s0 = X[0].slice(o0), p1 = X[1].slice(0, o1), s1 = X[1].slice(o1), p2 = X[2].slice(0, o2);
+  const lam = psi(s1 + p2).map((t, i) => t - psi(s0 + p1)[i]);
+  const dl = deltas(r.c, r.x);
+  document.getElementById('dtitle').innerHTML = `Class <span class="w">${colourWord(r.x)}</span>; κ = ${vec(r.c)}`;
+  document.getElementById('dinfo').innerHTML = `Pattern ${r.p} (span ${SPAN[r.p]}). ${r.n} integral cut triple${r.n > 1 ? 's' : ''}; offsets of the first ones: ${r.cuts.map(t => '(' + t.join(', ') + ')').join(' ')}. ` +
+    (r.s === 'trivial' ? `<b style="color:var(--ok)">Harmless</b>: Carpi form δ₀δ₁δ₂ = ${dl.join('')}, so every preimage x₀u′x₁v′x₂ has an abelian square.` :
+     r.s === 'dangerous' ? `<b style="color:var(--bad)">Dangerous</b>: the a2f word <span class="w">${colourWord(r.w)}</span> realizes the class, so g(${r.w}) contains an abelian square.` :
+     `<b style="color:var(--und)">Undecided</b>: not a Carpi form and no witness found.`);
+  // short structure: the three blocks with cuts
+  const tot = X[0].length + X[1].length + X[2].length + 12, cw = Math.min(4, 960 / tot), h = 22;
+  let s = '', x = 20; const X0 = [];
+  xs.forEach((l, i) => { X0.push(x); s += `<text x="${x + X[i].length * cw / 2}" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="${INK(l)}">${l.toUpperCase()} = g(${l})</text>` + stripe(X[i], x, 20, cw, h) + blockBox(x, 20, X[i].length * cw, h, l, ''); x += X[i].length * cw + 6; });
+  const cx = [X0[0] + o0 * cw, X0[1] + o1 * cw, X0[2] + o2 * cw];
+  cx.forEach((p, i) => s += `<line x1="${p}" x2="${p}" y1="16" y2="${20 + h + 4}" stroke="var(--ink)" stroke-width="2.4"/><text x="${p}" y="${20 + h + 15}" text-anchor="middle" font-size="11" fill="var(--ink)">o${'₀₁₂'[i]}=${[o0, o1, o2][i]}</text>`);
+  s += brace(cx[0], cx[1], 20 + h + 20, `s₀p₁ (${s0.length + p1.length})`, false, 'var(--hl)') + brace(cx[1], cx[2], 20 + h + 20, `s₁p₂ (${s1.length + p2.length})`, false, 'var(--hl)');
+  document.getElementById('dshort').innerHTML = `<div class="ui" style="margin-top:8px">The cut triple in the blocks (U = V = empty). τ = ψ(s₁p₂) − ψ(s₀p₁) = ${vec(lam)} = κ·M.</div><svg viewBox="0 0 1000 96" width="1000" height="96">${s}</svg>`;
+  // witness
+  if (r.w) {
+    const [h1, h2] = witnessSVG(M, r, r.cuts[0]);
+    document.getElementById('dwit').innerHTML = h1; document.getElementById('dread').innerHTML = h2;
+  } else { document.getElementById('dwit').innerHTML = ''; document.getElementById('dread').textContent = ''; }
+}
+// the witness w of class r and its image g(w), with the abelian square given by the cut triple
+function witnessSVG(M, r, cut) {
+    const B = M.blocks, [o0, o1, o2] = cut;
+    const w = r.w, k = r.k, pos = [0]; for (const t of w) pos.push(pos[pos.length - 1] + B[t].length);
+    const img = [...w].map(t => B[t]).join(''), N = img.length, cw2 = Math.min(6, 960 / N);
+    const a = pos[0] + o0, mid = pos[k] + o1, e = pos[w.length - 1] + o2;
+    let t = `<rect x="${20 + a * cw2}" y="16" width="${(e - a) * cw2}" height="40" fill="var(--sq)"/>`;
+    t += stripe(img, 20, 24, cw2, 22);
+    [...w].forEach((l, i) => t += blockBox(20 + pos[i] * cw2, 24, B[l].length * cw2, 22, l, '') + `<text x="${20 + (pos[i] + B[l].length / 2) * cw2}" y="${14}" text-anchor="middle" font-size="12" font-weight="700" fill="${INK(l)}">${l}</text>`);
+    t += `<line x1="${20 + mid * cw2}" x2="${20 + mid * cw2}" y1="16" y2="58" stroke="var(--hl)" stroke-width="2.4"/>`;
+    t += brace(20 + a * cw2, 20 + mid * cw2, 50, 'u', false, 'var(--hl)') + brace(20 + mid * cw2, 20 + e * cw2, 50, 'v', false, 'var(--hl)');
+    const pu = psi(img.slice(a, mid)), pv = psi(img.slice(mid, e));
+    return [`<div class="ui" style="margin-top:10px">Witness w = <span class="w">${colourWord(w.slice(0, k))}<u>${colourWord(w[k])}</u>${colourWord(w.slice(k + 1))}</span> (x₁ underlined) and g(w), ${N} letters, with the abelian square uv shaded.</div><svg viewBox="0 0 ${Math.max(1000, 40 + N * cw2)} 80" width="${Math.max(1000, 40 + N * cw2)}" height="80">${t}</svg>`,
+      `|u| = |v| = ${mid - a}, ψ(u) = ${vec(pu)}, ψ(v) = ${vec(pv)}: ${pu.join() === pv.join() ? 'an abelian square, checked in the page.' : 'NOT equal (error)'} Here w = x₀u′x₁v′x₂ with u′ = <span class="w">${colourWord(w.slice(1, k))}</span> and v′ = <span class="w">${colourWord(w.slice(k + 1, w.length - 1))}</span>, so ψ(u′) − ψ(v′) = ${vec(psi(w.slice(1, k)).map((q, i) => q - psi(w.slice(k + 1, w.length - 1))[i]))} = κ.`];
+}
+renderMorph();
+
+// g98 text
+(function () {
+  const M = DATA.morphisms[1], d = M.classes.filter(r => r.s === 'dangerous');
+  if (!d.length) return;
+  const r = d[0];
+  const tw = r.cuts.map(([a, b, c]) => { const L = M.blocks.a.length; return `(${a}, ${b}, ${c}): |u₁| = |s₀p₁| = ${L - a + b}, |u₂| = |s₁p₂| = ${L - b + c}`; });
+  document.getElementById('g98-text').innerHTML = `For <i>g</i><sub>98</sub> the test finds one dangerous class with x₀ = a, ${d.map(q => `<span class="w">${colourWord(q.x)}</span> ${vec(q.c)}`).join(', ')}; with its three rotations under the cyclic symmetry of <i>g</i><sub>98</sub> there are four. The summary bar shows it as the red part of the <i>XYX</i> row. Each has ${r.n} integral cut triples, which come as two pairs of twins: ${tw.join('; ')}. In each pair the offsets o₀ and o₂ are swapped, and the lengths of u₁u₂ in the two twins add up to 2·|AD| = ${4 * M.blocks.a.length}, as found in 2005. The shortest witness has length 7. One of them is <span class="w">${colourWord(r.w)}</span>. The word <span class="w">acadbca</span> of the 2005 note is <span class="w">${colourWord('acabdca')}</span> in the letters used here (the note names the blocks A = <i>g</i><sub>98</sub>(a), D = <i>g</i><sub>98</sub>(b)), and it is another witness of the same class. The morphism <i>g</i><sub>98</sub> maps the first one to a word with an abelian square of half-length ${(() => { const B = M.blocks, w = r.w, pos = [0]; for (const t of w) pos.push(pos[pos.length - 1] + B[t].length); return pos[r.k] + r.cuts[0][1] - r.cuts[0][0]; })()}. All the other ${M.classes.length - d.length} integral classes of <i>g</i><sub>98</sub>, including all <i>XXX</i>, <i>XXY</i> and <i>XYY</i> classes, are harmless. So for <i>g</i><sub>98</sub> one and two blocks are really not enough.`;
+})();
+
+// ---------- Fig 6: families
+(function () {
+  const F = DATA.families;
+  const rows = [['One-letter mutants of g85', F.mut], ['g109 pattern, permuted slots (24 × 6)', F.f109], ['g109 pattern, free slots (4⁴ × 4³)', F.slot]];
+  const cats = [['block', 'abelian square inside one block', 'var(--fa)'], ['pair', 'abelian square in some g(xy), x ≠ y', 'var(--fb)'], ['passes', 'passes the full test', 'var(--ok)']];
+  let s = '', y = 10;
+  for (const [name, cnt] of rows) {
+    const tot = (cnt.block || 0) + (cnt.pair || 0) + (cnt.passes || 0);
+    s += `<text x="0" y="${y + 15}" font-size="12.5" fill="var(--ink)">${gs(name)}</text><text x="0" y="${y + 30}" font-size="11" fill="var(--ink-faint)">${tot} candidates</text>`;
+    let x = 300; const small = [];
+    for (const [k, lab, col] of cats) { const n = cnt[k] || 0; if (!n) continue; const w = Math.max(3, n / tot * 600); s += `<rect x="${x}" y="${y}" width="${w}" height="30" fill="${col}" opacity=".9"><title>${name.replace(/g(\d+)/g, (m, d) => "g" + [...d].map(t => SUBD[t]).join(""))}: ${n} ${lab}</title></rect>`; if (w > 40) s += `<text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-size="12" fill="var(--ink)" font-weight="700">${n}</text>`; else small.push(n + ' ' + (k === 'passes' ? 'pass' : k)); x += w; }
+    if (small.length) s += `<text x="${x + 6}" y="${y + 20}" font-size="11.5" fill="var(--ink-soft)">${small.join(' · ')}</text>`;
+    y += 46;
+  }
+  // second chart: candidates with an a2f block that fail condition (i)
+  const PF = DATA.pairfail, sc = { 1: 0, 2: 0, 3: 0, 0: 0 };
+  PF.forEach(r => sc[r.span]++);
+  y += 14;
+  s += `<text x="0" y="${y + 15}" font-size="12.5" fill="var(--ink)">a2f block, abelian square in g(xy):</text><text x="0" y="${y + 30}" font-size="11" fill="var(--ink-faint)">${PF.length} candidates</text>`;
+  let x = 300;
+  for (const [k, lab, col] of [[1, 'one block (XXX)', 'var(--fc)'], [2, 'two blocks (XXY, XYY)', 'var(--fd)'], [3, 'three blocks only (XYX, XYZ)', 'var(--bad)'], [0, 'no dangerous class', 'var(--gray)']]) {
+    const n = sc[k]; if (!n) continue; const w = n / PF.length * 640;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="30" fill="${col}" opacity=".9"><title>${n}: ${lab}</title></rect><text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-size="12" fill="var(--ink)" font-weight="700">${n}</text>`; x += w;
+  }
+  y += 48;
+  const lg = [...cats, [1, 'dangerous XXX', 'var(--fc)'], [2, 'dangerous XXY / XYY', 'var(--fd)'], [3, 'dangerous XYX / XYZ only', 'var(--bad)'], [0, 'no dangerous class', 'var(--gray)']];
+  lg.forEach(([k, lab, col], i) => s += `<rect x="${230 + (i % 3) * 260}" y="${y + Math.floor(i / 3) * 18}" width="11" height="11" fill="${col}"/><text x="${246 + (i % 3) * 260}" y="${y + 10 + Math.floor(i / 3) * 18}" font-size="11.5" fill="var(--ink-soft)">${lab}</text>`);
+  document.getElementById('fig6').innerHTML = `<svg viewBox="0 0 1000 ${y + 60}" width="1000" height="${y + 60}">${s}</svg>`;
+  const byFam = {}; PF.forEach(r => { byFam[r.fam] = (byFam[r.fam] || 0) + 1; });
+  document.getElementById('fam-text').innerHTML = `The one-letter mutants show how rigid <i>g</i><sub>85</sub> is: ${F.mut.block} of the ${F.mut.block + F.mut.pair} mutants already contain an abelian square inside the block <span class="A">A</span> itself, and the remaining ${F.mut.pair} has one inside a pair of blocks. In the <i>g</i><sub>109</sub> pattern with permuted slots, exactly the 12 published combinations pass, <span class="nw">w₄ ∈ {abcd, abdc, adbc, dabc}</span> and <span class="nw">w₃ ∈ {acd, adc, cad}</span>. Of the other 132, ${F.f109.block} fail inside one block and ${F.f109.pair} inside a pair. With free slots, 16 384 candidates, the result is the same: ${F.slot.block} fail inside one block, ${F.slot.pair} inside a pair, and the remaining ${F.slot.passes} are again exactly the published twelve, all of which pass the full test.</p><p>` +
+    `So, in these families, every candidate that passes condition (i) is a2f, and every other candidate fails inside one or two blocks. A candidate that passes (i) and still fails, like <i>g</i><sub>98</sub>, did not occur. To see what the cut-triple layers detect on their own, the last bar takes the ${PF.length} candidates whose block is a2f but which have an abelian square in some <i>g</i>(<i>xy</i>) with letters <i>x</i> ≠ <i>y</i>: ${byFam.W4 || 0} variants of <i>g</i><sub>85</sub> with a window of 4 letters rewritten, and ${(byFam.F109 || 0) + (byFam.SLOT || 0) + (byFam.MUT || 0)} from the families above. For ${sc[1]} of them, the one-block layer (<i>XXX</i>) already finds a dangerous class. For ${sc[2]} more, the smallest span is two blocks, and for ${sc[3]} only three-block classes are dangerous. The remaining ${sc[0]} fail only through the abelian squares inside some <i>g</i>(<i>xy</i>). Every dangerous class found was certified by a witness and an abelian square located in g(witness).`;
+})();
+
+// ---------- Examples 1–5 of the 2005 note
+// sch(rows): schematic block pictures in the style of the note. A row has items (blocks) made of
+// parts [label, width, key, flag]; flag 'f' = faded (outside the square). up/dn: braces between part keys.
+const SUB = '₀₁₂';
+const pA = 'p<tspan font-size="9" dy="3">A</tspan>', sA = 's<tspan font-size="9" dy="3">A</tspan>';
+function sch(rows) {
+  let s = '', y = 2, maxX = 0;
+  for (const R of rows) {
+    if (R.cap) { s += `<text x="0" y="${y + 13}" font-size="12.5" fill="var(--ink-soft)">${R.cap}</text>`; y += 22; }
+    const h = 24, top = y + (R.up ? 46 : 18), pos = {}, parts = [], blocks = [];
+    let x = 20;
+    for (const it of R.items) {
+      if (it === '…') { s += `<text x="${x + 9}" y="${top + 17}" text-anchor="middle" font-size="15" fill="var(--ink-soft)">…</text>`; x += 20; continue; }
+      const bx = x;
+      for (const [lab, w, key, fl] of it.p) { if (key) pos[key] = [x, x + w]; parts.push([x, w, lab, it.b, fl]); x += w; }
+      blocks.push([bx, x - bx, it.b, it.p.length > 1]); x += it.gap ?? 5;
+    }
+    maxX = Math.max(maxX, x);
+    if (R.sq) s += `<rect x="${pos[R.sq[0]][0]}" y="${top - 5}" width="${pos[R.sq[1]][1] - pos[R.sq[0]][0]}" height="${h + 10}" fill="var(--sq)"/>`;
+    for (const [px, w, lab, b, fl] of parts) {
+      s += `<rect x="${px}" y="${top}" width="${w}" height="${h}" fill="${b === 'g' ? 'var(--gray)' : FILL(b)}" opacity="${fl === 'f' ? .3 : .92}" stroke="var(--fig)" stroke-width="1"/>`;
+      if (lab) s += `<text x="${px + w / 2}" y="${top + 16.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" opacity="${fl === 'f' ? .45 : 1}">${lab}</text>`;
+    }
+    for (const [bx, w, b, split] of blocks) {
+      s += `<rect x="${bx}" y="${top}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+      if (split && b !== 'g') s += `<text x="${bx + w / 2}" y="${top - 5}" text-anchor="middle" font-size="12" font-weight="700" fill="${INK(b)}">${b.toUpperCase()}</text>`;
+    }
+    if (R.mid) { const mx = pos[R.mid][0]; s += `<line x1="${mx}" x2="${mx}" y1="${top - 3}" y2="${top + h + 8}" stroke="var(--hl)" stroke-width="2.4"/>`; }
+    for (const [a, b, lab] of R.up || []) s += brace(pos[a][0], pos[b][1], top - 19, lab, true, 'var(--ink)');
+    let lv = 0;
+    for (const [a, b, lab, l] of R.dn || []) { lv = Math.max(lv, l || 0); s += brace(pos[a][0], pos[b][1], top + h + 5 + (l || 0) * 24, lab, false, 'var(--hl)'); }
+    y = top + h + (R.dn ? 30 + lv * 24 : 8) + 10;
+  }
+  const W = Math.max(maxX + 10, 640);
+  return `<svg viewBox="0 0 ${W} ${y}" width="${W}" height="${y}">${s}</svg>`;
+}
+const F = 'f';
+// Example 1: u1 u2 inside CD
+document.getElementById('ex1').innerHTML = sch([
+  { cap: '1 · the short structure: u₁u₂ inside the two blocks CD',
+    items: [{ b: 'c', p: [['p₀', 70], ['s₀', 55, 's0']] }, { b: 'd', p: [['p₁', 38, 'p1'], ['u₂', 52, 'u2'], ['s₁', 70]] }],
+    up: [['s0', 'p1', 'u₁'], ['u2', 'u2', 'u₂']] },
+  { cap: '2 · the abelian square uv it forces in g(dacdbc) = DACDBC',
+    items: [{ b: 'd', p: [['p₁', 38, 0, F], ['u₂', 52, 0, F], ['s₁', 70, 's1a']] }, { b: 'a', p: [['A', 100]] },
+            { b: 'c', p: [['p₀', 70], ['s₀', 55, 's0b']] }, { b: 'd', p: [['p₁', 38, 'p1b'], ['u₂', 52, 'u2b'], ['s₁', 70]] },
+            { b: 'b', p: [['B', 116]] }, { b: 'c', p: [['p₀', 70, 'p0c'], ['s₀', 55, 0, F]] }],
+    sq: ['s1a', 'p0c'], mid: 'u2b', up: [['s0b', 'p1b', 'u₁'], ['u2b', 'u2b', 'u₂']], dn: [['s1a', 'p1b', 'u'], ['u2b', 'p0c', 'v']] }]);
+// Example 2: harmless DDC
+const box = (b, lab, key) => ({ b, p: [[lab, 36, key]], gap: 3 });
+document.getElementById('ex2').innerHTML = sch([
+  { cap: '1 · the cut triple in DDC: ũ, ṽ with ψ(ṽ) − ψ(ũ) = ψ(C) − ψ(D), not an abelian square',
+    items: [{ b: 'd', p: [['p₀', 55], ['s₀', 60, 's0']] }, { b: 'd', p: [['p₁', 60, 'p1'], ['s₁', 55, 's1']] }, { b: 'c', p: [['p₂', 65, 'p2'], ['s₂', 55]] }],
+    dn: [['s0', 'p1', 'ũ'], ['s1', 'p2', 'ṽ']] },
+  { cap: '2 · one more C in the first half, one more D in the second: the abelian square u*v* in g(dcddc)',
+    items: [{ b: 'd', p: [['p₀', 55, 0, F], ['s₀', 60, 's0']] }, { b: 'c', p: [['C', 120]] }, { b: 'd', p: [['p₁', 60, 'p1'], ['s₁', 55, 's1']] },
+            { b: 'd', p: [['D', 115]] }, { b: 'c', p: [['p₂', 65, 'p2'], ['s₂', 55, 0, F]] }],
+    sq: ['s0', 'p2'], mid: 's1', dn: [['s0', 'p1', 'u*'], ['s1', 'p2', 'v*']] },
+  { cap: '3 · in general, the abelian square uv with images U₁, U₂, V₁, V₂ in between and ψ(U₁U₂) = ψ(V₁V₂)',
+    items: [{ b: 'd', p: [['p₀', 55, 0, F], ['s₀', 60, 's0']] }, { b: 'g', p: [['U₁', 50]] }, { b: 'c', p: [['C', 120]] }, { b: 'g', p: [['U₂', 44]] },
+            { b: 'd', p: [['p₁', 60, 'p1'], ['s₁', 55, 's1']] }, { b: 'g', p: [['V₁', 46]] }, { b: 'd', p: [['D', 115]] }, { b: 'g', p: [['V₂', 48]] },
+            { b: 'c', p: [['p₂', 65, 'p2'], ['s₂', 55, 0, F]] }],
+    sq: ['s0', 'p2'], mid: 's1', dn: [['s0', 'p1', 'u'], ['s1', 'p2', 'v']] },
+  { cap: '4 · but the preimage d u′₁ c u′₂ d v′₁ d v′₂ c always contains the abelian square u′₁cu′₂d · v′₁dv′₂c',
+    items: [box('d', 'd'), box('g', 'u′₁', 'k1'), box('c', 'c'), box('g', 'u′₂'), box('d', 'd', 'k4'), box('g', 'v′₁', 'k5'), box('d', 'd'), box('g', 'v′₂'), box('c', 'c', 'k8')],
+    sq: ['k1', 'k8'], mid: 'k5', dn: [['k1', 'k4', 'u′₁cu′₂d'], ['k5', 'k8', 'v′₁dv′₂c']] }]);
+// Examples 3 and 4: one block A
+const Ablk = (k, fl) => ({ b: 'a', p: [[pA, 40, k + 'p', fl && fl[0]], ['u₁', 36, k + '1', fl && fl[1]], ['u₂', 30, k + '2', fl && fl[2]], [sA, 32, k + 's', fl && fl[3]]] });
+const Afull = { b: 'a', p: [['A', 138]] }, Cb = { b: 'c', p: [['C', 60]] }, Db = { b: 'd', p: [['D', 66]] }, Bb = { b: 'b', p: [['B', 80]] };
+document.getElementById('ex3').innerHTML = sch([
+  { cap: '1 · the short structure: u₁u₂ inside the single block A',
+    items: [{ b: 'a', p: [[pA, 80], ['u₁', 72, 'u1'], ['u₂', 60, 'u2'], [sA, 64]] }], up: [['u1', 'u1', 'u₁'], ['u2', 'u2', 'u₂']] },
+  { cap: '2 · the abelian square uv it forces in g(acadacbda) = ACADACBDA',
+    items: [Ablk('a', [F, F, F]), Cb, Afull, Db, Ablk('m'), Cb, Bb, Db, Ablk('e', [0, F, F, F])],
+    sq: ['as', 'ep'], mid: 'm2', up: [['m1', 'm1', 'u₁'], ['m2', 'm2', 'u₂']], dn: [['as', 'm1', 'u'], ['m2', 'ep', 'v']] }]);
+document.getElementById('ex4').innerHTML = sch([
+  { cap: '1 · the short structure: u₁u₂ inside the single block A, with u₂ counted twice',
+    items: [{ b: 'a', p: [[pA, 80], ['u₁', 60, 'u1'], ['u₂', 72, 'u2'], [sA, 64]] }], up: [['u1', 'u1', 'u₁'], ['u2', 'u2', 'u₂']] },
+  { cap: '2 · the abelian square uv it forces in g(acbdacada) = ACBDACADA',
+    items: [Ablk('a', [F, F]), Cb, Bb, Db, Ablk('m'), Cb, Afull, Db, Ablk('e', [0, F, F, F])],
+    sq: ['a2', 'ep'], mid: 'ms', up: [['m1', 'm1', 'u₁'], ['m2', 'm2', 'u₂']], dn: [['a2', 'm2', 'u'], ['ms', 'ep', 'v']] }]);
+
+// the same situations in real blocks
+function openInExplorer(mi, ri) { st.m = mi; st.k = ri; renderMorph(); document.getElementById('msel').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+const kM = (M, k) => [0, 1, 2, 3].map(j => k.reduce((t, q, i) => t + q * M.M[i][j], 0));
+const findClass = (name, x, k) => { const mi = DATA.morphisms.findIndex(m => m.name === name), M = DATA.morphisms[mi]; const ri = M.classes.findIndex(r => r.x === x && r.c.join() === k.join()); return [mi, M, ri, M.classes[ri]]; };
+function realXXX(el, name, k, cut, pieces, eq) {
+  const [mi, M, ri, r] = findClass(name, 'aaa', k);
+  if (!r) return;
+  const A = M.blocks.a, L = A.length, cw = 9.6, x0 = 20, y = 40, h = 24;
+  let s = stripe(A, x0, y, cw, h) + blockBox(x0, y, L * cw, h, 'a', '');
+  s += `<text x="${x0 + L * cw + 8}" y="${y + 17}" font-size="15" font-weight="700" fill="${INK('a')}">A</text>`;
+  cut.forEach((o, i) => {
+    const near = cut.some((q, j) => j < i && Math.abs(q - o) * cw < 50);   // stagger labels of close cuts
+    s += `<line x1="${x0 + o * cw}" x2="${x0 + o * cw}" y1="${y - 6}" y2="${y + h + (near ? 18 : 6)}" stroke="var(--ink)" stroke-width="2.4"/><text x="${x0 + o * cw}" y="${y + h + (near ? 30 : 18)}" text-anchor="middle" font-size="11" fill="var(--ink)">o${SUB[i]}=${o}</text>`;
+  });
+  for (const [f, t, lab] of pieces) s += brace(x0 + f * cw, x0 + t * cw, y - 8, `${lab} (${t - f})`, true, 'var(--ink)');
+  const [wh, wr] = witnessSVG(M, r, cut);
+  el.innerHTML = `<svg viewBox="0 0 900 ${y + h + 36}" width="900" height="${y + h + 36}">${s}</svg>` + wh +
+    `<div class="readout">${eq(A, M, r)}<br>${wr}</div><span class="seg"><button>open this class in the explorer</button></span>`;
+  el.querySelector('button').onclick = () => openInExplorer(mi, ri);
+}
+realXXX(document.getElementById('ex3r'), 'g85 (cacd→adba at 3–6)', [0, 1, 0, -1], [18, 50, 82], [[18, 50, 'u₁'], [50, 82, 'u₂']],
+  (A, M, r) => `ψ(u₂) − ψ(u₁) = ${vec(psi(A.slice(50, 82)).map((t, i) => t - psi(A.slice(18, 50))[i]))} = κ·M = ψ(B) − ψ(D) = ${vec(kM(M, r.c))}.`);
+realXXX(document.getElementById('ex4r'), 'g85 (cacd→adba at 3–6)', [-2, 0, 0, 1], [34, 76, 33], [[33, 34, 'u₁'], [34, 76, 'u₂']],
+  (A, M, r) => `ψ(u₁) + 2ψ(u₂) = ${vec(psi(A.slice(33, 34)).map((t, i) => t + 2 * psi(A.slice(34, 76))[i]))} = −κ·M = 2ψ(A) − ψ(D) = ${vec(kM(M, r.c).map(t => -t))}.`);
+
+// Example 5: the g98 twins in ABA (the note's ADA), real blocks
+(function () {
+  const [mi, M, ri, r] = findClass('g98', 'aba', [1, 0, 0, -1]);
+  if (!r) return;
+  const t = r.cuts.find(q => q.join() === '60,64,68') || r.cuts[0], tw = r.cuts.find(q => q[0] === t[2] && q[1] === t[1] && q[2] === t[0]);
+  const xs = ['a', 'b', 'a'], X = xs.map(l => M.blocks[l]), cw = 3.15, h = 24, y = 60;
+  let s = '', x = 20; const X0 = [];
+  xs.forEach((l, i) => { X0.push(x); s += stripe(X[i], x, y, cw, h) + blockBox(x, y, X[i].length * cw, h, l, '') + `<text x="${x + X[i].length * cw / 2}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--fig)" stroke-width="3">${l.toUpperCase()}</text>`; x += X[i].length * cw + 8; });
+  const px = c => c.map((o, i) => X0[i] + o * cw);
+  const P = px(t), Q = px(tw);
+  P.forEach((p, i) => s += `<line x1="${p}" x2="${p}" y1="${y - 6}" y2="${y + h}" stroke="var(--ink)" stroke-width="2.4"/>`);
+  Q.forEach((p, i) => s += `<line x1="${p}" x2="${p}" y1="${y}" y2="${y + h + 6}" stroke="var(--hl)" stroke-width="2.4" stroke-dasharray="3 2"/>`);
+  const L = X[0].length, len = c => [L - c[0] + c[1], X[1].length - c[1] + c[2]];
+  const [l1, l2] = len(t), [m1, m2] = len(tw);
+  s += brace(P[0], P[1], y - 8, `u₁ = s₀p₁ (${l1})`, true, 'var(--ink)') + brace(P[1], P[2], y - 8, `u₂ = s₁p₂ (${l2})`, true, 'var(--ink)');
+  s += brace(Q[0], Q[1], y + h + 8, `ū₁ (${m1})`, false, 'var(--hl)') + brace(Q[1], Q[2], y + h + 8, `ū₂ (${m2})`, false, 'var(--hl)');
+  s += `<text x="20" y="14" font-size="12.5" fill="var(--ink-soft)">1 · the twins: cuts (${t.join(', ')}) above and (${tw.join(', ')}) below, in the real blocks of ${gs('g98')}</text>`;
+  const seg = (c, i) => i === 0 ? X[0].slice(c[0]) + X[1].slice(0, c[1]) : X[1].slice(c[1]) + X[2].slice(0, c[2]);
+  const d = c => vec(psi(seg(c, 1)).map((q, i) => q - psi(seg(c, 0))[i]));
+  const [wh, wr] = witnessSVG(M, r, t);
+  document.getElementById('ex5').innerHTML = `<svg viewBox="0 0 1000 ${y + h + 34}" width="1000" height="${y + h + 34}">${s}</svg>` +
+    `<div class="ui" style="margin-top:6px">2 · the abelian square this structure forces in a long image word.</div>` + wh +
+    `<div class="readout">ψ(u₂) − ψ(u₁) = ${d(t)}, ψ(ū₂) − ψ(ū₁) = ${d(tw)}, ψ(A) − ψ(D) = ${vec(kM(M, r.c))}. |u₁u₂| + |ū₁ū₂| = ${l1 + l2} + ${m1 + m2} = ${l1 + l2 + m1 + m2} = 2·|AB|.<br>${wr}</div>` +
+    `<span class="seg"><button>open this class in the explorer</button></span>`;
+  document.querySelector('#ex5 button').onclick = () => openInExplorer(mi, ri);
+})();
+</script>
+</body>
+</html>

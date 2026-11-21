@@ -1,0 +1,14 @@
+{'block': 16366, 'pair': 6, 'pass_i': 12} 2
+Counter({'passes': 12})
+abcd|acd passes [] []
+abcd|adc passes [] []
+abcd|cad passes [] []
+abdc|acd passes [] []
+abdc|adc passes [] []
+abdc|cad passes [] []
+adbc|acd passes [] []
+adbc|adc passes [] []
+adbc|cad passes [] []
+dabc|acd passes [] []
+dabc|adc passes [] []
+dabc|cad passes [] []
