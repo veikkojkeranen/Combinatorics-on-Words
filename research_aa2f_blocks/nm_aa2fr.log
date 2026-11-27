@@ -1,0 +1,8 @@
+(1, 1, 1) aa2fr rej 60446 best 57 local 34% far 39748  d0: 17/13 d1: 100/91 d2: 100/91 d3: 100/91
+(2, 1, 1) aa2fr rej 4102 best 21 local 76% far 974  d0: 29/4 d1: 67/50 d2: 100/75 d3: 100/75
+(2, 2, 1) aa2fr rej 2685 best 27 local 94% far 162  d0: 5/0 d1: 100/25 d2: 100/54 d3: 100/54
+(2, 2, 2) aa2fr rej 266 best 36 local 71% far 78  d0: 67/0 d1: 97/9 d2: 100/41 d3: 100/67
+(3, 2, 1) aa2fr rej 10306 best 31 local 86% far 1493  d0: 13/5 d1: 52/27 d2: 82/52 d3: 100/74
+(3, 3, 2) aa2fr rej 62132 best 48 local 63% far 23074  d0: 43/2 d1: 72/18 d2: 80/46 d3: 88/75
+(3, 3, 3) aa2fr rej 81262 best 41 local 73% far 21662  d0: 5/5 d1: 36/20 d2: 44/31 d3: 75/51
+(4, 3, 2) aa2fr rej 37646 best 31 local 92% far 3000  d0: 3/0 d1: 51/11 d2: 53/20 d3: 79/38

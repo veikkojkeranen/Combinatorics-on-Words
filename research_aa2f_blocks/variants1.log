@@ -1,0 +1,12 @@
+{"name": "equal333+444_conn3", "mode": "aa2f", "blocks": 2634, "connectors": 36, "length": 134, "secs": 67.7, "verified": true}
+{"name": "equalP444_conn5", "mode": "aa2fr", "blocks": 540, "connectors": 222, "length": 124, "secs": 68.1, "verified": true}
+{"name": "equal333+444_conn3", "mode": "aa2fr", "blocks": 618, "connectors": 36, "length": 163, "secs": 68.2, "verified": true}
+{"name": "equalP444_conn5", "mode": "aa2f", "blocks": 2280, "connectors": 264, "length": 155, "secs": 71.3, "verified": true}
+{"name": "perm321+432_runs", "mode": "aa2fr", "blocks": 480, "connectors": 6, "length": 403, "secs": 81.7, "verified": true}
+{"name": "perm321+432_conn3", "mode": "aa2fr", "blocks": 480, "connectors": 36, "length": 432, "secs": 82.1, "verified": true}
+{"name": "cyc432_conn4", "mode": "aa2fr", "blocks": 168, "connectors": 96, "length": 246, "secs": 84.4, "verified": true}
+{"name": "cyc432_conn4", "mode": "aa2f", "blocks": 621, "connectors": 102, "length": 425, "secs": 86.2, "verified": true}
+{"name": "perm432_conn6", "mode": "aa2f", "blocks": 1242, "connectors": 624, "length": 515, "secs": 92.6, "verified": true}
+{"name": "perm432_conn6", "mode": "aa2fr", "blocks": 336, "connectors": 456, "length": 439, "secs": 99.5, "verified": true}
+{"name": "perm321+432_conn3", "mode": "aa2f", "blocks": 1470, "connectors": 36, "length": 822, "secs": 114.1, "verified": true}
+{"name": "perm321+432_runs", "mode": "aa2f", "blocks": 1470, "connectors": 6, "length": 1143, "secs": 125.7, "verified": true}

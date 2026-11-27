@@ -1,0 +1,58 @@
+{
+ "(1, 1, 1)": {
+  "len": 57,
+  "block": 58,
+  "block_chained": 0.7758620689655172,
+  "known": 57.41,
+  "known_chained": 0.684549730012193
+ },
+ "(2, 1, 1)": {
+  "len": 21,
+  "block": 17,
+  "block_chained": 0.6470588235294118,
+  "known": 11.07,
+  "known_chained": 0.33875338753387535
+ },
+ "(2, 2, 1)": {
+  "len": 27,
+  "block": 15,
+  "block_chained": 0.5333333333333333,
+  "known": 10.47,
+  "known_chained": 0.29608404966571156
+ },
+ "(2, 2, 2)": {
+  "len": 36,
+  "block": 20,
+  "block_chained": 0.75,
+  "known": 8.91,
+  "known_chained": 0.24130190796857465
+ },
+ "(3, 2, 1)": {
+  "len": 31,
+  "block": 15,
+  "block_chained": 0.4666666666666667,
+  "known": 7.0,
+  "known_chained": 0.23
+ },
+ "(3, 3, 2)": {
+  "len": 48,
+  "block": 30,
+  "block_chained": 0.7,
+  "known": 6.16,
+  "known_chained": 0.2418831168831169
+ },
+ "(3, 3, 3)": {
+  "len": 41,
+  "block": 15,
+  "block_chained": 0.6666666666666666,
+  "known": 4.66,
+  "known_chained": 0.2017167381974249
+ },
+ "(4, 3, 2)": {
+  "len": 31,
+  "block": 11,
+  "block_chained": 0.5454545454545454,
+  "known": 2.61,
+  "known_chained": 0.07662835249042145
+ }
+}

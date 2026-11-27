@@ -1,0 +1,12 @@
+{"kind": "block", "mode": "aa2fr", "rule": "cyclic", "P": [4, 3, 2], "pat": 5000, "jump": 20, "seed": 1, "length": 203, "secs": 7.3, "verified": true, "file": "fw_block_aa2fr_cyclic_432_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2fr", "rule": "cyclic", "P": [5, 4, 3], "pat": 5000, "jump": 20, "seed": 1, "length": 124, "secs": 10.2, "verified": true, "file": "fw_block_aa2fr_cyclic_543_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2fr", "rule": "permuted", "P": [5, 4, 3], "pat": 5000, "jump": 20, "seed": 1, "length": 225, "secs": 35.2, "verified": true, "file": "fw_block_aa2fr_permuted_543_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2fr", "rule": "near", "P": [5, 4, 3], "pat": 5000, "jump": 20, "seed": 1, "length": 193, "secs": 36.0, "verified": true, "file": "fw_block_aa2fr_near_543_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2fr", "rule": "near", "P": [4, 3, 2], "pat": 5000, "jump": 20, "seed": 1, "length": 163, "secs": 36.9, "verified": true, "file": "fw_block_aa2fr_near_432_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2f", "rule": "cyclic", "P": [5, 4, 3], "pat": 5000, "jump": 20, "seed": 1, "length": 206, "secs": 40.8, "verified": true, "file": "fw_block_aa2f_cyclic_543_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2f", "rule": "near", "P": [5, 4, 3], "pat": 5000, "jump": 20, "seed": 1, "length": 230, "secs": 44.0, "verified": true, "file": "fw_block_aa2f_near_543_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2f", "rule": "near", "P": [4, 3, 2], "pat": 5000, "jump": 20, "seed": 1, "length": 331, "secs": 45.0, "verified": true, "file": "fw_block_aa2f_near_432_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2fr", "rule": "permuted", "P": [4, 3, 2], "pat": 5000, "jump": 20, "seed": 1, "length": 315, "secs": 45.0, "verified": true, "file": "fw_block_aa2fr_permuted_432_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2f", "rule": "permuted", "P": [5, 4, 3], "pat": 5000, "jump": 20, "seed": 1, "length": 338, "secs": 45.2, "verified": true, "file": "fw_block_aa2f_permuted_543_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2f", "rule": "permuted", "P": [4, 3, 2], "pat": 5000, "jump": 20, "seed": 1, "length": 351, "secs": 45.6, "verified": true, "file": "fw_block_aa2f_permuted_432_p5000_j20_s1.txt"}
+{"kind": "block", "mode": "aa2f", "rule": "cyclic", "P": [4, 3, 2], "pat": 5000, "jump": 20, "seed": 1, "length": 381, "secs": 48.3, "verified": true, "file": "fw_block_aa2f_cyclic_432_p5000_j20_s1.txt"}

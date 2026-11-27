@@ -1,0 +1,16 @@
+aa2fr P=(3, 2, 1) equal     1 vectors, pool     24: blocks    4, length    31, exhausted, verified True
+aa2fr P=(3, 2, 1) cyclic    3 vectors, pool     72: blocks   12, length    87, time limit, verified True
+aa2fr P=(3, 2, 1) permuted  6 vectors, pool    144: blocks   37, length   272, time limit, verified True
+aa2fr P=(3, 2, 1) near      7 vectors, pool    102: blocks   12, length   101, time limit, verified True
+aa2fr P=(3, 3, 2) equal     1 vectors, pool     44: blocks    5, length    48, exhausted, verified True
+aa2fr P=(3, 3, 2) cyclic    3 vectors, pool    132: blocks   31, length   306, time limit, verified True
+aa2fr P=(3, 3, 2) permuted  3 vectors, pool    132: blocks   31, length   306, time limit, verified True
+aa2fr P=(3, 3, 2) near      7 vectors, pool    272: blocks   24, length   239, time limit, verified True
+aa2fr P=(4, 3, 2) equal     1 vectors, pool     56: blocks    3, length    31, exhausted, verified True
+aa2fr P=(4, 3, 2) cyclic    3 vectors, pool    168: blocks   18, length   193, time limit, verified True
+aa2fr P=(4, 3, 2) permuted  6 vectors, pool    336: blocks   19, length   203, time limit, verified True
+aa2fr P=(4, 3, 2) near      7 vectors, pool    386: blocks   11, length   119, time limit, verified True
+aa2fr P=(3, 3, 3) equal     1 vectors, pool     78: blocks    4, length    41, exhausted, verified True
+aa2fr P=(3, 3, 3) cyclic    1 vectors, pool     78: blocks    4, length    41, exhausted, verified True
+aa2fr P=(3, 3, 3) permuted  1 vectors, pool     78: blocks    4, length    41, exhausted, verified True
+aa2fr P=(3, 3, 3) near      7 vectors, pool    414: blocks   19, length   201, time limit, verified True
