@@ -1,3 +1,13 @@
+# Writing rules for pages and notes
+
+- Write in "we".
+- Never start a sentence with a symbol or a formula.
+- Always write "abelian square" in full.
+- Never break a line before "=".
+- Use non-breaking spaces around mathematical expressions.
+- Write indices as subscripts.
+- Byline: "V. Keränen", the date, and "Computations and drawings with Claude Code".
+
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
