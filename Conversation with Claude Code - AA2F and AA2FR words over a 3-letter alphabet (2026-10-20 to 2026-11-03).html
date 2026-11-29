@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AA2F conversation log</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--soft:#5b6168;--rule:#e2ded6;--user:#eef2f8;--code:#f1efe9;--acc:#1F5FAD}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191c;--fg:#e6e6e3;--soft:#a2a7ad;--rule:#33373c;--user:#1f2733;--code:#24272b;--acc:#6FA8FF}}
+:root[data-theme="dark"]{--bg:#17191c;--fg:#e6e6e3;--soft:#a2a7ad;--rule:#33373c;--user:#1f2733;--code:#24272b;--acc:#6FA8FF}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:1.6rem;line-height:1.3;margin:0 0 6px}
+.sub,.d{color:var(--soft);font-size:.88rem}
+a{color:var(--acc)}
+details{margin:18px 0 28px;border:1px solid var(--rule);border-radius:6px;padding:8px 14px}
+details ol{padding-left:22px;font-size:.9rem}details li{margin:3px 0}details a{text-decoration:none;color:var(--fg)}
+section{border-top:1px solid var(--rule);padding-top:22px;margin-top:22px}
+.who{font:600 .85rem/1.4 system-ui,sans-serif;letter-spacing:.02em;margin-bottom:6px}
+.who.claude{margin-top:18px;color:var(--acc)}
+.user{background:var(--user);border-radius:6px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{overflow-wrap:anywhere}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:var(--code);padding:1px 4px;border-radius:3px}
+pre{background:var(--code);padding:10px 12px;border-radius:6px;overflow:auto}pre code{padding:0;background:none}
+table{border-collapse:collapse;display:block;overflow:auto;font-size:.92rem}th,td{border:1px solid var(--rule);padding:4px 8px}
+blockquote{border-left:3px solid var(--rule);margin:0;padding-left:12px;color:var(--soft)}
+</style></head><body><main>
+<h1>Conversation with Claude Code: AA2F and AA2FR words over a 3-letter alphabet</h1>
+<div class="sub">2026-10-20 – 2026-11-03 · 45 messages from V. Keränen with Claude Code's replies (tool calls omitted)</div>
+<details><summary>Contents</summary><ol><li><a href="#m1"><span class="d">20 Oct 2026, 20:43</span> A subsequent—and potentially extensive—research topic would be to explore the use of a2f (abelian square-free)…</a></li>
+<li><a href="#m2"><span class="d">20 Oct 2026, 22:28</span> Yes, try the five-letter backbone experiment: search a sparse 5-letter a2f morphism together with a sliding-bl…</a></li>
+<li><a href="#m3"><span class="d">21 Oct 2026, 19:05</span> Thank you. Some questions: What do these lines mean in the note? Section 2 ℤk Section 5 Each run either requir…</a></li>
+<li><a href="#m4"><span class="d">21 Oct 2026, 23:20</span> Thank you. Please tighten the note’s wording. However, before that, it still looks to me that there is a typo …</a></li>
+<li><a href="#m5"><span class="d">21 Oct 2026, 23:27</span> *[screenshot attached]* Thanks. One thing, the table looks odd now. The titles for columns are not alligned.</a></li>
+<li><a href="#m6"><span class="d">22 Oct 2026, 20:30</span> Thank you. I was still pondering Proposition 2 and its w = "aaacaaabbbcccaaabaaacaaabbbcbbbabbbcccaaabcabbbccc…</a></li>
+<li><a href="#m7"><span class="d">22 Oct 2026, 21:27</span> Please add this observation into the .html.</a></li>
+<li><a href="#m8"><span class="d">22 Oct 2026, 21:41</span> Great. Thank you. Two small edits. 1) Proposition 2: aaacaaabbbcccaaabaaacaaabbbcbbbabbbcccaaabcabbbcccaaabaaa…</a></li>
+<li><a href="#m9"><span class="d">22 Oct 2026, 21:47</span> Still one edit: V. Keränen Working notes, 20 October 2026 Experiments run with Claude Code --&gt; V. Keränen Work…</a></li>
+<li><a href="#m10"><span class="d">22 Oct 2026, 21:51</span> Please commit From four-letter a2f words to ternary aa2f words - experiments.html together with the folder res…</a></li>
+<li><a href="#m11"><span class="d">22 Oct 2026, 21:54</span> Thanks. Can you open GitNexus for me?</a></li>
+<li><a href="#m12"><span class="d">22 Oct 2026, 23:12</span> Please commit also myFunctionDefinitions_22.10.2026.wl. Thank you.</a></li>
+<li><a href="#m13"><span class="d">22 Oct 2026, 23:17</span> Why I cannot see myFunctionDefinitions_22.10.2026.wl in GitNexus though PleasantsMorphism5Letters.wl shows jus…</a></li>
+<li><a href="#m14"><span class="d">22 Oct 2026, 23:24</span> It's fine now. Thank you.</a></li>
+<li><a href="#m15"><span class="d">24 Oct 2026, 19:18</span> Can you show the five letter shadow word for research_4to3/data/joint5_011234.txt?</a></li>
+<li><a href="#m16"><span class="d">24 Oct 2026, 19:34</span> Yes, please try to extend it to longer five-letter a2f words for a computationally reasonable lengths on both …</a></li>
+<li><a href="#m17"><span class="d">24 Oct 2026, 20:09</span> Yes, add the extension result for the 603-letter word and its shadow to the HTML note.</a></li>
+<li><a href="#m18"><span class="d">24 Oct 2026, 22:24</span> Commit and push the updated note, exp11_extend_shadow.js and data/extend/ to GitHub.</a></li>
+<li><a href="#m19"><span class="d">24 Oct 2026, 22:26</span> Great. Thank you very much!</a></li>
+<li><a href="#m20"><span class="d">25 Oct 2026, 14:56</span> This could be interesting web page regarding fragile structures in g85^2(x)m where x is a letter in {a,b,c,d}:…</a></li>
+<li><a href="#m21"><span class="d">25 Oct 2026, 15:58</span> Let's study the the longest uxv further. What happens in the next iteration step, in g85^3(a)? I mean that uxv…</a></li>
+<li><a href="#m22"><span class="d">25 Oct 2026, 17:00</span> Thank you! You said: The 771-pattern sits in g85²(a) as …c·u·a·v·b…, exactly as you said. In g85³(a), any uxv …</a></li>
+<li><a href="#m23"><span class="d">25 Oct 2026, 17:11</span> Please add this uxv lifting analysis to the HTML note. Name the file as 'From four-or-more-letter a2f words to…</a></li>
+<li><a href="#m24"><span class="d">25 Oct 2026, 19:30</span> Thank you. Some small edits still: The meaning of the subscript 1, and actually the whole norm structure, shou…</a></li>
+<li><a href="#m25"><span class="d">25 Oct 2026, 19:39</span> Thank you. Looks great now. Please commit the new files to GitHub; including the new NearMissesInsideG85^2(a)-…</a></li>
+<li><a href="#m26"><span class="d">26 Oct 2026, 12:52</span> Just noticed that in D:\GitHub\Combinatorics-on-Words\research_4to3\data\nearmiss\g85sq_near_misses.txt, Psi(u…</a></li>
+<li><a href="#m27"><span class="d">26 Oct 2026, 12:59</span> I thought only the first one would need the change, the rest Psi(u) and Psi(v) would then be clear. Can you pl…</a></li>
+<li><a href="#m28"><span class="d">26 Oct 2026, 13:02</span> Thanks. It 's fine now.</a></li>
+<li><a href="#m29"><span class="d">1 Nov 2026, 19:47</span> Could you consider the cases of a2f and aa2f (using 4- and 3-letter alphabets) from an entirely new perspectiv…</a></li>
+<li><a href="#m30"><span class="d">1 Nov 2026, 21:10</span> Thanks. How do I read 1 (D). Where to start abcacd and end with bdcbca? Also, please excange the colours of c …</a></li>
+<li><a href="#m31"><span class="d">1 Nov 2026, 22:05</span> Thanks. Figure 1 (D) is great now. Could you make Figure 1 (A) an interactive 3D object (a rectangular paralle…</a></li>
+<li><a href="#m32"><span class="d">1 Nov 2026, 22:30</span> Wonderful indeed! How would Figure (C) look on a sphere? The connecting lines between a and d can pass through…</a></li>
+<li><a href="#m33"><span class="d">1 Nov 2026, 22:35</span> Great. Can you think of a 3D shape for Figure (B) as well?</a></li>
+<li><a href="#m34"><span class="d">1 Nov 2026, 22:54</span> Thank you. Tetrahedron is an excellent shape in this context!</a></li>
+<li><a href="#m35"><span class="d">1 Nov 2026, 23:00</span> Please do add the fifth panel with tetrahedron as a 3D version of (D).</a></li>
+<li><a href="#m36"><span class="d">1 Nov 2026, 23:09</span> Very cute! By chance, I made something similar 22 years ago at https://algebra.fi/keranen/JavaApplet/4LetterWa…</a></li>
+<li><a href="#m37"><span class="d">1 Nov 2026, 23:15</span> Could you please show start and end also in (C).</a></li>
+<li><a href="#m38"><span class="d">1 Nov 2026, 23:22</span> Change the subtitle 'A plane geometry for abelian square-free words over four letters and aa2f words over thre…</a></li>
+<li><a href="#m39"><span class="d">1 Nov 2026, 23:25</span> Yes, change the file name.</a></li>
+<li><a href="#m40"><span class="d">1 Nov 2026, 23:26</span> Commit and push</a></li>
+<li><a href="#m41"><span class="d">2 Nov 2026, 20:53</span> Let's take the challenge and invent something completely new for the cases of a2f and aa2f (using 4- and 3-let…</a></li>
+<li><a href="#m42"><span class="d">2 Nov 2026, 21:23</span> Thank you very much. I will need some time to digest 🙂 -- Meanwhile, please explain the meaning of the words …</a></li>
+<li><a href="#m43"><span class="d">2 Nov 2026, 21:45</span> Thank you. The new copyable factors and Parikh vectors part is just wonderful. One edit: now the right lower l…</a></li>
+<li><a href="#m44"><span class="d">3 Nov 2026, 14:05</span> How can I save this discussion into a single file?</a></li>
+<li><a href="#m45"><span class="d">3 Nov 2026, 14:07</span> Thank you. Please make both HTML and Markdown file.</a></li></ol></details>
+<section id="m1">
+<div class="who">1. V. Keränen <span class="d">20 Oct 2026, 20:43</span></div>
+<div class="user">A subsequent—and potentially extensive—research topic would be to explore the use of a2f (abelian square-free) words over a 4-letter alphabet to construct aa2f (almost abelian square-free), or aa2fr (r: restriction added), words over a 3-letter alphabet.
+The goal would be to find a systematic method for constructing very long (ideally infinitely long) aa2f, or aa2fr, words in the 3-letter case. 
+
+To begin with, suitable starting points for the 4-letter a2f case could be the files located in the main folder:
+
+g85structures.html
+g85_g98.html
+
+Using these, one should attempt to generate words of the aa2f, or aa2fr, type, such as in
+
+aa2f15796_aa2f25379_aa2fr1928+More.html
+
+Perhaps the style could be somehow similar to that used in
+
+On the abelian square avoidance in words over a ternary alphabet - a geometric approach.html .
+
+It is worth noting that for a2f words over a 4-letter alphabet {a, b, c, d}, one can introduce additional letters — e, f, g, h, etc. —
+either by inserting them between existing letters (ensuring no two identical letters appear consecutively)
+or by partially replacing a letter (say, 'd') here and there with another letter (such as 'e').
+These operations do not alter the a2f property, but they may allow for a more diverse structure,
+potentially leading to the construction of aa2f, or even aa2fr, words over a 3-letter alphabet.
+
+New ideas are very welcome!</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;ve read the g85 pages, the aa2f/aa2fr page and the geometric-approach note. Next I&#39;ll run experiments: use the g85 word as a fixed skeleton and search only over how each <code>d</code> gets resolved.</p>
+
+<p>Every pair failed, which looks suspicious. Quick sanity check: are consecutive 40-blocks of a known aa2fr word in the file, and does the checker accept their concatenation?</p>
+
+<p>The bug was mine: the file has CRLF line endings, so my filter kept only a single block. Fixing that and rerunning:</p>
+
+<p>While those run, I&#39;ll check the aa2f analogue (9 molecules a…ccc into 4 classes): is there also a hard length bound for decorated 4-letter a2f words?</p>
+
+<p>Small non-symmetric molecule morphisms top out around 160 as well. I have enough for a write-up. Two last details: the explicit square in the real word w′, and the 85-letter extremal example.</p>
+
+<p>The plain run is still going. Meanwhile I&#39;ll independently verify the saved witness words: the 85-letter extremal example and the 5-class decorated word.</p>
+
+<p>Both witnesses verify. Now the write-up, styled like your geometric-approach page.</p>
+
+<p>Renders fine. A final check on the plain-search comparison run, then I&#39;ll wrap up.</p>
+
+<p>I ran a series of experiments on the question. I wrote them up as [From four-letter a2f words to ternary aa2f words - experiments.html](From four-letter a2f words to ternary aa2f words - experiments.html), styled like your geometric-approach page; it&#39;s open in the browser pane. The scripts are in <a href="research_4to3/">research_4to3/</a>. The short answer: taking g85 as a fixed skeleton fails almost immediately, and there is an exact length limit when the skeleton has 4 letters.</p>
+<p><strong>Main findings</strong></p>
+<ol>
+<li><p><strong>Run-length view (Proposition 1).</strong> Treat each maximal run as one letter: a, b, c, aaa, bbb, ccc (I call these molecules). Then every aa2fr word becomes an abelian square-free word over those 6 letters, and every aa2f word one over 9 (adding aa, bb, cc). This checks out on aa2fr3268 and aa2f25379. The reverse direction fails for two reasons:</p>
+<ul>
+<li>aaa counts three times in the real Parikh vector.</li>
+<li>A real square can cut a run in the middle.</li>
+</ul>
+</li>
+<li><p><strong>Effect on the geometric note.</strong> Its claim is correct for the squares it defines: squares that respect the double-width letters, where ȧ counts once. But the real ternary word w′ built from g85(a) contains the square <strong>ca|ac</strong> at length 14, which cuts the double letter ȧ = aa.</p>
+</li>
+<li><p><strong>Fixed constructions from g85 all die early.</strong> I tried:</p>
+<ul>
+<li>replacing the d&#39;s by short words;</li>
+<li>context-dependent codings;</li>
+<li>uniform morphisms {a,b,c,d} → {a,b,c}^m;</li>
+<li>splitting letters, and inserting a new letter e;</li>
+<li>Pleasants&#39; 5-letter word as the skeleton;</li>
+<li>morphisms acting directly on the molecule alphabet.</li>
+</ul>
+<p>Most cases were searched completely. All of them stop within roughly 13 to 218 ternary letters.</p>
+</li>
+<li><p><strong>Exact limit for 4 letters (Proposition 2, computer-verified).</strong> Suppose an aa2fr word is a &quot;decorated 4-letter a2f word&quot;, meaning its molecules can be grouped into 4 classes so that the class word is abelian square-free. Then it has length at most 85. All 65 groupings were searched to completion, and the bound is reached. None of the published record words can be grouped down to 4 or 5 classes this way either.</p>
+</li>
+<li><p><strong>Five letters is the critical case.</strong> With 5 classes, for example {a}, {b,c}, {aaa}, {bbb}, {ccc}, I found a word of length 603 and the search hadn&#39;t finished. In your terms: inserting one extra letter is exactly the step that might make the construction work.</p>
+</li>
+</ol>
+<p><strong>Caveats</strong></p>
+<ul>
+<li>Proposition 2 rests only on my JavaScript searches. It&#39;s worth re-checking in Wolfram Language before you cite it.</li>
+<li>The aa2f version (9 molecules, 4 classes) is still open: the best search reached 303 without finishing.</li>
+<li>One background search, plain aa2fr search on the same budget, was still running when I finished. It is the ≥ 1401 comparison number on the page.</li>
+</ul>
+<p>The page&#39;s last section lists next steps. The most promising are a sparser 5-letter skeleton paired with a rule for choosing b or c, and proving candidate morphisms correct with Rao–Rosenfeld&#39;s method. Nothing is committed yet.</p>
+</div>
+</section>
+<section id="m2">
+<div class="who">2. V. Keränen <span class="d">20 Oct 2026, 22:28</span></div>
+<div class="user">Yes, try the five-letter backbone experiment: search a sparse 5-letter a2f morphism together with a sliding-block rule for the b/c choice.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Found a real bug: H(start)[0] wasn&#39;t pinned to the start letter, so the generated word wasn&#39;t guaranteed to be a true fixed point. Fixing it:</p>
+
+<p>While the 10 scans run (about 4 minutes), I&#39;ll write an independent verifier. It rebuilds the word by iterating H directly, applies the rule, and re-checks everything from scratch.</p>
+
+<p>The metric works. Now a broad campaign: image lengths 8–40, three rule types, backbone a2f vs free, 6 random option orders × 4 start letters each. That&#39;s 42 parallel jobs of about 6 minutes each.</p>
+
+<p>The verifier needs to stop where an image letter is still unset (&#39;?&#39;). The first two lines already agree with the search: aa2f prefixes 384 and 324 match. Fixing the cut and rerunning:</p>
+
+<p>One table row (image lengths 3–7) rests on a partial run. Checking it properly:</p>
+
+<p>With an a2f backbone, every image length 3–7 is exhaustive for every rule, maximum 136. That&#39;s a clean result, so I&#39;ll put it in the note.</p>
+
+<p>No five-letter backbone worked: no morphism tried could sustain itself, and the best fixed-point prefix is 417 letters. That stays below the 603 that free search with the same five-class split already reaches. The results are now section 5 of [the note](From four-letter a2f words to ternary aa2f words - experiments.html).</p>
+<p><strong>What was searched</strong></p>
+<ul>
+<li><strong>The backbone</strong> is a morphism H on five letters P, Q, R, S, T, standing for the classes {a}, {b,c}, {aaa}, {bbb}, {ccc}. The candidate word is the fixed point H^ω.</li>
+<li><strong>The b/c rule</strong> decides each Q. It depends either on the 1–3 backbone letters to its left, or on the parent letter and position inside its image. That second form makes the whole thing a morphic word over six letters.</li>
+<li><strong>The search</strong> builds the images and the rule lazily, with backtracking, while generating the fixed point. Each run either requires the backbone itself to be a2f or not.</li>
+</ul>
+<p><strong>Results</strong></p>
+<ul>
+<li><strong>Images of length 3–7:</strong> with an a2f backbone, every case was searched completely for every rule, and the maximum is 136 letters.</li>
+<li><strong>Images of length 8–40:</strong> I ran 42 configurations with random restarts; the table shows the best of each image length:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>image length</th>
+<th>best prefix</th>
+<th>longest forced streak</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8</td>
+<td>157</td>
+<td>29</td>
+</tr>
+<tr>
+<td>16</td>
+<td>282</td>
+<td>39</td>
+</tr>
+<tr>
+<td>24</td>
+<td>384</td>
+<td>64</td>
+</tr>
+<tr>
+<td>40</td>
+<td>417</td>
+<td>42</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Forced streak</strong> means the longest stretch of molecules that followed entirely from images and rule entries already fixed, with no new choice. A working morphism would make it grow without bound. It never gets past about one or two image blocks, so every prefix still depends on fresh choices.</li>
+<li><strong>The b/c rule hardly matters</strong>, which makes the morphism H the bottleneck. With longer images, requiring the backbone to be a2f helps rather than hurts, because it prunes the search.</li>
+<li><strong>Checked independently:</strong> I rebuilt the best results by iterating H directly and applying the rule, and the aa2f lengths agree with the search. On the way I found and fixed a bug in my first version, which hadn&#39;t forced H(start) to begin with the start letter. The results above are all from after the fix.</li>
+</ul>
+<p><strong>What this means:</strong> five-letter backbones aren&#39;t ruled out, but finding H by blind search up to image length 40 isn&#39;t enough. By analogy with g85 needing length 85 for four letters, a working H may need images in the hundreds. The note now suggests a different route: first grow long decorated five-class words with the fast C++ backtracker, then look for morphic structure in their backbones, and only then fix H.</p>
+<p>The new code is <a href="research_4to3/backbone5.js">research_4to3/backbone5.js</a>, with the driver <a href="research_4to3/exp10_backbone_long.js">exp10_backbone_long.js</a> and the checker <a href="research_4to3/backbone5_verify.js">backbone5_verify.js</a>. Raw results are in <code>data/bb5/</code> and <code>data/bb5long/</code>.</p>
+</div>
+</section>
+<section id="m3">
+<div class="who">3. V. Keränen <span class="d">21 Oct 2026, 19:05</span></div>
+<div class="user">Thank you. Some questions:
+
+What do these lines mean in the note?
+
+Section 2
+
+ℤk
+
+Section 5
+
+Each run either requires the backbone itself to be a2f (a2f) or not (free). 
+
+---
+
+Finally, please explain the concepts of the subsection (of Section 2) shown below in detail. I mean especially the role of kernel vector, eigenvalues, imbalance, maximal distance, the differences Ψ(x) − Ψ(y) are not confined near the diagonal, to reach the kernel direction eventually :
+
+There is also a global obstruction for morphisms φ from four to three letters. The 3 × 4 Parikh matrix of φ has a nonzero kernel vector k, so φ(x)φ(y) is an abelian square whenever Ψ(x) − Ψ(y) ∈ ℤk for adjacent factors x, y. The Parikh matrix of g85 is circulant, with letter counts (19, 21, 27, 18) and eigenvalue moduli 85, 8.544, 7, 8.544. Its imbalance therefore grows like n^0.48. Measured on factors of length 10, 10², …, 10⁵, the maximal distance from n/4 · (1,1,1,1) is 3.3, 11, 32, 96 and 265. Since this tube keeps widening, the differences Ψ(x) − Ψ(y) are not confined near the diagonal. They can be expected to reach the kernel direction eventually, at some scale fixed by k.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><h5>1. What &quot;ℤ<strong>k</strong>&quot; means (Section 2)</h5>
+<p><strong>k</strong> is a vector in ℤ⁴. <strong>ℤk</strong> = {…, −2<strong>k</strong>, −<strong>k</strong>, 0, <strong>k</strong>, 2<strong>k</strong>, …} is the set of all integer multiples of <strong>k</strong>: the lattice points on the line through the origin in the direction <strong>k</strong>. So &quot;Ψ(x) − Ψ(y) ∈ ℤ<strong>k</strong>&quot; means Ψ(x) − Ψ(y) = t·<strong>k</strong> for some integer t.</p>
+<p>Strictly it should read ℤ<strong>k</strong> \ {0}. In practice t = 0 never happens: x and y are adjacent in an a2f word, so Ψ(x) ≠ Ψ(y).</p>
+<h5>2. &quot;a2f&quot; vs &quot;free&quot; (Section 5)</h5>
+<p>In every run the decorated ternary word is tested for aa2fr. The two modes differ in one extra test:</p>
+<ul>
+<li><strong>a2f mode:</strong> the backbone word over P, Q, R, S, T must <em>also</em> be abelian square-free, including period 1. This is exactly your idea: the ternary word is a decoration of an a2f five-letter word.</li>
+<li><strong>free mode:</strong> the backbone is not checked at all. It is any five-letter morphic word whose decoration happens to be aa2fr.</li>
+</ul>
+<p>Free mode is a looser search. The verification showed that free-mode backbones are in fact far from a2f: their a2f prefixes were only 4–19 letters.</p>
+<h5>3. The &quot;global obstruction&quot; paragraph in detail</h5>
+<h6>(a) The Parikh matrix and its kernel vector</h6>
+<p>Let φ: {a,b,c,d}* → {a,b,c}* be a morphism. Its Parikh matrix M is the 3 × 4 matrix whose column for letter x is Ψ(φ(x)). For every word x,</p>
+<p>  Ψ(φ(x)) = M · Ψ(x).</p>
+<p>M has 3 rows and 4 columns, so its rank is at most 3. By rank–nullity it has a nonzero kernel vector, and since M is an integer matrix, the kernel vector can be scaled to an integer vector <strong>k</strong> with M<strong>k</strong> = 0.</p>
+<p>Now let xy be a factor of the four-letter word with Ψ(x) − Ψ(y) = t<strong>k</strong>. Then</p>
+<p>  Ψ(φ(x)) − Ψ(φ(y)) = M(Ψ(x) − Ψ(y)) = t·M<strong>k</strong> = 0.</p>
+<p>So φ(x) and φ(y) have the same Parikh vector, and therefore the same length, and φ(x)φ(y) is an abelian square in the image. Note that x and y themselves need <em>not</em> have equal lengths: |x| − |y| = t·(sum of the entries of <strong>k</strong>).</p>
+<p><strong>Example.</strong> Take φ(a) = a, φ(b) = b, φ(c) = c, φ(d) = abc. The columns are e_a, e_b, e_c and (1,1,1), so <strong>k</strong> = (1,1,1,−1). Take x = abc and y = d, giving Ψ(x) − Ψ(y) = <strong>k</strong>. The factor abcd occurs in the g85 fixed point (it is not among the eight missing length-4 factors). Its image is abc|abc, a square.</p>
+<p>The point is that a four-letter a2f word only guarantees Ψ(x) ≠ Ψ(y). A 4 → 3 morphism collapses one direction, and the a2f property says nothing about differences lying along that direction.</p>
+<h6>(b) Frequencies, eigenvalues and imbalance</h6>
+<p>The g85 matrix A is 4 × 4, with column x equal to Ψ(g85(x)). Because the images are cyclic shifts of g85(a), A is <strong>circulant</strong>: its first column is (19, 21, 27, 18) and the others are rotations of it. Circulant matrices have known eigenvectors (Fourier vectors) and eigenvalues λ_j = Σ c_m i^{jm}:</p>
+<ul>
+<li>λ₀ = 19 + 21 + 27 + 18 = <strong>85</strong>, with eigenvector (1,1,1,1). So all four letters have frequency exactly 1/4.</li>
+<li>λ₁, λ₃ = 19 + 21i − 27 − 18i = −8 ± 3i, with modulus √73 = <strong>8.544</strong>.</li>
+<li>λ₂ = 19 − 21 + 27 − 18 = <strong>7</strong>, with eigenvector (1,−1,1,−1).</li>
+</ul>
+<p>The <strong>imbalance</strong> of a factor x of length n is how far its Parikh vector is from the ideal n/4·(1,1,1,1). Write Ψ(x) = (n/4)(1,1,1,1) + e(x), where e(x) is the error, the part perpendicular to the diagonal.</p>
+<p>Applying g85 once multiplies the length by 85, but the error components only by 8.544 (or 7). After m substitution steps the length is about 85^m and the error about 8.544^m. Since 8.544^m = (85^m)^α with α = ln 8.544 / ln 85 ≈ <strong>0.483</strong>, the error grows like n^0.48: roughly like √n, much slower than n but without bound.</p>
+<p>&quot;Maximal distance&quot; is the measured quantity: max over (sampled) factors of length n of |Ψ(x) − n/4·(1,1,1,1)|. The values 3.3, 11, 32, 96 and 265 for n = 10, …, 10⁵ grow by about 3× per factor 10. Since 10^0.48 ≈ 3, this confirms the exponent.</p>
+<h6>(c) The tube picture</h6>
+<p>Plot the Parikh vectors of all factors as points in ℝ⁴. They lie inside a <strong>tube</strong> around the diagonal ray ℝ·(1,1,1,1). At distance n along the diagonal, the tube&#39;s radius is about C·n^0.48. It keeps widening, but ever more slowly relative to n.</p>
+<p>Split any vector into a diagonal part and a perpendicular part. For a difference of adjacent factors,</p>
+<p>  Ψ(x) − Ψ(y) = ((|x| − |y|)/4)·(1,1,1,1) + (e(x) − e(y)).</p>
+<p>The perpendicular part, e(x) − e(y), is at most about twice the tube radius.</p>
+<p>Now split <strong>k</strong> the same way: <strong>k</strong> = (Σk/4)(1,1,1,1) + <strong>k</strong>⊥. Here <strong>k</strong>⊥ ≠ 0 always. If <strong>k</strong> were parallel to (1,1,1,1), then M<strong>k</strong> would be a multiple of the sum of all columns of M, which is a nonzero vector with nonnegative entries.</p>
+<p>To get Ψ(x) − Ψ(y) = t<strong>k</strong>, the perpendicular part must equal t·<strong>k</strong>⊥, so the imbalance must reach at least |<strong>k</strong>⊥|. This gives two cases:</p>
+<ul>
+<li><strong>Bounded tube.</strong> If the tube had <em>bounded</em> width W, which happens when all non-Perron eigenvalues have modulus &lt; 1, then any **k** with |**k**⊥| &gt; 2W could never be hit. That word would then have no aligned abelian squares under φ, ever. This is the &quot;confined near the diagonal&quot; case, and it would be the hopeful case for a 4 → 3 construction.</li>
+<li><strong>Widening tube (g85).</strong> For g85 the tube widens like n^0.48. So once factors are long enough, about n ≈ (|<strong>k</strong>⊥|/C)^{1/0.48} ≈ |<strong>k</strong>⊥|^2 in order of magnitude, differences as large as <strong>k</strong>⊥ do occur. That threshold is the &quot;scale fixed by <strong>k</strong>&quot;.</li>
+</ul>
+<h6>(d) How strong the claim is</h6>
+<p>&quot;Can be expected to reach the kernel direction eventually&quot; is a heuristic, not a theorem. A wide enough tube is <em>necessary</em> for a hit, but not sufficient. Some adjacent pair x, y must land exactly on a lattice point t<strong>k</strong>. For a word as rich as g85 that is very likely, but I did not prove it. A proof would need something like Rao–Rosenfeld&#39;s template method.</p>
+<p>In the experiments this global argument never came into play anyway. The uniform morphisms (E4) already failed locally within the first ~10 letters of g85, long before the scale where the kernel argument applies. Its role in the note is to explain why plain 4 → 3 morphisms should not be expected to work even if the local problems were solved.</p>
+<p>If you like, I can tighten the note&#39;s wording: &quot;ℤ<strong>k</strong> \ {0}&quot;, the bounded-tube contrast, and the heuristic status of the last sentence.</p>
+</div>
+</section>
+<section id="m4">
+<div class="who">4. V. Keränen <span class="d">21 Oct 2026, 23:20</span></div>
+<div class="user">Thank you. Please tighten the note’s wording. However, before that, it still looks to me that there is a typo in 'Each run either requires the backbone itself to be a2f (a2f) or not (free).' At least, I cannot parse its meaning.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>You&#39;re right: that sentence was badly put. It used &quot;a2f&quot; both as a property and as the name of a mode, which is why it wouldn&#39;t parse. Both passages in [the note](From four-letter a2f words to ternary aa2f words - experiments.html) are now rewritten.</p>
+<p><strong>Section 5, the old sentence</strong>, now reads:</p>
+<blockquote>
+<p>Every run checks that the decorated ternary word is aa2fr. Runs come in two modes, which differ in one extra test. In <code>a2f</code> mode, the backbone word over P, Q, R, S, T must itself be abelian square-free, which is the decoration idea of section 3. In <code>free</code> mode, the backbone is not checked at all.</p>
+</blockquote>
+<p><strong>Section 2, the global-obstruction paragraph</strong>, is now three short labelled steps:</p>
+<ul>
+<li><strong>Kernel.</strong><ul>
+<li>Defines M by its columns Ψ(φ(x)), so that Ψ(φ(u)) = M Ψ(u).</li>
+<li>Explains why a nonzero integer kernel vector <strong>k</strong> exists, and defines ℤ<strong>k</strong> explicitly.</li>
+<li>States the condition with t ≠ 0, and notes that x and y may have different lengths.</li>
+<li>Gives the concrete example: with φ(d) = abc, the factor abcd maps to abc|abc.</li>
+</ul>
+</li>
+<li><strong>Imbalance.</strong><ul>
+<li>Defines the error e(x), the gap between the factor&#39;s Parikh vector and n/4·(1,1,1,1).</li>
+<li>Gives the actual eigenvalues: 85, −8 ± 3i (modulus 8.544), and 7.</li>
+<li>Explains why the error grows like n^0.48, and shows that the measured values fit (about 3× per factor 10).</li>
+<li>Introduces the &quot;tube&quot; picture.</li>
+</ul>
+</li>
+<li><strong>Reaching the kernel.</strong><ul>
+<li>Splits <strong>k</strong> into a diagonal part and a perpendicular part <strong>k</strong>⊥, and shows <strong>k</strong>⊥ ≠ 0.</li>
+<li>Contrasts a tube of bounded width, which would protect against aligned squares, with g85&#39;s widening tube.</li>
+<li>Gives the rough scale, factor lengths around |<strong>k</strong>⊥|².</li>
+<li>States plainly that this part is a heuristic, not a theorem.</li>
+<li>Notes that in the experiments the morphisms failed locally long before that scale.</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="m5">
+<div class="who">5. V. Keränen <span class="d">21 Oct 2026, 23:27</span></div>
+<div class="user">*[screenshot attached]*
+
+Thanks. One thing, the table looks odd now. The titles for columns are not alligned.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Fixed. The column headers were left-aligned while the numbers below them were right-aligned, so I&#39;ve right-aligned the headers to match. The long text in the 3–7 row was also stretching the middle column, so that row now shows just <strong>145*</strong>. The detail moved to a footnote under the table: the maximum is 136 in <code>a2f</code> mode (searched exhaustively for every rule) and 145 in <code>free</code> mode. I checked the result in the browser pane, and every header now sits over its column.</p>
+</div>
+</section>
+<section id="m6">
+<div class="who">6. V. Keränen <span class="d">22 Oct 2026, 20:30</span></div>
+<div class="user">Thank you. I was still pondering Proposition 2 and its
+
+w = "aaacaaabbbcccaaabaaacaaabbbcbbbabbbcccaaabcabbbcccaaabaaacaaabbbcbbbabbbcccaaabbbcbbb";
+
+Let
+w5a = "aaacaa";
+w5b = "bbcbbb";
+w18 = "abbbcccaaabaaacaaa";
+w18smir = StringReplace[StringReverse[w18], {"a" -&gt; "b", "b" -&gt; "a"}] ;
+w36 = w18 &lt;&gt; w18smir;
+
+Then, cutely enough
+w5a &lt;&gt; w36 &lt;&gt; "c" &lt;&gt; w36 &lt;&gt; w5b == w
+holds true.
+
+A question:
+Is  ws = "cbcdbcacbcdbdadbcabadbcacbcdbdadbcdbd" the shadow, or underlying, word of w, or how was the shadow word constructed for Proposition 2?
+
+Btw, ws is a2f but it is not a factor of any known a2f endomorphism of {a,b,c,d}*, at least not of any g(a). Thus we do not as yet know whether it can be extended to the left and to the right in an a2f fashion or not.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>ws is indeed the shadow. The extension result is surprising, though, so I&#39;ll check whether the search was exhausted or just hit its node limit:</p>
+
+<p>Striking: the search is exhausted after just 16 nodes on each side. Let me list every one-sided extension by brute force, as a cross-check:</p>
+
+<p>Yes, ws is exactly the shadow of w. I recomputed it and got your string letter for letter.</p>
+<p><strong>How the shadow is built</strong></p>
+<p>For the partition {a, b}, {c, ccc}, {aaa}, {bbb}:</p>
+<ol>
+<li>Split w into its 37 maximal runs (molecules): aaa · c · aaa · bbb · ccc · aaa · b · aaa · c · …</li>
+<li>Replace each molecule by the name of its class. The search named the classes a, b, c, d in the order they appear in the partition list: {a, b} → a, {c, ccc} → b, {aaa} → c, {bbb} → d.</li>
+</ol>
+<p>This gives ws = cbcdbcacbcdbdadbcabadbcacbcdbdadbcdbd. The letter names carry no meaning, so any renaming of the four shadow letters describes the same object.</p>
+<p><strong>Your question about extending ws: it can&#39;t be extended far</strong></p>
+<p>I searched exhaustively for a2f extensions of ws over {a, b, c, d}:</p>
+<ul>
+<li><strong>Right:</strong> only ws·a, ws·ab and ws·aba are a2f. Every fourth letter creates an abelian square.</li>
+<li><strong>Left:</strong> only a·ws, ba·ws and aba·ws are a2f, mirroring the right side.</li>
+<li><strong>Both sides:</strong> aba·ws·aba (43 letters) is a2f and is a dead end in both directions. It is the longest two-sided a2f extension there is.</li>
+</ul>
+<p>So ws is not a factor of <em>any</em> infinite a2f word, and in particular not of any fixed point g(a)…. That explains why you couldn&#39;t find it in the known endomorphisms.</p>
+<p><strong>Connection to Proposition 2</strong></p>
+<p>This fits the proposition. The longest decorated word has a shadow that is boxed in on both sides, so the 85-letter maximum isn&#39;t just where the search happened to stop. The extremal words of the 4-class decoration are words whose shadows can&#39;t continue as a2f words at all.</p>
+<p>Your observation that w = w5a·w36·c·w36·w5b, with w36 = w18·mirror-swapped(w18), shows up in the shadow too. The extensions are symmetric (aba on both sides), which matches the symmetric structure you found. The symmetry is probably what lets the word reach 85 before both ends get stuck at once.</p>
+</div>
+</section>
+<section id="m7">
+<div class="who">7. V. Keränen <span class="d">22 Oct 2026, 21:27</span></div>
+<div class="user">Please add this observation into the .html.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;ll confirm the decomposition numerically before leaving it in the note:</p>
+
+<p>I&#39;ve added your observation to [the note](From four-letter a2f words to ternary aa2f words - experiments.html) as a new subsection, <strong>&quot;The extremal word and its shadow&quot;</strong>, right after the Proposition 2 box. It contains:</p>
+<ul>
+<li><strong>Your decomposition</strong> w = w5a · w36 · c · w36 · w5b, where w36 is w18 followed by its mirror (reversed, with a and b swapped). I checked it in code before adding it.</li>
+<li><strong>How the shadow is built:</strong> w is split into its 37 runs, and each run is replaced by the name of its class. This gives ws. The class names are arbitrary.</li>
+<li><strong>The dead-end result:</strong><ul>
+<li>only <code>a</code>, <code>ab</code>, <code>aba</code> extend ws on the right, and <code>a</code>, <code>ba</code>, <code>aba</code> on the left;</li>
+<li>aba · ws · aba (43 letters) is the longest two-sided extension and is stuck in both directions;</li>
+<li>so ws is not a factor of any infinite four-letter a2f word.</li>
+</ul>
+</li>
+<li><strong>The link to Proposition 2:</strong> the maximum of 85 comes from the shadow being boxed in on both sides, not from where the search stopped. The section also suggests, labelled as a possibility, that the symmetric structure is what lets both ends get stuck at once.</li>
+</ul>
+<p>A small credit line credits the decomposition and the &quot;not in any known g(a)&quot; observation to you, and notes that the extension search is computer-verified. Change the wording if you&#39;d prefer otherwise.</p>
+</div>
+</section>
+<section id="m8">
+<div class="who">8. V. Keränen <span class="d">22 Oct 2026, 21:41</span></div>
+<div class="user">Great. Thank you. Two small edits. 1) Proposition 2: aaacaaabbbcccaaabaaacaaabbbcbbbabbbcccaaabcabbbcccaaabaaacaaabbbcbbbabbbcccaaabbbcbbb --&gt; w = aaacaaabbbcccaaabaaacaaabbbcbbbabbbcccaaabcabbbcccaaabaaacaaabbbcbbbabbbcccaaabbbcbbb 2) The decomposition of w and the observation that ws occurs in no known g(a) are due to V. Keränen (21 October 2026). The extension search is computer-verified. --&gt; The decomposition of w and the observation that ws occurs in no known a2f g(a) are due to V. Keränen (22 October 2026). The extension search is computer-verified.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;ve made both edits in [the note](From four-letter a2f words to ternary aa2f words - experiments.html):</p>
+<ol>
+<li>In Proposition 2, the 85-letter word now starts with &quot;<em>w</em> = &quot;. The <em>w</em> is set in italic serif, so it reads as a variable rather than as part of the word.</li>
+<li>The credit line now says &quot;no known a2f <em>g</em>(a)&quot; and is dated 22 October 2026.</li>
+</ol>
+</div>
+</section>
+<section id="m9">
+<div class="who">9. V. Keränen <span class="d">22 Oct 2026, 21:47</span></div>
+<div class="user">Still one edit: V. Keränen
+Working notes, 20 October 2026
+Experiments run with Claude Code --&gt; V. Keränen
+Working notes, 22 October 2026
+Experiments run with Claude Code</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;ve changed the byline date to 22 October 2026; the rest of the byline is unchanged.</p>
+</div>
+</section>
+<section id="m10">
+<div class="who">10. V. Keränen <span class="d">22 Oct 2026, 21:51</span></div>
+<div class="user">Please commit From four-letter a2f words to ternary aa2f words - experiments.html together with the folder research_4to3, and On the abelian square avoidance in words over a ternary alphabet - a geometric approach.html to GitHub.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I ran GitNexus <code>detect_changes</code>: low risk, with no indexed symbols or execution flows affected (these are all new files). Committing and pushing:</p>
+
+<p>The commit was made locally, but GitHub rejected the push because the remote <code>main</code> has commits that aren&#39;t here yet. Let me see what they are before integrating:</p>
+
+<p>The remote has one extra commit, which adds <code>PleasantsMorphism5Letters.wl</code>. You have an untracked local copy of that file, so I&#39;ll check whether the two are identical before rebasing:</p>
+
+<p>They&#39;re identical, so nothing is lost. I&#39;ll move your local copy to the scratchpad as a backup so the rebase can restore the tracked version, then rebase and push:</p>
+
+<p>Your two pre-existing unstaged deletions (&quot;Dynamic web page under construction…&quot;) block the rebase. I&#39;ll use <code>--autostash</code>, which sets them aside and puts them back afterwards unchanged:</p>
+
+<p>All three items are on GitHub on <code>main</code>, as commit <strong>b649439</strong>:</p>
+<ul>
+<li><code>From four-letter a2f words to ternary aa2f words - experiments.html</code></li>
+<li>the <code>research_4to3/</code> folder: the scripts plus the <code>data/</code> results and logs, 87 files</li>
+<li><code>On the abelian square avoidance in words over a ternary alphabet - a geometric approach.html</code></li>
+</ul>
+<p><strong>What happened during the push</strong></p>
+<ul>
+<li>GitHub&#39;s <code>main</code> had one commit not yet on your machine: &quot;Add Wolfram Language tests for Pleasants&#39; 5-letter endomorphism&quot;. I placed your commit on top of it rather than overwriting it, so the history is a straight line.</li>
+<li>That commit adds <code>PleasantsMorphism5Letters.wl</code>. Your untracked local copy was byte-identical to it, so I moved it aside and Git restored the tracked version in the same place. A backup is at <code>C:\Users\Veikko\AppData\Local\Temp\claude\D--GitHub-Combinatorics-on-Words\44196da5-af2f-4252-abc5-e6de411721e9\scratchpad\PleasantsMorphism5Letters.wl.bak</code>.</li>
+<li>Your two unrelated pending deletions (&quot;Dynamic web page under construction&quot; and its <code>.txt</code>) were set aside during the update and put back afterwards. They are still uncommitted, as before.</li>
+<li>The other untracked files (the <code>.nb</code> notebooks, PDFs and other HTML pages) were not included.</li>
+</ul>
+<p>Before committing, I ran GitNexus <code>detect_changes</code> as your CLAUDE.md requires: low risk, no indexed symbols or execution flows affected. Separately, GitNexus reports its index as out of date; <code>node .gitnexus/run.cjs analyze</code> refreshes it whenever convenient.</p>
+</div>
+</section>
+<section id="m11">
+<div class="who">11. V. Keränen <span class="d">22 Oct 2026, 21:54</span></div>
+<div class="user">Thanks. Can you open GitNexus for me?</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>GitNexus&#39;s viewer is a web UI that connects to a local server (<code>gitnexus serve</code>). I&#39;ll check its options, and refresh the out-of-date index first so the graph shows today&#39;s files:</p>
+
+<p>The index is refreshed: 545 nodes, 979 edges, 32 flows, now including the new <code>research_4to3</code> scripts. Next I&#39;ll start the GitNexus server in the browser pane:</p>
+
+<p>GitNexus is open in the browser pane, showing the <strong>Combinatorics-on-Words</strong> knowledge graph. The file tree is on the left, the graph in the middle, and the search bar at the top.</p>
+<p>To get there:</p>
+<ul>
+<li><strong>Index refreshed first.</strong> The index was out of date, so I re-ran <code>analyze</code> first. It now has 545 nodes, 979 edges, 20 clusters and 32 flows, including the new <code>research_4to3</code> scripts.</li>
+<li><strong>Local server started.</strong> I ran <code>gitnexus serve</code> on port 4747 and opened the repository in its web UI, at <a href="http://localhost:4747">http://localhost:4747</a>.</li>
+</ul>
+<p>To reopen it later, I added a <code>.claude/launch.json</code> entry named <code>gitnexus</code>. That lets it be started again from the app with one click. From a terminal you can run:</p>
+<pre><code class="language-bash">node .gitnexus/run.cjs serve
+</code></pre>
+<p>Re-indexing also updated the symbol counts in <code>CLAUDE.md</code> and <code>AGENTS.md</code>, and I created <code>.claude/launch.json</code>. None of these are committed.</p>
+</div>
+</section>
+<section id="m12">
+<div class="who">12. V. Keränen <span class="d">22 Oct 2026, 23:12</span></div>
+<div class="user">Please commit also myFunctionDefinitions_22.10.2026.wl. Thank you.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>A 62 KB Wolfram package of function definitions, with no credentials in it. Committing just this file:</p>
+
+<p><code>myFunctionDefinitions_22.10.2026.wl</code> is now on GitHub, as commit <strong>ec0820b</strong> on <code>main</code>. It went in on its own; there were no new remote commits this time, so the push went straight through. GitNexus <code>detect_changes</code> reported low risk, with no indexed symbols affected.</p>
+<p>Still uncommitted locally:</p>
+<ul>
+<li><code>CLAUDE.md</code> and <code>AGENTS.md</code> (symbol counts updated by re-indexing)</li>
+<li><code>.claude/launch.json</code> (the GitNexus launcher)</li>
+<li>your two pending &quot;Dynamic web page under construction&quot; deletions</li>
+</ul>
+</div>
+</section>
+<section id="m13">
+<div class="who">13. V. Keränen <span class="d">22 Oct 2026, 23:17</span></div>
+<div class="user">Why I cannot see myFunctionDefinitions_22.10.2026.wl in GitNexus though  PleasantsMorphism5Letters.wl shows just fine?</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>The file tree shows only 26 files, far fewer than the index holds. Let me see what the UI actually receives from the server:</p>
+
+<p>The server now serves the file. I&#39;ll open the repository in the UI and confirm it appears in the file tree:</p>
+
+<p>It&#39;s fixed: <code>myFunctionDefinitions_22.10.2026.wl</code> now shows in the GitNexus file tree, open in the browser pane.</p>
+<p><strong>Why it was missing</strong></p>
+<ul>
+<li>The file was always in GitNexus&#39;s index on disk. A direct graph query found it next to <code>PleasantsMorphism5Letters.wl</code>.</li>
+<li>The web UI, however, was showing a different, older graph. The server log shows that after I opened GitNexus, two re-analyses and one <strong>upload</strong> analysis were started from inside the UI (the &quot;analyze&quot; / upload buttons there). Each one rebuilt the graph the UI loads, and that graph had 117 files without the new one.</li>
+<li>Most likely the upload analysis only covered the files that were uploaded, and the in-UI analysis ran before the file was committed. The server then kept serving that version until it was restarted.</li>
+</ul>
+<p><strong>What I did</strong></p>
+<ol>
+<li>I re-ran <code>analyze</code> from the command line. The index is now at commit ec0820b: 114 files, 546 symbols.</li>
+<li>I restarted the GitNexus server and checked that the graph it serves now contains the file (118 file paths).</li>
+<li>I reopened the repository in the UI, and the file is listed.</li>
+</ol>
+<p><strong>To avoid this in future:</strong> after adding files, refresh the index from the terminal rather than with the UI&#39;s analyze or upload buttons, then reload the page:</p>
+<pre><code class="language-bash">node .gitnexus/run.cjs analyze
+</code></pre>
+<p>GitNexus doesn&#39;t understand Wolfram Language, so <code>.wl</code> files appear as file nodes only, with no functions or call graph inside them. That&#39;s also why <code>PleasantsMorphism5Letters.wl</code> shows as a single node.</p>
+</div>
+</section>
+<section id="m14">
+<div class="who">14. V. Keränen <span class="d">22 Oct 2026, 23:24</span></div>
+<div class="user">It's fine now. Thank you.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>You&#39;re welcome. I&#39;ve saved a short note in my memory for this project: if a file is ever missing in the GitNexus UI, the fix is to re-analyze from the command line and restart the server. That way I&#39;ll recognise the situation straight away next time.</p>
+</div>
+</section>
+<section id="m15">
+<div class="who">15. V. Keränen <span class="d">24 Oct 2026, 19:18</span></div>
+<div class="user">Can you show the five letter shadow word for research_4to3/data/joint5_011234.txt?</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Here is the five-letter shadow of the 603-letter word in <code>research_4to3/data/joint5_011234.txt</code>.</p>
+<p><strong>How it&#39;s built.</strong> The ternary word splits into 263 molecules (maximal runs). Each molecule is replaced by the letter of its class:</p>
+<table>
+<thead>
+<tr>
+<th>class</th>
+<th>{a}</th>
+<th>{b, c}</th>
+<th>{aaa}</th>
+<th>{bbb}</th>
+<th>{ccc}</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>shadow letter</td>
+<td>a</td>
+<td>b</td>
+<td>c</td>
+<td>d</td>
+<td>e</td>
+</tr>
+</tbody></table>
+<p>As with ws, the letter names are arbitrary.</p>
+<p><strong>The shadow word</strong> has 263 letters, shown in rows of 60:</p>
+<pre><code>abaeabcbadceadbaebecbebadbdcdecbabcdcedcdbdadedcedeaebecbedc
+becbabcdcedcdbdadedcecbabcdbdadeaebecedcdbdadedcedeaebecedcd
+bdadeaebecbabcdcedeaebecedcecbabcdabdeabcbadeaebecbedadbdcba
+bcecdedadbdcdecdcbabcecdedadbdcbabceabedabcdabdeaebecedcecba
+bcdcedeabdcecbabcdcecbc
+</code></pre>
+<p>I re-checked both properties from scratch: the shadow is abelian square-free over {a, b, c, d, e}, and the ternary word is aa2fr.</p>
+<p><strong>Letter counts:</strong> a 39, b 54, c 54, d 59, e 57. The letter a (single a&#39;s) is clearly rarer than the others. In this shadow the letter b stands for both single b&#39;s and single c&#39;s, so it absorbs what would otherwise be two letters.</p>
+<p>I didn&#39;t run an extension test on this shadow like the one for ws. I can, if you&#39;d like to know whether it is a dead end too or extends to longer five-letter a2f words.</p>
+</div>
+</section>
+<section id="m16">
+<div class="who">16. V. Keränen <span class="d">24 Oct 2026, 19:34</span></div>
+<div class="user">Yes, please try to extend it to longer five-letter a2f words for a computationally reasonable lengths on both sides.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;ll start with the pure shadow extension: 3000 letters on each side.</p>
+
+<p>As a pure five-letter a2f word, the shadow extends easily: 3000 letters on each side in milliseconds, with almost no backtracking. Let me push that much further:</p>
+
+<p>Striking: the decorated word cannot be extended by even <strong>one</strong> molecule on either side. Let me cross-check by brute force and record <em>why</em> each candidate fails:</p>
+
+<p>One extra check: on the right, appending <code>c</code> is blocked <em>only</em> by the shadow (<code>cb|cb</code>), not by the ternary word. So, ignoring the shadow, how far can the ternary word itself go to the right?</p>
+
+<p>The ternary word itself is almost a dead end:</p>
+
+<p>The answer depends on which property has to be kept. On its own the shadow extends without limit as far as I tested, but the decorated ternary word cannot be extended at all.</p>
+<p><strong>1. The shadow alone (five-letter a2f): it extends easily</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Added</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>right</td>
+<td>+20 000 letters</td>
+<td>target reached in under 0.5 s</td>
+</tr>
+<tr>
+<td>left</td>
+<td>+20 000 letters</td>
+<td>target reached in under 0.5 s</td>
+</tr>
+<tr>
+<td>two-sided</td>
+<td>20 000 + 263 + 20 000 = <strong>40 263 letters</strong></td>
+<td>checked from scratch: a2f, original shadow sits at position 20 000</td>
+</tr>
+</tbody></table>
+<p>The search hardly had to backtrack: about 2.6 search steps per added letter. Five-letter a2f words are plentiful, so there&#39;s nothing special about this shadow. The extended words are in <code>research_4to3/data/extend/</code>: the 40 263-letter one in <code>joint5_pure_two_sided.txt</code>, and a 6 263-letter one (3000 per side) in <code>joint5_pure_two_sided_3000.txt</code>.</p>
+<p><strong>2. Keeping the decoration (shadow a2f and ternary aa2fr): impossible, even by one molecule</strong></p>
+<p>The search was exhaustive and finished after 6 attempts per side. A brute-force check of all 12 cases gives the reasons:</p>
+<table>
+<thead>
+<tr>
+<th>added molecule</th>
+<th>right side fails because</th>
+<th>left side fails because</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>run merges with neighbour; aa|aa</td>
+<td>run merges; shadow a|a</td>
+</tr>
+<tr>
+<td>b</td>
+<td>shadow cb|cb; ternary aba|aab</td>
+<td>shadow and ternary ba|ba</td>
+</tr>
+<tr>
+<td>c</td>
+<td><strong>only</strong> shadow cb|cb</td>
+<td>shadow ba|ba; ternary cabac|ccaba</td>
+</tr>
+<tr>
+<td>aaa</td>
+<td>run merges; shadow c|c</td>
+<td>run merges; aa|aa</td>
+</tr>
+<tr>
+<td>bbb</td>
+<td>shadow (period 61); ternary aba|aab</td>
+<td>ternary ba|ba</td>
+</tr>
+<tr>
+<td>ccc</td>
+<td>ternary (period 19)</td>
+<td>ternary cabac|ccaba</td>
+</tr>
+</tbody></table>
+<p><strong>3. Even without the shadow, the ternary word is almost stuck</strong></p>
+<ul>
+<li><strong>Left:</strong> no letter a, b or c can be added, not even under plain aa2f rules. The word is a dead end on that side as an aa2f word.</li>
+<li><strong>Right:</strong> exactly one letter fits, <code>c</code>, and then nothing more under either aa2f or aa2fr (exhaustive).</li>
+</ul>
+<p><strong>What this means</strong></p>
+<p>This matches the ws case in one way and differs in another. As before, the maximal word is boxed in, but here the box is the ternary word itself, not the shadow. The five-letter shadow has plenty of room to continue. The aa2fr word built on it ran into a dead end of the kind you described for aa2fr2107, where a long prefix already forces the end.</p>
+<p>To find longer decorated words, the search therefore has to backtrack deep into the word, not just extend the ends. That&#39;s consistent with the chronological search stalling near 600.</p>
+</div>
+</section>
+<section id="m17">
+<div class="who">17. V. Keränen <span class="d">24 Oct 2026, 20:09</span></div>
+<div class="user">Yes, add the extension result for the 603-letter word and its shadow to the HTML note.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;ve added the extension result to [the note](From four-letter a2f words to ternary aa2f words - experiments.html) as a new subsection, <strong>&quot;Extending the 603-letter word and its shadow&quot;</strong>. It sits in section 3, right after the collapsible block with the 603-letter word, and it renders correctly in the browser pane. It contains:</p>
+<ul>
+<li><strong>The shadow:</strong> the class naming {a}, {b,c}, {aaa}, {bbb}, {ccc} → a, b, c, d, e, the 263-letter shadow word itself, and its letter counts.</li>
+<li><strong>Three results, one per property kept:</strong><ol>
+<li>The shadow alone extends freely: a two-sided extension to 40 263 letters, checked from scratch.</li>
+<li>The decorated word can&#39;t be extended by even one molecule on either side (exhaustive, and confirmed case by case). On the right, the only blocker for <code>c</code> is the shadow square cb|cb.</li>
+<li>Even the ternary word alone is stuck: nothing fits on the left, and only <code>c</code> fits on the right.</li>
+</ol>
+</li>
+<li><strong>Interpretation:</strong> here the ternary aa2fr word is boxed in, while the shadow has plenty of room. That&#39;s the opposite of the four-letter case, where the shadow ws itself was the dead end. The case resembles aa2fr2107, and it explains why the search stalls near 600 letters.</li>
+</ul>
+<p>The footer now also lists <code>exp11_extend_shadow.js</code> and the <code>data/extend/</code> folder.</p>
+</div>
+</section>
+<section id="m18">
+<div class="who">18. V. Keränen <span class="d">24 Oct 2026, 22:24</span></div>
+<div class="user">Commit and push the updated note, exp11_extend_shadow.js and data/extend/ to GitHub.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Pushed. Per the earlier GitNexus lesson, I&#39;ll also refresh the index so the new script and data show up there:</p>
+
+<p>The note update is on GitHub, as commit <strong>aed1d78</strong> on <code>main</code>. It contains exactly the four files you asked for:</p>
+<ul>
+<li><code>From four-letter a2f words to ternary aa2f words - experiments.html</code></li>
+<li><code>research_4to3/exp11_extend_shadow.js</code></li>
+<li><code>research_4to3/data/extend/joint5_pure_two_sided.txt</code>, the 40 263-letter extended shadow</li>
+<li><code>research_4to3/data/extend/joint5_pure_two_sided_3000.txt</code>, the 6 263-letter version</li>
+</ul>
+<p>Nothing new was waiting on GitHub this time, so the push went straight through. GitNexus <code>detect_changes</code> reported low risk, with no indexed symbols affected.</p>
+<p>I also refreshed the GitNexus index from the command line: 586 nodes, 1 033 edges, 33 flows. If the GitNexus page is still open, reload it to see the new script; if the server isn&#39;t running any more, start it with the <code>gitnexus</code> entry.</p>
+<p>Still uncommitted locally, as before:</p>
+<ul>
+<li><code>CLAUDE.md</code> and <code>AGENTS.md</code> (symbol counts from re-indexing)</li>
+<li><code>.claude/launch.json</code></li>
+<li>the two &quot;Dynamic web page under construction&quot; deletions</li>
+</ul>
+</div>
+</section>
+<section id="m19">
+<div class="who">19. V. Keränen <span class="d">24 Oct 2026, 22:26</span></div>
+<div class="user">Great. Thank you very much!</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>You&#39;re very welcome, and thank you for the questions along the way. Your decomposition of the 85-letter word and the ws dead-end observation sharpened the note.</p>
+<p>Everything is on GitHub: the note, the <code>research_4to3</code> scripts, and the data behind it. The most promising next step is still the one in section 6. Grow long decorated five-class words with the fast C++ backtracker, backtracking deep rather than only at the ends, and then look for morphic structure in their shadows. Good luck with it!</p>
+</div>
+</section>
+<section id="m20">
+<div class="who">20. V. Keränen <span class="d">25 Oct 2026, 14:56</span></div>
+<div class="user">This could be interesting web page regarding fragile structures in g85^2(x)m where x is a letter in {a,b,c,d}: NearMissesInsideG85^2(a)-UXVandUVpatternsWhereUandVareCommutativelyEquivalentAndXisIn{a,b,c,d}forUXVandUVhasOneLetterDifference.html -- can you extract the uxv and uv structures from those images?</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I extracted both structures exactly. Instead of reading 1000+ letters off the JPEGs, I searched g85²(a) (length 7225) for every pattern of each kind. Then I matched the results against where the pink (u) and orange (v) highlighting starts and ends in the figures. The starts, ends and the single letter x all agree with the images. Positions below count from 1.</p>
+<p><strong>1. The uxv pattern: |u| = |v| = 771, x = <code>a</code></strong></p>
+<ul>
+<li>u occupies positions 3949–4719, x is at 4720, and v occupies 4721–5491.</li>
+<li>Ψ(u) = Ψ(v) = (198, 184, 195, 194) for (a, b, c, d).</li>
+<li>u = <code>dcacbabdabacadcbcdca…cadabacabadbabcbdbad</code></li>
+<li>v = <code>cdadbdcbabcbdbcabadb…dadcadabacadcdbcdcac</code></li>
+</ul>
+<p>Removing the single letter x = <code>a</code> would leave an abelian square of period 771.</p>
+<p><strong>2. The uv pattern: |u| = |v| = 1153, differing by one letter</strong></p>
+<ul>
+<li>u occupies positions 4132–5284, and v occupies 5285–6437.</li>
+<li>Ψ(u) = (307, 279, 279, 288) and Ψ(v) = (306, 279, 279, 289). So u has one more <code>a</code> and one fewer <code>d</code> than v: Ψ(u) − Ψ(v) = e_a − e_d.</li>
+<li>u = <code>dcbcdcacdbcbacbcdcac…dbadacbcdbdadcdadbad</code></li>
+<li>v = <code>acabcbdbcbacbcdcacdc…dcdbcdcacbadabacabda</code></li>
+</ul>
+<p><strong>What else the search showed</strong></p>
+<ul>
+<li><strong>Each pattern occurs once.</strong> There are 6010 uxv and 41 985 uv occurrences overall in g85²(a), but only one of each at these lengths.</li>
+<li><strong>Both are the longest of their kind.</strong><ul>
+<li>The next uxv periods are 769 and 767, at almost the same spot; after that the length drops to 176.</li>
+<li>The next uv periods are 1144, 1127, 1125, …, all in the same region.</li>
+</ul>
+</li>
+<li><strong>The two patterns overlap.</strong> The uxv spans 3949–5491 and the uv spans 4132–6437. So the &quot;fragile&quot; region of g85²(a) is concentrated in its second half.</li>
+<li><strong>u and v are not simple copies of each other.</strong> I checked every cyclic shift σ^k and mirror image, and none relates u and v in either pattern. The two halves also share no common prefix or suffix.</li>
+</ul>
+<p><strong>Files</strong></p>
+<ul>
+<li><code>research_4to3/data/nearmiss/g85sq_near_misses.txt</code> has the complete u, x and v strings in readable form.</li>
+<li><code>research_4to3/data/nearmiss/g85sq_near_misses.json</code> has the same data with positions and Parikh vectors.</li>
+<li><code>research_4to3/exp12_near_misses.js</code> reproduces the search.</li>
+</ul>
+<p>Nothing is committed yet.</p>
+</div>
+</section>
+<section id="m21">
+<div class="who">21. V. Keränen <span class="d">25 Oct 2026, 15:58</span></div>
+<div class="user">Let's study the the longest uxv further. What happens in the next iteration step, in g85^3(a)? I mean that  uxv actually appears as a factor cuavb. Thus, it would be interesting to see is there are similar uxv kind (or very near) of structure inside g85c&lt;&gt;g85a&lt;&gt;g85b= cdacabadabacbabdbcdcacdcbdcdadbdadcadabacadcdbcdcacbadabacabdadcadabacabadbabcbdbadacabcacdcbcdcadcdbdabacabadbabcbdbcbacbcdcacbabdabacadcbcdcacdbcbacbcdcacdcbdcdadbdcbcabcdbdadcdadbadacabcbdbcbacbcdcacdcbdcdadbdcbcabcbdbadcdadbdacdcbdcdadbdadcadabacadcdb, where the boundary, i.e. x,  would  occur inside g85a and the left and right boundaries would be inside g85c and g85b respectively. Okay, here I primarily used the shorthand notation g85x for the expression g_85(x).</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;ll work at the level of the g85 images. g85 is uniform (every image has length 85), so a long uxv in g85^(n+1)(a) can be cut into whole blocks plus three partial blocks. That reduces it to a pattern one level down plus a small &quot;junction&quot; condition inside g85(p) g85(y) g85(q), which is exactly your W = g85(c) g85(a) g85(b). First, the decomposition of the 771-pattern:</p>
+
+<p>The 771-uxv does <strong>not</strong> grow into a longer uxv in g85³(a). The longest uxv in g85³(a) is again of length 771, and this answer is complete for |u| ≥ 85.</p>
+<p><strong>1. The answer to your question about W</strong></p>
+<p>The 771-pattern sits in g85²(a) as …<strong>c</strong>·u·<strong>a</strong>·v·<strong>b</strong>…, exactly as you said. In g85³(a), any uxv built around it would have to combine three pieces: a suffix of g85(c), a cut point x inside g85(a), and a prefix of g85(b). I checked every possible combination of cut points inside W = g85(c) g85(a) g85(b). <strong>None balances exactly.</strong> There are 10 near versions, but each would need an imbalance δ ≠ 0 between the two halves one level down, for example δ = e_a. g85²(a) has no factor c U a V b with the matching δ, so the pattern dies at this step.</p>
+<p><strong>2. Where the 771-pattern comes from: one level down</strong></p>
+<p>Inside g85(a) itself there is the small uxv</p>
+<p>  <strong>a</strong> · <code>bacadcbc</code> · <strong>d</strong> · <code>cacdbcba</code> · <strong>c</strong>, with Ψ(U) = Ψ(V) = (2, 2, 3, 1),</p>
+<p>with flank triple (a, d, c). Inside g85(a) g85(d) g85(c) there are exactly three exact junctions, with local half-lengths 87, 89 and 91. They give</p>
+<p>  85 · 8 + {87, 89, 91} = <strong>767, 769, 771</strong>,</p>
+<p>which are precisely the three longest uxv in g85²(a). So the 771-pattern is the &quot;image&quot; of a length-8 pattern plus a local junction.</p>
+<p><strong>3. The general rule</strong></p>
+<p>g85 is uniform with an invertible Parikh matrix A. So every uxv in g85(w) with |u| ≥ 85 comes from a factor p U y V q of w and a junction inside g85(p) g85(y) g85(q), with</p>
+<p>  A · (Ψ(V) − Ψ(U)) = (correction from the junction).</p>
+<p>Only finitely many junctions exist: 2472 over all 64 triples. Among triples of three distinct letters, only (a,d,c), (b,a,d), (c,b,a) and (d,c,b) have exact ones, and these four are cyclic shifts of each other under σ. Your (c, a, b) is not among them.</p>
+<p><strong>4. Results for g85³(a)</strong></p>
+<ul>
+<li><strong>Validation on g85²(a):</strong> the rule reproduces all 39 uxv with |u| ≥ 85 exactly, none missing and none extra.</li>
+<li><strong>Prediction for g85³(a):</strong> there are 3393 uxv with |u| ≥ 85, all with 85 ≤ |u| ≤ 999, and the longest has <strong>|u| = 771</strong>. All 3393 come from copies of the |U| = 8 pattern (and its σ-rotations) inside g85²(a). None comes from the 771-pattern itself or from a near miss.</li>
+<li><strong>Direct checks in g85³(a):</strong><ul>
+<li>every predicted pattern is a genuine uxv;</li>
+<li>a brute-force search over the first 150 000 letters, for 85 ≤ |u| ≤ 2500, finds exactly the 831 predicted patterns in that window, with nothing missing or extra.</li>
+</ul>
+</li>
+</ul>
+<p><strong>What this suggests</strong></p>
+<p>The uxv lengths in the g85 fixed point appear to stop at 771 rather than growing ×85 per level. The patterns are &quot;fragile&quot; in exactly your sense: a long near-square forms once, but its boundary context (c, a, b) cannot be balanced, so it never reappears at a larger scale. This explains g85³(a) completely. To claim it for every level, the same lifting would also have to be applied to the near misses with δ ≠ 0; that would be a further, finite computation.</p>
+<p>The new scripts are <code>research_4to3/exp13_uxv_lifting.js</code> (junctions) and <code>research_4to3/exp14_lift_apply.js</code> (lifting and validation). The top 200 predicted patterns for g85³(a) are in <code>research_4to3/data/nearmiss/g85cube_uxv_lifted_top.json</code>.</p>
+</div>
+</section>
+<section id="m22">
+<div class="who">22. V. Keränen <span class="d">25 Oct 2026, 17:00</span></div>
+<div class="user">Thank you! You said: The 771-pattern sits in g85²(a) as …c·u·a·v·b…, exactly as you said. In g85³(a), any uxv built around it would have to combine three pieces: a suffix of g85(c), a cut point x inside g85(a), and a prefix of g85(b). I checked every possible combination of cut points inside W = g85(c) g85(a) g85(b). None balances exactly. -- Yes, but how close those cases were, i.e., how close can Ψ(u) and Ψ(v) be in those uxv cases?</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>They come quite close, but never closer than <strong>two letters</strong>. I measured the distance as ‖Ψ(u) − Ψ(v)‖₁, the total letter-count difference. Distance 0 would be an exact uxv, and distance 2 would mean &quot;u and v differ by one letter&quot; (your uv-type near miss).</p>
+<p><strong>All 3612 equal-length cut combinations in W = g85(c) g85(a) g85(b)</strong></p>
+<p>The candidates have |u| = |v| between 65 578 and 65 661, i.e. 85 · 771 plus a local part of 43–126 letters. Their distances are distributed as follows:</p>
+<table>
+<thead>
+<tr>
+<th>distance ‖Ψ(u) − Ψ(v)‖₁</th>
+<th>0</th>
+<th>2</th>
+<th><strong>4</strong></th>
+<th>6</th>
+<th>8</th>
+<th>10</th>
+<th>12</th>
+<th>…</th>
+<th>32</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>number of cases</td>
+<td>0</td>
+<td>0</td>
+<td><strong>2</strong></td>
+<td>15</td>
+<td>23</td>
+<td>37</td>
+<td>178</td>
+<td>…</td>
+<td>21</td>
+</tr>
+</tbody></table>
+<p>The typical case is 18–20 letters off, and the best two are 4 off.</p>
+<p><strong>The two closest cases</strong>, read directly from g85³(a):</p>
+<table>
+<thead>
+<tr>
+<th>|u| = |v|</th>
+<th>u starts at</th>
+<th>x</th>
+<th>Ψ(u) − Ψ(v)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>65 579</td>
+<td>335 578</td>
+<td><code>c</code> (position 401 157)</td>
+<td>(+2, 0, −1, −1)</td>
+</tr>
+<tr>
+<td>65 578</td>
+<td>335 580</td>
+<td><code>b</code> (position 401 158)</td>
+<td>(+1, +1, 0, −2)</td>
+</tr>
+</tbody></table>
+<p>In the first case, u has two more <code>a</code>&#39;s, one fewer <code>c</code> and one fewer <code>d</code> than v. In the second, it has one more <code>a</code> and one more <code>b</code>, and two fewer <code>d</code>&#39;s.</p>
+<p>So in g85³(a), the 771 structure turns into a pair of halves of length about 65 600 that are abelian-equivalent up to <strong>two letter swaps</strong>. That&#39;s very close for words of this length, but strictly less close than a uv near miss. Nothing at distance 2 exists, so no one-letter near miss arises at this place either.</p>
+<p>These numbers are computed directly on g85³(a), not only through the junction formula. In each case u, x and v were cut from the actual word and their letters counted.</p>
+</div>
+</section>
+<section id="m23">
+<div class="who">23. V. Keränen <span class="d">25 Oct 2026, 17:11</span></div>
+<div class="user">Please add this uxv lifting analysis to the HTML note. Name the file as 'From four-or-more-letter a2f words to ternary aa2f words - experiments.html' .  Use a better file name, if you can find a better wording.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>The pane is very narrow at the moment, so I&#39;ll verify the new section through the page text instead:</p>
+
+<p>I&#39;ve added the uxv lifting analysis to the note and renamed it.</p>
+<p><strong>File name.</strong> I went with a slight rewording of your suggestion:</p>
+<p><strong><code>From a2f words over four or more letters to ternary aa2f words - experiments.html</code></strong></p>
+<p>&quot;a2f words over four or more letters&quot; reads more naturally than &quot;four-or-more-letter a2f words&quot;, and it matches the page&#39;s heading. I renamed it with <code>git mv</code>, so GitHub will show it as a rename of the old file with its history kept. Nothing else in the repository linked to the old name.</p>
+<p><strong>The new section 6, &quot;Fragile near misses inside g85ⁿ(a)&quot;</strong>, has three parts:</p>
+<ol>
+<li><strong>The records in g85²(a).</strong> A table of the longest uxv (771) and uv (1153) patterns with positions, Parikh data and runners-up, crediting your <em>Near misses inside g₈₅²(a)</em> page.</li>
+<li><strong>A lifting rule.</strong> The block decomposition, the equation A · (Ψ(V) − Ψ(U)) = L, and the hierarchy box: the length-8 pattern a·bacadcbc·d·cacdbcba·c, whose three exact junctions give 85 · 8 + {87, 89, 91} = 767, 769, 771.</li>
+<li><strong>The next step: g85³(a).</strong><ul>
+<li>The flank triple (c, a, b) has no exact junction.</li>
+<li>A distance table for all 3612 candidates in W = g85(c) g85(a) g85(b). The closest two are 4 off, two letter swaps from exact.</li>
+<li>The result: the longest uxv in g85³(a) is still 771.</li>
+<li>The validation numbers, and an explicit note that showing 771 stays the record at <em>every</em> level would also require lifting the near misses with δ ≠ 0.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Other updates:</strong></p>
+<ul>
+<li>The old &quot;Suggested directions&quot; is now section 7.</li>
+<li>The title and heading say &quot;four or more letters&quot;, and the subtitle mentions the near misses.</li>
+<li>The byline date is 25 October 2026.</li>
+<li>The footer lists <code>exp12_near_misses.js</code>, <code>exp13_uxv_lifting.js</code>, <code>exp14_lift_apply.js</code> and <code>data/nearmiss/</code>.</li>
+</ul>
+<p>I checked the page structure in the browser pane: all eight section headings are present, section 6 has its three subsections and two tables, and there is no horizontal overflow. The pane is very narrow right now, so I couldn&#39;t get a useful screenshot of section 6.</p>
+</div>
+</section>
+<section id="m24">
+<div class="who">24. V. Keränen <span class="d">25 Oct 2026, 19:30</span></div>
+<div class="user">Thank you. Some small edits still:
+
+The meaning of the subscript 1, and actually the whole norm structure, should be defined in the case of ‖Ψ(u) − Ψ(v)‖_1 = 2.
+Also, the ‖Ψ(u) − Ψ(v)‖_1 = 2, or the corresponding expression to follow, should be on the same line without any line break inside that structure.
+--
+Now u, v, U, V, uv, UV, uxv, UXV appear both in italics and normal text. They should all be in italics.
+--
+Subsection: A lifting rule 
+
+u = sufα(g85(p)) · g85(U) · preβ(g85(y)),   x = g85(y)[β],   v = g85(y)[β+1 ..] · g85(V) · preγ(g85(q)).
+
+Should pre_β(g85(y) read pre_(β-1)(g85(y), or something similar, as x = g85(y)[β] ...
+--
+I made additions to NearMissesInsideG85^2(a)-UXVandUVpatternsWhereUandVareCommutativelyEquivalentAndXisIn{a,b,c,d}forUXVandUVhasOneLetterDifference.html
+so its date (4 October 2026) should be changed to (25 October 2026).</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>No bare <em>uxv</em> or <em>uv</em> is left. I&#39;ll also scan for stray single-letter u, v, U, V in normal text:</p>
+
+<p>The only remaining hits are the initial in &quot;V. Keränen&quot;, which is correct. Final check in the browser pane:</p>
+
+<p>I&#39;ve made all four edits in [the note](From a2f words over four or more letters to ternary aa2f words - experiments.html) and checked them in the browser pane.</p>
+<p><strong>1. The norm is now defined, and stays on one line.</strong>
+The <em>uv</em> pattern entry now reads:</p>
+<blockquote>
+<p>… i.e. ‖Ψ(<em>u</em>) − Ψ(<em>v</em>)‖₁ = 2. Here ‖<em>z</em>‖₁ = |<em>z</em>_a| + |<em>z</em>_b| + |<em>z</em>_c| + |<em>z</em>_d| is the 1-norm (sum of the absolute values of the components) of a vector <em>z</em> ∈ ℤ⁴. For |<em>u</em>| = |<em>v</em>| the norm ‖Ψ(<em>u</em>) − Ψ(<em>v</em>)‖₁ is always even, and it is twice the number of letters of <em>u</em> that would have to be changed to make <em>u</em> and <em>v</em> abelian equivalent.</p>
+</blockquote>
+<p>That last sentence also explains the distance table: 4 means two letter changes. Every norm expression, including the table header, is set to stay on one line. In the browser, each one renders on a single line.</p>
+<p><strong>2. Italics.</strong>
+Every <em>u</em>, <em>v</em>, <em>U</em>, <em>V</em>, <em>uv</em> and <em>uxv</em> is now italic, in the text, the table, the column header and the hierarchy box (|<em>U</em>| = |<em>V</em>| = 8, Ψ(<em>U</em>) = Ψ(<em>V</em>)). A scan of the page finds no non-italic occurrences left. The only remaining hits are the initial in &quot;V. Keränen&quot;, and file names such as <code>exp13_uxv_lifting.js</code> are left in code font.</p>
+<p><strong>3. The indexing in the lifting rule.</strong>
+You were right that it was ambiguous: the formula used 0-based positions without saying so. I switched it to 1-based, like the rest of the note:</p>
+<blockquote>
+<p><em>x</em> = g85(<em>y</em>)[β+1],  <em>v</em> = g85(<em>y</em>)[β+2 .. 85] · g85(<em>V</em>) · pre_γ(g85(<em>q</em>)),</p>
+</blockquote>
+<p>and added a sentence defining the notation:</p>
+<blockquote>
+<p>Here pre_β(<em>z</em>) and suf_α(<em>z</em>) are the prefix of length β and the suffix of length α of a word <em>z</em>, and <em>z</em>[<em>i</em>] is its <em>i</em>-th letter, counting from 1. So <em>x</em> is the letter that follows the prefix pre_β(g85(<em>y</em>)), and <em>v</em> begins right after <em>x</em>. The ranges are 1 ≤ α ≤ 85 and 0 ≤ β, γ ≤ 84.</p>
+</blockquote>
+<p>So pre_β stays as it was: it is the β letters <em>before</em> x. This matches the computation, so none of the results change.</p>
+<p><strong>4. Date.</strong>
+The reference to your <em>Near misses inside g₈₅²(a)</em> page now says (25 October 2026).</p>
+</div>
+</section>
+<section id="m25">
+<div class="who">25. V. Keränen <span class="d">25 Oct 2026, 19:39</span></div>
+<div class="user">Thank you. Looks great now. Please commit the new files to GitHub; including the new NearMissesInsideG85^2(a)-UXVandUVpatternsWhereUandVareCommutativelyEquivalentAndXisIn{a,b,c,d}forUXVandUVhasOneLetterDifference.html.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>The page needs its <code>_files</code> folder (the two figures and the stylesheet) to display, so I&#39;ll commit that with it. Staging exactly the files from this work:</p>
+
+<p>The commit is pushed. The GitNexus index refresh, however, failed with an error. Let me look at the message:</p>
+
+<p>Everything is on GitHub as commit <strong>b2d2389</strong> on <code>main</code>:</p>
+<ul>
+<li><strong>The experiments note</strong>, committed as a rename: <code>From four-letter …</code> → <code>From a2f words over four or more letters to ternary aa2f words - experiments.html</code>. GitHub keeps its history.</li>
+<li><strong><code>NearMissesInsideG85^2(a)-…OneLetterDifference.html</code></strong> with its <code>_files</code> folder: the two figures and the stylesheet. The page needs that folder to display, so I included it even though you named only the <code>.html</code> file.</li>
+<li><strong><code>research_4to3/exp12_near_misses.js</code>, <code>exp13_uxv_lifting.js</code>, <code>exp14_lift_apply.js</code></strong></li>
+<li><strong><code>research_4to3/data/nearmiss/</code></strong>: the 771 and 1153 patterns as text and JSON, and the top predicted patterns in g85³(a).</li>
+</ul>
+<p>GitNexus <code>detect_changes</code> reported low risk, with no indexed symbols affected. Nothing new was waiting on GitHub, so the push went straight through.</p>
+<p><strong>GitNexus index.</strong> The first refresh after the commit crashed partway through. On the second attempt GitNexus detected the incomplete run, rebuilt the index from scratch, and finished cleanly: 668 nodes, 1 192 edges, 37 flows. It skips four files over 512 KB, including <code>aa2f15796_aa2f25379_aa2fr1928+More.html</code>, unless you raise its file-size limit.</p>
+<p>Still uncommitted locally:</p>
+<ul>
+<li><code>CLAUDE.md</code> and <code>AGENTS.md</code> (symbol counts from re-indexing)</li>
+<li><code>.claude/launch.json</code></li>
+<li>your two &quot;Dynamic web page under construction&quot; deletions</li>
+<li>older untracked files such as the <code>.nb</code> notebooks and PDFs</li>
+</ul>
+</div>
+</section>
+<section id="m26">
+<div class="who">26. V. Keränen <span class="d">26 Oct 2026, 12:52</span></div>
+<div class="user">Just noticed that in D:\GitHub\Combinatorics-on-Words\research_4to3\data\nearmiss\g85sq_near_misses.txt, Psi(u) = Psi(v) = (a,b,c,d) = (198,184,195,194) should read Psi(u) = Psi(v) = (#a, #b, #c, #d) = (198,184,195,194) or something alike.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Line 14 has the same ambiguity, so I&#39;ll label both lines the same way:</p>
+
+<p>You&#39;re right: <code>(a,b,c,d)</code> read like a list of letters rather than letter counts. I&#39;ve fixed it in <a href="research_4to3/data/nearmiss/g85sq_near_misses.txt">g85sq_near_misses.txt</a>:</p>
+<ul>
+<li><strong>Line 3 (the <em>uxv</em> pattern):</strong> <code>Psi(u) = Psi(v) = (#a,#b,#c,#d) = (198,184,195,194), x = a</code></li>
+<li><strong>Line 14 (the <em>uv</em> pattern):</strong> it had the same ambiguity, with no label at all, so it now matches: <code>Psi(u) = (#a,#b,#c,#d) = (307,279,279,288), Psi(v) = (#a,#b,#c,#d) = (306,279,279,289), Psi(u) - Psi(v) = e_a - e_d</code></li>
+</ul>
+<p>The JSON file stores the vectors as plain arrays in a, b, c, d order, so it needs no change. The note already labels the letters explicitly.</p>
+<p>The fix is only local so far; the version on GitHub still has the old wording.</p>
+</div>
+</section>
+<section id="m27">
+<div class="who">27. V. Keränen <span class="d">26 Oct 2026, 12:59</span></div>
+<div class="user">I thought only the first one would need the change, the rest Psi(u) and Psi(v) would then be clear. Can you please make that one change also to NearMissesInsideG85^2(a)-UXVandUVpatternsWhereUandVareCommutativelyEquivalentAndXisIn{a,b,c,d}forUXVandUVhasOneLetterDifference.html and then commit.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>The diff is exactly the one intended line in each file, and <code>detect_changes</code> reports low risk. Committing and pushing:</p>
+
+<p>Done, and pushed to GitHub as commit <strong>c6d22e8</strong>.</p>
+<ul>
+<li><strong><code>g85sq_near_misses.txt</code>:</strong> I put line 14 back to its original wording, so the only change is the one you asked for on line 3: <code>Psi(u) = Psi(v) = (#a,#b,#c,#d) = (198,184,195,194), x = a</code>.</li>
+<li><strong><code>NearMissesInsideG85^2(a)-…OneLetterDifference.html</code>:</strong> the same line inside its text block now reads <code>(#a,#b,#c,#d)</code> too.</li>
+</ul>
+<p>The commit changes exactly those two lines and nothing else. <code>detect_changes</code> reported low risk.</p>
+</div>
+</section>
+<section id="m28">
+<div class="who">28. V. Keränen <span class="d">26 Oct 2026, 13:02</span></div>
+<div class="user">Thanks. It 's fine now.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Good to hear. Everything is on GitHub, and the near-miss data, the note and your page now use the same labelling.</p>
+</div>
+</section>
+<section id="m29">
+<div class="who">29. V. Keränen <span class="d">1 Nov 2026, 19:47</span></div>
+<div class="user">Could you consider the cases of a2f and aa2f (using 4- and 3-letter alphabets) from an entirely new perspective—one where the string is bent in a highly unconventional way, such that any given letter (a, b, c, or d) always falls on the same straight line? Alternatively, could we imagine a scenario involving curves—replacing the "traditional" straight string—where each specific letter always lies on the same curve? Could you also sketch a visual representation of some of these scenarios? Is it possible to devise a new geometry that would transform the entire setup? It is certainly a challenging problem, one that calls for creative thinking.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>All readouts are correct: (−8 + 3i)² = 55 − 48i, height 49 = 7², and the 771 chords are equal (3 − 10i, height 15 each). Let me look at the figures:</p>
+
+<p>Yes: there is a geometry that changes the setup, and I&#39;ve built a page with drawings, <a href="Bending%20the%20string%20-%20a%20plane%20geometry%20for%20a2f%20and%20aa2f%20words.html">Bending the string - a plane geometry for a2f and aa2f words.html</a>. It&#39;s open in the browser pane.</p>
+<p><strong>1. Each letter on its own line or curve</strong></p>
+<p>Section 1 of the page draws g85(a) your way in three versions:</p>
+<ul>
+<li><strong>Staff lines:</strong> each letter on its own horizontal line.</li>
+<li><strong>Rays:</strong> the k-th occurrence of a letter sits at distance k along that letter&#39;s ray.</li>
+<li><strong>Concentric circles:</strong> each letter on its own circle.</li>
+</ul>
+<p>All three are correct pictures: an abelian square is a factor where the string advances equally on every line. But they only redraw the four letter counts separately. The shape of the lines or curves plays no role.</p>
+<p><strong>2. Each letter as a direction: the bending that changes things</strong></p>
+<p>Make every occurrence of a letter a step in its own fixed direction, with a → east, b → north, c → west, d → south. Then:</p>
+<ul>
+<li><strong>An abelian square is exactly a midpoint.</strong> The point in the middle of the factor is the midpoint of the two end points (Proposition 1). So a2f means the walk contains no midpoint triple, which is Dekking&#39;s progression-free viewpoint.</li>
+<li><strong>g85 acts on this plane as a similarity.</strong> At every block boundary it multiplies the curve by the Gaussian integer <strong>−8 + 3i</strong>: a rotation by 159.44° and a stretch by √73 ≈ 8.544. A second coordinate, the height h = #a − #b + #c − #d, is multiplied by 7. These are the eigenvalues from the earlier Parikh-matrix analysis, now appearing as plain geometry. The identities hold exactly, checked on g85²(a) and g85³(a).</li>
+<li><strong>The height matters.</strong> In g85²(a), 6739 triples (gap ≤ 300) are midpoints <em>in the plane</em>, and each is rescued only by the height.</li>
+<li><strong>For three letters it becomes purely planar.</strong> Use the directions 1, ω, ω² (cube roots of unity). The walk lives on the triangular lattice, and no height coordinate is needed. aa2f means no midpoint triples with gap ≥ 2; the allowed straight pieces are exactly the runs (Proposition 3). On aa2fr3268 there are none with gap ≥ 2, and exactly 1740 with gap 1, two for each of its 870 runs of three.</li>
+<li><strong>A cyclically symmetric ternary morphism is one complex number.</strong> It acts on the plane as multiplication by a single Eisenstein integer, just as g85 acts by −8 + 3i.</li>
+</ul>
+<p><strong>3. Curves instead of straight steps</strong></p>
+<p>If each letter were an arc (&quot;turn, then move&quot;), the steps would no longer commute. The curve would then detect ordinary repetitions <em>uu</em>, not abelian ones. Curves appear differently instead: the g85 walk is itself a self-similar fractal curve. Its length grows like 85ⁿ, but the region it fills only grows like 8.544ⁿ.</p>
+<p><strong>The interactive figures</strong></p>
+<ul>
+<li><strong>Four bendings:</strong> the four drawings of g85(a).</li>
+<li><strong>The g85 curve:</strong> levels 1–3 (g85³(a) has 614 125 steps), coloured by time or by height. The previous level, multiplied by −8 + 3i, can be overlaid; it lands exactly on the block boundaries.</li>
+<li><strong>The 771 near miss:</strong> two equal chords, each 3 − 10i with height gain 15, separated by the single eastward step x.</li>
+<li><strong>Ternary words:</strong> aa2fr3268 and aa2f25379 on the triangular lattice.</li>
+</ul>
+<p>Section 7 suggests what could follow, most concretely: search for an Eisenstein <em>multiplier</em> μ first, then build a ternary morphism that realises it.</p>
+<p>The page is built from <code>research_4to3/geometry_page_template.html</code> by <code>research_4to3/build_geometry_page.js</code>, which inlines the two ternary words. Nothing is committed yet.</p>
+</div>
+</section>
+<section id="m30">
+<div class="who">30. V. Keränen <span class="d">1 Nov 2026, 21:10</span></div>
+<div class="user">Thanks. How do I read 1 (D). Where to start abcacd and end with bdcbca? Also, please excange the colours of c and d so that c becomes yellowish and d blue.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;m reworking figure (D) so the walk is easy to follow. It gets a step slider, labelled start and end points, and the c/d colour swap.</p>
+
+<p>Now the edits: swap the colours, add the step controls, and rewrite the (D) drawing.</p>
+
+<p>I&#39;m checking the rebuilt page in the browser.</p>
+
+<p>The figure renders correctly. I&#39;m doing a final console check, then wrapping up.</p>
+
+<p><strong>Reading figure 1 (D).</strong> Each letter of g85(a) is one unit step:</p>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>east</td>
+</tr>
+<tr>
+<td>b</td>
+<td>north</td>
+</tr>
+<tr>
+<td>c</td>
+<td>west</td>
+</tr>
+<tr>
+<td>d</td>
+<td>south</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Start</strong> at the ringed point labelled <strong>&quot;start 0&quot;</strong>, the origin. That is where abcacd begins.<ul>
+<li>a: east, b: north, c: west.</li>
+<li>a: east again, back along the edge just walked. c: west, d: south.</li>
+<li>These six steps bring you back to the origin.</li>
+</ul>
+</li>
+<li><strong>End</strong> at the filled point labelled <strong>&quot;end −8+3i&quot;</strong>. The last six letters bdcbca arrive there from the point −7 + 2i: north, south, west, north, west, east.</li>
+</ul>
+<p>The old drawing was hard to follow because the walk often retraces its edges. I changed it in three ways:</p>
+<ul>
+<li><strong>Arrows:</strong> every step is now an arrow. An arrow is drawn slightly to the right of the edge it travels along, so an edge walked both ways shows as two parallel arrows pointing opposite ways.</li>
+<li><strong>Step slider and ▶ play:</strong> the steps read so far are coloured and the rest stay grey. A blue dot marks the current point.</li>
+<li><strong>Readout:</strong> it shows the step number, the point <em>z</em>ₖ and the prefix read so far. At step 6 it reads &quot;z₆ = 0, abcacd&quot;; at step 85 it reads &quot;z₈₅ = −8+3i, …bdcbca&quot;.</li>
+</ul>
+<p>The caption now has a short &quot;How to read (D)&quot; paragraph that says the same.</p>
+<p><strong>Colours:</strong> c is now yellowish and d is blue, in both light and dark mode. The change applies to every figure and the legend.</p>
+<p>The edits are in <code>research_4to3/geometry_page_template.html</code>. I rebuilt the page and checked it in the browser; there are no console errors.</p>
+</div>
+</section>
+<section id="m31">
+<div class="who">31. V. Keränen <span class="d">1 Nov 2026, 22:05</span></div>
+<div class="user">Thanks. Figure 1 (D) is great now. Could you make Figure 1 (A) an interactive 3D object (a rectangular parallelepiped) that can be rotated by mouse or a slider? I would like to see visually the cyclic permutation of the factor from 21 to 46 at the end -26 (last 26 letters) in g85. The 3D object can be horizontal but the rectangular parallelepiped should be an elongated structure with a square cross-section.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Now the 3D drawing code replacing the staff drawing.</p>
+
+<p>Now the captions.</p>
+
+<p>Works: the copy is mid-turn at 54°. I&#39;m tightening the empty vertical space, then checking the end state (t = 1) and a drag.</p>
+
+<p>At t = 1 the pink rings sit exactly on the orange 60–85 dots, and dragging changes the view. One last check for console errors:</p>
+
+<p>Figure 1 (A) is now an interactive 3D prism, and the quarter turn of positions 21–46 lands exactly on the last 26 letters (60–85).</p>
+<p><strong>The prism</strong></p>
+<ul>
+<li>It&#39;s a long horizontal prism with a square cross-section, about 14 times longer than it is wide.</li>
+<li>Its four long edges are the letter lines a, b, c, d, in that order around the axis, in the letter colours.</li>
+<li>The <em>i</em>-th letter of g85(a) sits on its own edge at distance <em>i</em> along the prism. The grey path joins the letters in order.</li>
+<li>You can rotate it by dragging with the mouse, or with three sliders: <strong>view</strong> (turn left/right), <strong>tilt</strong> (up/down) and <strong>spin about the axis</strong>.</li>
+<li><strong>&quot;whole word&quot;</strong> hides everything except the two highlighted factors.</li>
+</ul>
+<p><strong>The cyclic permutation</strong></p>
+<p>I checked the two factors first:</p>
+<ul>
+<li>Positions 21–46 are <code>cabadbabcbdbcbacbcdcacbabd</code>.</li>
+<li>Applying σ (a→b→c→d→a) to it gives <code>dbcbacbcdcacdcbdcdadbdcbca</code>, which is exactly the suffix at positions 60–85.</li>
+</ul>
+<p>Because the edges go a, b, c, d around the axis, σ is simply a 90° turn of the prism about its axis.</p>
+<p>In the figure, 21–46 is pink and 60–85 is orange. <strong>▶ turn 21–46 onto 60–85</strong> (or the <strong>quarter turn + shift</strong> slider) moves a dashed pink copy of 21–46: it turns by 0→90° about the axis while sliding 39 places along. At the end the pink rings sit exactly on the orange dots, and the readout confirms σ(21–46) = 60–85.</p>
+<p><strong>Other changes</strong></p>
+<ul>
+<li>(A) now spans the full width of the figure. (D) is also full width again (at most 560 px), so it stays readable; (B) and (C) sit side by side.</li>
+<li>The caption describes the prism, and a new paragraph after the figure says that σ is a quarter turn of the prism. In the plane picture of (D) and §3 the same symmetry becomes multiplication by <em>i</em>.</li>
+</ul>
+<p>The edits are in <code>research_4to3/geometry_page_template.html</code>. I rebuilt the page and checked it in the browser; there are no console errors.</p>
+</div>
+</section>
+<section id="m32">
+<div class="who">32. V. Keränen <span class="d">1 Nov 2026, 22:30</span></div>
+<div class="user">Wonderful indeed! How would Figure (C) look on a sphere? The connecting lines between a and d can pass through the sphere (inside of it) for clarity.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Now the caption, and redraw both 3D canvases on resize:</p>
+
+<p>Figure 1 (C) now shows the circles on a sphere, and it opens in that view.</p>
+<p><strong>How it&#39;s built</strong></p>
+<ul>
+<li><p><strong>Circles become circles of latitude.</strong> The flat picture is the sphere seen from straight above the north pole. So the inner circle (a) becomes a circle near the north pole and the outer circle (d) one near the south pole:</p>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Circle of latitude</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>62° N</td>
+</tr>
+<tr>
+<td>b</td>
+<td>22° N</td>
+</tr>
+<tr>
+<td>c</td>
+<td>22° S</td>
+</tr>
+<tr>
+<td>d</td>
+<td>62° S</td>
+</tr>
+</tbody></table>
+</li>
+<li><p><strong>Each letter keeps its longitude.</strong> The <em>k</em>-th occurrence of a letter sits at the same angle as in the flat picture.</p>
+</li>
+<li><p><strong>Chords through the inside.</strong> Consecutive letters are joined by straight lines, so every a–d step cuts deep through the sphere, as you suggested. Steps between neighbouring circles (a–b, b–c, c–d) stay close to the surface.</p>
+</li>
+<li><p><strong>Front and back are easy to tell apart.</strong> Everything is drawn back to front with a translucent &quot;glass&quot; surface between the far and near halves. Far parts are fainter, near dots are a little larger, and the far halves of the latitude circles are dimmed.</p>
+</li>
+</ul>
+<p><strong>Interaction</strong></p>
+<ul>
+<li>The sphere spins slowly; untick <strong>spin</strong> to stop it.</li>
+<li>Drag to turn it: left/right turns it about the pole, up/down tilts it.</li>
+<li>The <strong>plane | sphere</strong> toggle switches back to the original flat circles.</li>
+</ul>
+<p>In the sphere view you can see how the word moves between the hemispheres. Most chords run between the northern circles (a, b) and the southern ones (c, d) and cross the inside, so the walk keeps switching between the two halves.</p>
+<p>The caption now explains the sphere view. Both 3D figures, the prism and the sphere, are redrawn when the window is resized. I rebuilt the page and checked it in the browser: the plane/sphere toggle works, and there are no console errors and no horizontal overflow.</p>
+</div>
+</section>
+<section id="m33">
+<div class="who">33. V. Keränen <span class="d">1 Nov 2026, 22:35</span></div>
+<div class="user">Great. Can you think of a 3D shape for Figure (B) as well?</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;ve added a tetrahedron view to (B) and am now checking it in the browser.</p>
+
+<p>Yes: for (B) the natural 3D shape is a <strong>regular tetrahedron</strong>, and Figure 1 (B) now opens in that view.</p>
+<p><strong>Why a tetrahedron.</strong> In the flat picture the four rays sit at 90° to each other, so a and c point in opposite directions, but a and b don&#39;t. In space the four rays can point from the centre of a regular tetrahedron to its four vertices. Then every pair of rays meets at the same angle, arccos(−1/3) ≈ 109.47°, so no letter or pair of letters is singled out. It is the only way to place four directions completely symmetrically in 3D.</p>
+<p><strong>What&#39;s drawn</strong></p>
+<ul>
+<li>The tetrahedron as a faint wireframe, with the four rays in the letter colours: a points up, and b, c, d point to the base vertices.</li>
+<li>The <em>k</em>-th occurrence of a letter at distance <em>k</em> on its ray, as in the flat picture.</li>
+<li>Straight lines joining consecutive letters, running through the inside of the tetrahedron.</li>
+<li>Everything drawn back to front: far parts are fainter and near dots slightly larger.</li>
+<li>The same controls as the sphere: <strong>plane | tetrahedron</strong> toggle, drag to rotate, and <strong>spin</strong> on/off.</li>
+</ul>
+<p><strong>A further idea.</strong> The tetrahedron also gives a 3D version of (D): let each letter be a unit <em>step</em> along its tetrahedral direction instead of a point on a ray. The four directions add up to zero, so the walk&#39;s point at time <em>i</em> determines the whole Parikh vector of the prefix. Then a factor is an abelian square exactly when its middle point is the midpoint of its two end points. Unlike the plane walk of (D), this needs no extra height coordinate. In the plane, the 6739 midpoint triples in g85²(a) (gap ≤ 300) were rescued only by the height; in the tetrahedral walk there would be none at all. This would make a good fifth panel or a short new section; I haven&#39;t added it.</p>
+<p>The caption now describes the tetrahedron, and (B) and (C) share one helper for dragging and spinning. I rebuilt the page and checked it in the browser: no console errors, and the plane toggles still work.</p>
+</div>
+</section>
+<section id="m34">
+<div class="who">34. V. Keränen <span class="d">1 Nov 2026, 22:54</span></div>
+<div class="user">Thank you. Tetrahedron is an excellent shape in this context!</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Glad the tetrahedron works so well. It fits the symmetry: g85&#39;s cyclic σ is a quarter turn of the prism in (A), and in (B) the four letters are fully interchangeable.</p>
+<p>If you&#39;d like to take it further, the tetrahedral walk from my last message would be the natural next step. In it, an abelian square is exactly a midpoint triple, with no extra coordinate needed. It could go in as a fifth panel of Figure 1 or as a short section with its own proposition.</p>
+<p>The page and its build files are still uncommitted. I&#39;ll commit and push them whenever you say so.</p>
+</div>
+</section>
+<section id="m35">
+<div class="who">35. V. Keränen <span class="d">1 Nov 2026, 23:00</span></div>
+<div class="user">Please do add the fifth panel with tetrahedron as a 3D version of (D).</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Verified: the tetrahedral walk of g85²(a) has 0 midpoint triples with gap ≤ 500, against 6739 planar-only ones in (D). Now the panel.</p>
+
+<p>Panel (E) and the accompanying text are written; I&#39;m now checking the page in the browser.</p>
+
+<p>(E) works, but the walk is drawn too small. I&#39;ll fit it to the canvas for the current view, as the prism does.</p>
+
+<p>Panel (E) is now in Figure 1, next to (D): it is the same g85(a) walk, but taken in 3D with tetrahedral steps.</p>
+<p><strong>The panel</strong></p>
+<ul>
+<li><strong>Steps:</strong> each letter is a unit step towards its own vertex of the tetrahedron from (B). So a points up, and b, c, d point down to the three base vertices.</li>
+<li><strong>Drawing:</strong> the start is ringed and the end filled. Steps already walked get the letter colours and arrowheads; the rest is grey. Near parts are drawn stronger than far ones.</li>
+<li><strong>Controls:</strong> a step slider, ▶ play, drag to rotate, and a <strong>spin</strong> toggle. Spin is on by default (unticked in the check above).</li>
+<li><strong>Readout:</strong> it shows the letter counts of the prefix read so far. For example, step 30 gives (#a,#b,#c,#d) = (8,8,8,6). Here the point really does determine the counts, which (D) cannot do.</li>
+</ul>
+<p><strong>Why it matters (new remark after Proposition 1)</strong></p>
+<ul>
+<li><strong>Only one relation:</strong> the four tetrahedral directions add up to zero, and that is their only linear relation. So the 3D walk is the ℤ⁴ walk of Proposition 1 seen along the diagonal (1,1,1,1), which only records length.</li>
+<li><strong>Equal length means equal counts:</strong> two prefixes of the same length reach the same point exactly when they have the same Parikh vector.</li>
+<li><strong>The criterion:</strong> a factor of length 2<em>p</em> starting after position <em>i</em> is an abelian square exactly when the point at time <em>i</em> + <em>p</em> is the midpoint of the points at times <em>i</em> and <em>i</em> + 2<em>p</em>. No height coordinate is needed.</li>
+<li><strong>Checked numerically:</strong> in g85²(a) the tetrahedral walk has <strong>no</strong> midpoint triples with <em>p</em> ≤ 500. The plane walk of (D) has 6739 with <em>p</em> ≤ 300, each separated from an abelian square only by the height.</li>
+</ul>
+<p>The midpoint has to be at equal times; a midpoint at unequal times would not mean an abelian square. The text says this.</p>
+<p><strong>Other edits</strong></p>
+<ul>
+<li>In §3 the height paragraph now notes that (E) carries the plane coordinate and the height together. g85 acts on it as a linear map with eigenvalues −8 ± 3i (the turning plane) and 7 (the axis of the height).</li>
+<li>The section heading is now &quot;Five ways to bend g85(a)&quot;, and the caption describes (E).</li>
+</ul>
+<p>I rebuilt the page and checked it in the browser: no console errors, no horizontal overflow. (E) is fitted to its panel for whatever view you rotate to, so its size changes a little while it spins.</p>
+</div>
+</section>
+<section id="m36">
+<div class="who">36. V. Keränen <span class="d">1 Nov 2026, 23:09</span></div>
+<div class="user">Very cute! By chance, I made something similar 22 years ago at https://algebra.fi/keranen/JavaApplet/4LetterWalksInDiamondLattice.html. Moved also the file 4LetterWalksInDiamondLattice.nb.html into our main folder.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Your 2004 page already has the tetrahedral walk of g85(a) (and g98(a), g85²(a)), so I&#39;ll credit it in the remark and in the footer.</p>
+
+<p>That&#39;s a nice coincidence. Your page &quot;4 Letter Walks in Diamond Lattice&quot; with Erik Jensen (25 February 2004) already has the tetrahedral walk, including the paths of g85(a), g85²(a) and g98(a) as rotatable LiveGraphics3D figures. It credits the tetrahedron concept to you and the vectorgram concept to Jensen. Its &quot;zeroSum&quot; figure shows the key property too: the walk closes into a loop exactly when the four letter counts are equal.</p>
+<p>I&#39;ve added the credit in two places in &quot;Bending the string&quot;:</p>
+<ul>
+<li><strong>§2, after the tetrahedral-walk remark:</strong> a short paragraph saying the walk isn&#39;t new here and citing the 2004 page and its two concept credits. It links both to the online page and to your local copy <code>4LetterWalksInDiamondLattice.nb.html</code>. It also says what the new page adds: the exact equal-time midpoint criterion, and the comparison with the plane walk of (D).</li>
+<li><strong>Footer:</strong> &quot;The tetrahedral walk of panel (E) follows E. Jensen and V. Keränen, <em>4 Letter Walks in Diamond Lattice</em> (2004)&quot;, with the link. The list of numerical checks now also mentions that the tetrahedral walk has no midpoint triples.</li>
+</ul>
+<p>Both pages sit in the repository root, so the local link works. I rebuilt the page and checked both links in the browser; there are no console errors.</p>
+</div>
+</section>
+<section id="m37">
+<div class="who">37. V. Keränen <span class="d">1 Nov 2026, 23:15</span></div>
+<div class="user">Could you please show start and end also in (C).</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Figure 1 (C) now shows the start and the end, in both the plane and the sphere view.</p>
+<ul>
+<li><strong>Start:</strong> a ringed point labelled &quot;start&quot;, on the first letter of g85(a).</li>
+<li><strong>End:</strong> a filled point labelled &quot;end&quot;, on the last letter.</li>
+<li><strong>Sphere view:</strong> when the sphere turns a marker to the far side, it is drawn fainter but stays visible.</li>
+</ul>
+<p>g85(a) begins and ends with a, so both markers lie on the a-circle: the innermost circle in the plane view, and the one near the north pole on the sphere. The start is the first a, at the top. The end is the 19th and last a, about two thirds of the way round the circle. The caption now says this too.</p>
+<p>I rebuilt the page and checked both views in the browser; there are no console errors.</p>
+</div>
+</section>
+<section id="m38">
+<div class="who">38. V. Keränen <span class="d">1 Nov 2026, 23:22</span></div>
+<div class="user">Change the subtitle 'A plane geometry for abelian square-free words over four letters and aa2f words over three' to something like 'Plane and 3D geometries for abelian square-free words over four letters and aa2f words over three', and then commit and push. Thank you!</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>The push was rejected because GitHub has newer commits. I&#39;m rebasing onto them, the same way as last time.</p>
+
+<p>The remote commit is your edit to the experiments note, and your working copy already matches it, so the rebase is safe.</p>
+
+<p>The subtitle now reads &quot;Plane and 3D geometries for abelian square-free words over four letters and aa2f words over three&quot;, and everything is committed and pushed to GitHub (commit <code>fdcb4e8</code> on main).</p>
+<p>The commit contains:</p>
+<ul>
+<li>&quot;Bending the string - a plane geometry for a2f and aa2f words.html&quot;</li>
+<li><code>research_4to3/geometry_page_template.html</code> and <code>research_4to3/build_geometry_page.js</code></li>
+<li><code>4LetterWalksInDiamondLattice.nb.html</code> and its <code>4LetterWalksInDiamondLattice.nb_files/</code> folder</li>
+</ul>
+<p>The first push was rejected because GitHub had a newer commit of yours: &quot;Experiments note: explain the 8.544 error bound and the kernel argument&quot;. Your local copy of that note already matched it, so I rebased onto it and pushed. GitNexus&#39;s check before committing found no changes to indexed code, and I refreshed its index afterwards.</p>
+<p>The file name still says &quot;a plane geometry&quot; while the subtitle now says &quot;Plane and 3D geometries&quot;. Renaming the file would mean updating the build script and any links to the page; I can do that if you&#39;d like.</p>
+<p>These were already uncommitted before this work and I left them out: <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/launch.json</code>, the edited near-misses page, the two deleted &quot;Dynamic web page under construction&quot; files, and the other untracked files (the PDFs and the .nb notebooks).</p>
+</div>
+</section>
+<section id="m39">
+<div class="who">39. V. Keränen <span class="d">1 Nov 2026, 23:25</span></div>
+<div class="user">Yes, change the file name.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>The page is now called <a href="Bending%20the%20string%20-%20plane%20and%203D%20geometries%20for%20a2f%20and%20aa2f%20words.html">Bending the string - plane and 3D geometries for a2f and aa2f words.html</a>, matching the new subtitle.</p>
+<ul>
+<li><strong>Rename:</strong> I used <code>git mv</code>, so git records it as a rename of the committed page, with the content unchanged.</li>
+<li><strong>Build script:</strong> <code>research_4to3/build_geometry_page.js</code> now writes the new name; its header comment and output path are both updated. I rebuilt the page from it.</li>
+<li><strong>Other links:</strong> nothing else in the repository referred to the old name.</li>
+</ul>
+<p>The rename and the build-script change are not committed yet.</p>
+</div>
+</section>
+<section id="m40">
+<div class="who">40. V. Keränen <span class="d">1 Nov 2026, 23:26</span></div>
+<div class="user">Commit and push</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>The rename is committed and pushed to GitHub as <code>f8e674f</code>. Git records it as a pure rename (the page&#39;s content is unchanged), together with the two-line update to <code>research_4to3/build_geometry_page.js</code>, which now writes the new file name. Your local main matches GitHub.</p>
+<p>GitNexus&#39;s pre-commit check found no affected code symbols, and I refreshed its index after the commit.</p>
+</div>
+</section>
+<section id="m41">
+<div class="who">41. V. Keränen <span class="d">2 Nov 2026, 20:53</span></div>
+<div class="user">Let's take the challenge and invent something completely new for the cases of a2f and aa2f (using 4- and 3-letter alphabets) and still visually sketching the scenarios. The aim would be to design a general method for avoiding repetitions. Of course, g85, g98 and other similar structures would provide a starting point. I was thinking the possibility of using waves, phase changes, Fourier analysis, multidimensional objects, and more according to your ingenuity. Please start brainstorming ideas for the topic.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>The page is built and I&#39;m checking it in the browser. The tab title looks odd, so I&#39;m checking the file header first.</p>
+
+<p>Figures 1 and 2 work: random words show zeros, g85²(a) shows none, and aa2fr3268 has exactly the 1740 run zeros. I&#39;m checking the last two figures now.</p>
+
+<p>I&#39;ve written up the brainstorm as a new page, <a href="Waves,%20wavelets%20and%20shadows%20-%20brainstorming%20methods%20for%20avoiding%20abelian%20repetitions.html">Waves, wavelets and shadows - brainstorming methods for avoiding abelian repetitions.html</a>. It has seven ideas, four figures and some quick computations behind them.</p>
+<p><strong>The ideas, most developed first</strong></p>
+<ol>
+<li><strong>Wavelets.</strong> Compare the letter counts of the two halves of every window of length 2<em>p</em>; this is a Haar wavelet applied to each letter. An abelian square is exactly a zero of this transform. So a word is a2f when its scalogram has no zeros, and aa2f when zeros occur only at <em>p</em> = 1. A substitution acts on the scalogram as an exact rescaling at block-aligned points (multiplication by the Parikh matrix). Elsewhere a finite table of junction terms is added, which is the lifting analysis from the experiments note. This suggests a general method: choose the matrix first, then search for blocks whose junction terms are too small to cancel it.</li>
+<li><strong>Phases.</strong> A Fourier transform over the alphabet splits the test into a complex phasor and a real height. A new observation from this: <strong>g98 reflects the phase where g85 turns it</strong>. On the plane g98 acts as z ↦ (−9+3i)·z̄, a reflection plus a stretch, with eigenvalues 98, ±√90 and −8, while g85 rotates by 159.44°. For three letters, a single Eisenstein phasor carries the whole test.</li>
+<li><strong>An expanding spectrum.</strong> Words whose imbalance stays bounded contain abelian powers of every order. That is a result of Richomme, Saari and Zamboni which I cited from memory, so please check it. The design rule that follows: every secondary eigenvalue must lie outside the unit circle. The predicted imbalance exponent is log|λ₂|/log λ₁: 0.483 for g85, which matches the 0.48 we measured earlier, and 0.491 for g98.</li>
+<li><strong>Runs as particles.</strong> A new, short proposition: no morphism with all images of length ≥ 2 can map an infinite ternary aa2f word to an aa2f word. The reason is that the word must contain some <em>xx</em>, and its image <em>h</em>(<em>x</em>)<em>h</em>(<em>x</em>) is then an abelian square. This explains why my search found nothing: none of the 49 638 cyclic ternary morphisms with |h(a)| ≤ 14 gives an aa2f fixed point. It also shows why the molecules (runs treated as single letters) are necessary.</li>
+<li><strong>Counting.</strong> Exact counts of ternary aa2f words up to length 36 (364 050 974 starting with a). The growth per letter is still falling slowly (2.05 → 1.47), which suggests exponential growth at a rate around 1.3–1.4.</li>
+<li><strong>Digits and Behrend.</strong> The walk of a fixed point is a digital set, with vector digits and the matrix in place of the base 85. a2f then means &quot;no 3-term progression&quot;, the setting of Behrend&#39;s construction. That suggests a &quot;Behrend morphism&quot;, with prefix digits near a convex shell. This one is speculative.</li>
+<li><strong>Torus shadows and a margin search.</strong> Reduce the walk modulo <em>m</em> to get finite-state filters for whole families of morphisms. And grow words letter by letter, keeping the transform as far from zero as possible rather than just non-zero.</li>
+</ol>
+<p><strong>Figures</strong></p>
+<ul>
+<li>An interactive Haar scalogram for g85²(a), aa2fr3268 and two random words.</li>
+<li>A phasor cloud with a slider for the scale <em>p</em>.</li>
+<li>Eigenvalue maps for g85, g98 and Fibonacci.</li>
+<li>The ternary aa2f growth chart.</li>
+</ul>
+<p><strong>Checks</strong></p>
+<p>In the browser, the random 4-letter word shows 882 abelian squares in the window, g85²(a) none. aa2fr3268 has only run zeros: 1740 in the whole word, matching the earlier count. There are no console errors.</p>
+<p>The page closes with a ranked &quot;what to try first&quot; list; the top two are a wavelet certificate for g85 and g98, and a particle search for ternary aa2f words. The probe scripts, template and build script are in <code>research_4to3/brainstorm/</code>. Nothing is committed yet.</p>
+</div>
+</section>
+<section id="m42">
+<div class="who">42. V. Keränen <span class="d">2 Nov 2026, 21:23</span></div>
+<div class="user">Thank  you very much. I will need some time to digest 🙂 -- Meanwhile, please explain the meaning of the words 'Behrend', 'Haar wavelet transform', 'vector Haar scalogram'. Would it be possible to provide the related Parikh vectors below The Haar scalogram., and in such a way that it would be possible to copy directly from there as a text, preferably together with the corresponding word factors?</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>The inspector and list work. I&#39;m testing a click on the scalogram, then taking a screenshot.</p>
+
+<p>Yes, the factors and their Parikh vectors are now below the Haar scalogram, as copyable text. The three terms are explained first.</p>
+<h5>The three terms</h5>
+<p><strong>Behrend.</strong> Felix Behrend (1946) built very large sets of integers with no 3-term arithmetic progression, that is, no <em>x</em>, <em>y</em>, <em>z</em> with <em>y</em> = (<em>x</em> + <em>z</em>)/2. His idea:</p>
+<ul>
+<li>Write the numbers in a base <em>b</em> with small digits, so that adding two of them never produces a carry. Then a midpoint relation between numbers is a midpoint relation between their digit vectors.</li>
+<li>Keep only the numbers whose digit vector lies on one sphere (‖digits‖² = constant). The midpoint of two points on a sphere lies strictly inside it, so no third point of the set can be that midpoint.</li>
+</ul>
+<p>This connects to us through Proposition 1 of &quot;Bending the string&quot;: a2f means no midpoint triple among the walk points. The walk of g85^ω(a) is a &quot;digital set&quot; in base 85, with vector digits Ψ(prefix) and the matrix <em>A</em> in place of the number 85. A &quot;Behrend morphism&quot; (idea 6) would choose the blocks so that those digit vectors lie near a convex shell, like Behrend&#39;s sphere. (Salem and Spencer had a similar, earlier construction, which Behrend improved.)</p>
+<p><strong>Haar wavelet transform.</strong> The Haar wavelet (Alfréd Haar, 1910) is the simplest wavelet: +1 on the first half of a window and −1 on the second half. Applied to a signal, it gives at each position <em>i</em> and scale <em>p</em> the sum over the first half of the window minus the sum over the second half. Doing this for all <em>i</em> and all <em>p</em> is the Haar wavelet transform: it shows how much the signal <em>changes</em> at every place and every scale.</p>
+<p><strong>Vector Haar scalogram.</strong> A word over <em>k</em> letters gives <em>k</em> signals, one for each letter: 1 where that letter stands, 0 elsewhere. Applying the Haar wavelet to all <em>k</em> signals at once gives a vector at each (<em>i</em>, <em>p</em>):</p>
+<p><em>H</em>ₚ(<em>i</em>) = Ψ(<em>u</em>) − Ψ(<em>v</em>), with <em>u</em> the first and <em>v</em> the second half of the window.</p>
+<p>A <strong>scalogram</strong> is the picture of a wavelet transform: position horizontally, scale vertically, the size of the coefficient as colour. &quot;Vector&quot; means each pixel stands for a whole vector, here coloured by its norm ‖<em>H</em>‖₁. The point of the picture is that <strong>an abelian square is exactly a zero of this transform</strong>. A pixel with ‖<em>H</em>‖₁ = 2 is a one-letter near miss.</p>
+<h5>New on the page: copyable factors and Parikh vectors</h5>
+<p>Directly below the caption of the Haar scalogram there are two text boxes, each with a <strong>copy</strong> button.</p>
+<ol>
+<li><strong>Inspect a coefficient.</strong> Click any point of the scalogram, or type <em>i</em> and <em>p</em>. The chosen point is ringed. The box then shows:<pre><code>word g85²(a), i = 324, p = 144: one-letter near miss
+u = w[324..467] = cacdcbdcdadbdcbcacdacabadabac…
+v = w[468..611] = adacdadbdcbabcbdbcabadbabcbd…
+Psi(u) = (#a,#b,#c,#d) = (41,34,33,36)
+Psi(v) = (41,35,32,36)
+H = Psi(u) - Psi(v) = (0,-1,1,0),  ||H||_1 = 2
+</code></pre>
+(The factors are shortened here; the box shows them in full.) On the page it opens on this example, the near miss with the largest <em>p</em> in the window.</li>
+<li><strong>All zeros and one-letter near misses in the window</strong>, for a minimum scale <em>p</em> that you set (default 10). The list is tab-separated with the columns kind, i, p, Ψ(u), Ψ(v), H, u, v, largest <em>p</em> first. It pastes straight into a spreadsheet, or into Mathematica, e.g. with <code>ImportString[..., &quot;TSV&quot;]</code>. For g85²(a) with <em>p</em> ≥ 10 it lists 1505 near misses. For the random words it also lists the abelian squares, and for aa2fr3268 the runs at <em>p</em> = 1.</li>
+</ol>
+<p>Positions are 1-based, as on the near-misses page, and the list follows the word chosen above the scalogram.</p>
+<p>I checked it in the browser: clicking a point updates the box correctly, and there are no console errors. The page and the <code>research_4to3/brainstorm/</code> files are still uncommitted. Take your time digesting.</p>
+</div>
+</section>
+<section id="m43">
+<div class="who">43. V. Keränen <span class="d">2 Nov 2026, 21:45</span></div>
+<div class="user">Thank you. The new copyable factors and Parikh vectors part is just wonderful. One edit: now the right lower line reads i=12 instead of i=1200. Please add still g98^2(a) to the Haar scalogram.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I&#39;ve made both changes to the Haar scalogram.</p>
+<p><strong>Axis label:</strong> the bottom-right label now reads <code>i=1200</code> in full. The first label is now <code>i=1</code>, since positions are 1-based.</p>
+<p><strong>g98²(a):</strong> there&#39;s a new <strong>g98²(a)</strong> button next to g85²(a). The build script now puts the four g98 images from <code>lib.js</code> into the page, and g98²(a) is built from them in the browser (9604 letters).</p>
+<ul>
+<li><strong>No abelian squares:</strong> the window (the first 1200 positions, <em>p</em> ≤ 150) has none. I also checked the whole of g98²(a), every <em>p</em>, separately in Node.js: none there either.</li>
+<li><strong>Near misses:</strong> the window has 6717 one-letter near misses, against 6945 for g85²(a). Its scalogram looks much like g85&#39;s, with near misses packed into the small scales and slanted bands above.</li>
+<li><strong>Inspector and list:</strong> both work for g98²(a). The list has 1200 near misses with <em>p</em> ≥ 10. The largest-scale one in the window is at <em>i</em> = 369, <em>p</em> = 147, and it opens selected.</li>
+</ul>
+<p>I checked it in the browser; there are no console errors. Everything is still uncommitted.</p>
+</div>
+</section>
+<section id="m44">
+<div class="who">44. V. Keränen <span class="d">3 Nov 2026, 14:05</span></div>
+<div class="user">How can I save this discussion into a single file?</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>I saved the whole discussion as one zip file:</p>
+<p><strong><code>C:\Users\Veikko\Downloads\session-export-1793707519231.zip</code></strong> (18 MB)</p>
+<p>It contains the full transcript, including the parts from before the context was summarised, plus the session metadata. You can do the same yourself at any time from the session menu, under <strong>Export</strong>.</p>
+<p>The transcript inside is a <code>.jsonl</code> file: one JSON record per message and per tool call. That makes it complete, but it&#39;s hard to read as a document. The same file also sits locally at <code>C:\Users\Veikko\.claude\projects\D--GitHub-Combinatorics-on-Words\44196da5-af2f-4252-abc5-e6de411721e9.jsonl</code>.</p>
+<p>I can also turn it into a readable <strong>HTML or Markdown</strong> file in the repo with just your messages and my replies. Tool calls would be dropped or folded away, and maths symbols and links would stay intact.</p>
+</div>
+</section>
+<section id="m45">
+<div class="who">45. V. Keränen <span class="d">3 Nov 2026, 14:07</span></div>
+<div class="user">Thank you. Please make both HTML and Markdown file.</div>
+<div class="who claude">Claude</div>
+<div class="reply"><p>Writing a converter that keeps your messages and my replies; running it now.</p>
+
+<p>Now checking the HTML in the browser.</p>
+</div>
+</section>
+</main></body></html>

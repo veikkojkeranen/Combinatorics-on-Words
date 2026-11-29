@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rikkoutuvat valaisimet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap">
+<style>
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --surface-2:#e8ecf2; --ink:#18202c; --muted:#5a6577;
+  --line:#d3d9e2; --accent:#a85f00; --accent-soft:#f6e3c4; --lamp:#f0a830;
+  --crit:#b3261e; --crit-soft:#f8dcd9; --ok:#2f6b3a; --ok-soft:#dcefdc;
+  --bar:#9aa6b8; --focus:#1d5fd1;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0e141d; --surface:#161e2a; --surface-2:#1e2836; --ink:#e6eaf0; --muted:#97a3b5;
+    --line:#2b3747; --accent:#f2b24c; --accent-soft:#3a2c14; --lamp:#f2b24c;
+    --crit:#ff8a7f; --crit-soft:#3d1c1a; --ok:#86cf91; --ok-soft:#1b3320;
+    --bar:#56657a; --focus:#7fb0ff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e141d; --surface:#161e2a; --surface-2:#1e2836; --ink:#e6eaf0; --muted:#97a3b5;
+  --line:#2b3747; --accent:#f2b24c; --accent-soft:#3a2c14; --lamp:#f2b24c;
+  --crit:#ff8a7f; --crit-soft:#3d1c1a; --ok:#86cf91; --ok-soft:#1b3320;
+  --bar:#56657a; --focus:#7fb0ff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:40px 64px}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;margin:0;font-weight:650;line-height:1.2}
+h1{font-size:clamp(28px,4.5vw,40px)}
+h2{font-size:24px}
+h3{font-size:17px;font-family:var(--sans);font-weight:600}
+p{margin:0}
+.prose{max-width:68ch;display:grid;gap:12px}
+.byline{color:var(--muted);font-size:14px;margin-top:8px}
+header{display:grid;gap:16px;margin-bottom:32px}
+.formula{font-family:var(--serif);font-size:19px;background:var(--surface);border:1px solid var(--line);
+  border-radius:6px;padding:12px 16px;display:inline-flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;width:fit-content;max-width:100%}
+.formula small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.binom{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:15px;
+  border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px;padding:2px 6px;vertical-align:middle;margin:0 2px}
+section{margin-top:44px;display:grid;gap:16px}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* example tabs */
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tab{appearance:none;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--surface);
+  border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:grid;gap:4px}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft)}
+.tab .t{font-weight:600}
+.tab .params{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.tab .ref{font-family:var(--mono);font-size:12.5px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.inputs{display:grid;gap:14px}
+.field{display:grid;gap:4px}
+.field label{font-weight:500;font-size:14px}
+.field .hint{font-size:12.5px;color:var(--muted)}
+.field input[type=number]{font:16px var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:5px;
+  background:var(--bg);color:var(--ink);width:100%}
+.field input[type=number]:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 2px var(--accent-soft)}
+.seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.seg label{flex:1;text-align:center;font-size:13px;padding:6px 4px;cursor:pointer;color:var(--muted)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked+span{color:var(--ink);font-weight:600}
+.seg label:has(input:checked){background:var(--surface-2)}
+.seg label:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-2px}
+.derived{font-family:var(--mono);font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:2px}
+.derived b{color:var(--ink);font-weight:500}
+
+.results{display:grid;gap:18px}
+.headline{display:grid;gap:6px}
+.big{font-family:var(--mono);font-size:clamp(26px,4vw,36px);font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.big sup{font-size:.55em}
+.sub{color:var(--muted);font-size:14px}
+.verdict{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;padding:4px 10px;border-radius:999px;width:fit-content}
+.verdict.crit{background:var(--crit-soft);color:var(--crit)}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.mid{background:var(--accent-soft);color:var(--accent)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 20px}
+.kv div{display:grid;gap:1px}
+.kv dt{font-size:12.5px;color:var(--muted)}
+.kv dd{margin:0;font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums}
+
+/* sigma scale */
+.scale svg{width:100%;height:auto;display:block}
+.chart{overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:520px;height:auto}
+svg text{fill:var(--muted);font:11px var(--mono)}
+.lamps{display:flex;flex-wrap:wrap;gap:5px}
+.lamp{width:14px;height:14px;border-radius:50%;background:var(--lamp);box-shadow:0 0 6px var(--lamp)}
+.lamp.off{background:transparent;border:1.5px solid var(--muted);box-shadow:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* review notes */
+.notes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.note .tag{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+.note .tag.ok{color:var(--ok)} .note .tag.fix{color:var(--crit)} .note .tag.rem{color:var(--accent)}
+.note p{font-size:14px}
+code{font-family:var(--mono);font-size:.92em;background:var(--surface-2);padding:1px 4px;border-radius:3px}
+footer{margin-top:48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:no-preference){.marker{transition:transform .25s ease}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Binomijakauman todennäköisyys ja rikkoutuvien valaisimien tapaus</h1>
+  <p class="byline">Veikko Keränen · 1.10.2026 · interaktiivinen versio Mathematica-notebookista</p>
+  <div class="prose">
+    <p>Binomijakaumassa todennäköisyys sille, että <i>n</i> valaisimesta tasan <i>x</i> rikkoutuu, on</p>
+  </div>
+  <div class="formula" aria-label="P(X = x) = binomikerroin n yli x kertaa p potenssiin x kertaa (1 − p) potenssiin n − x">
+    <span>P(X = <i>x</i>) = <span class="binom"><i>n</i><i>x</i></span> <i>p</i><sup><i>x</i></sup>(1 − <i>p</i>)<sup><i>n</i>−<i>x</i></sup></span>
+    <small><i>x</i> = 0, 1, …, <i>n</i></small>
+  </div>
+  <div class="prose">
+    <p><i>p</i> on yksittäisen valaisimen rikkoutumistodennäköisyys tarkastelujakson aikana ja <i>n</i> valaisimien kokonaismäärä.
+    Notebookin funktio <code>tn</code> laskee <b>häntätodennäköisyyden</b> P(X ≥ K): kuinka todennäköistä on, että vähintään K valaisinta rikkoutuu,
+    <em>jos</em> rikkoutumiset ovat satunnaisia ja toisistaan riippumattomia (nollahypoteesi). Rikkoutumistodennäköisyys on
+    <i>p</i> = aikaväli / (8760 h · elinikä vuosina), sillä 1 vuosi = 365 · 24 h = 8760 h.</p>
+  </div>
+</header>
+
+<section aria-labelledby="ex-h">
+  <h2 id="ex-h">Notebookin esimerkit</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</section>
+
+<section aria-labelledby="calc-h">
+  <h2 id="calc-h">Laskuri</h2>
+  <div class="calc">
+    <form class="panel inputs" id="form" novalidate>
+      <div class="field">
+        <label for="t">Aikaväli, jonka sisällä rikkoutumiset tapahtuivat (h)</label>
+        <input type="number" id="t" min="0.01" step="any" value="24">
+        <span class="hint">24 h = 1 vuorokausi, 48 h = 2 vuorokautta</span>
+      </div>
+      <div class="field">
+        <label for="v">Valaisimen odotettu elinikä (vuotta)</label>
+        <input type="number" id="v" min="0.01" step="any" value="1">
+      </div>
+      <div class="field">
+        <label for="K">Rikkoutuneita vähintään, K</label>
+        <input type="number" id="K" min="0" step="1" value="12">
+      </div>
+      <div class="field">
+        <label for="n">Valaisimia yhteensä, n</label>
+        <input type="number" id="n" min="1" max="100000" step="1" value="24">
+      </div>
+      <div class="field">
+        <span class="label" id="model-l">Rikkoutumistodennäköisyyden malli</span>
+        <div class="seg" role="radiogroup" aria-labelledby="model-l">
+          <label><input type="radio" name="model" id="model-lin" value="lin" checked><span>lineaarinen (notebook)</span></label>
+          <label><input type="radio" name="model" id="model-exp" value="exp"><span>eksponentiaalinen</span></label>
+        </div>
+        <span class="hint">Lineaarinen: p = t / (8760·v). Eksponentiaalinen elinikä: p = 1 − e<sup>−t/(8760·v)</sup>.</span>
+      </div>
+      <div class="field">
+        <label for="m">Tarkasteltujen aikaikkunoiden määrä</label>
+        <input type="number" id="m" min="1" step="1" value="1">
+        <span class="hint">Jos ikkuna valittiin jälkikäteen esim. vuoden 365 vuorokaudesta, aseta 365 (”look-elsewhere”-korjaus).</span>
+      </div>
+      <div class="derived" id="derived"></div>
+    </form>
+
+    <div class="results">
+      <div class="panel headline">
+        <span class="label">P(X ≥ K) nollahypoteesin vallitessa</span>
+        <div class="big" id="tail">–</div>
+        <div class="sub" id="tail-sub"></div>
+        <div id="verdict"></div>
+      </div>
+
+      <div class="panel">
+        <dl class="kv" id="kv" style="margin:0"></dl>
+      </div>
+
+      <div class="panel scale">
+        <span class="label">Yksisuuntainen sigma-taso</span>
+        <svg id="scale" viewBox="0 0 640 70" role="img" aria-label="Sigma-asteikko"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="dist-h">
+  <h2 id="dist-h">Jakauma ja valaisimet</h2>
+  <div class="panel" style="display:grid;gap:14px">
+    <div class="legend">
+      <span><i style="background:var(--bar)"></i>P(X = k), k &lt; K</span>
+      <span><i style="background:var(--crit)"></i>P(X = k), k ≥ K (häntä)</span>
+      <span>pystyakseli: log<sub>10</sub>-asteikko</span>
+    </div>
+    <div class="chart"><svg id="chart" role="img" aria-label="Binomijakauman pistetodennäköisyydet logaritmisella asteikolla"></svg></div>
+  </div>
+  <div class="panel" style="display:grid;gap:10px">
+    <span class="label" id="lamps-l">Valaisimet: rikkoutuneet (tummat) ja toimivat</span>
+    <div class="lamps" id="lamps" aria-labelledby="lamps-l"></div>
+    <p class="sub" id="lamps-sub"></p>
+  </div>
+</section>
+
+<section aria-labelledby="rev-h">
+  <h2 id="rev-h">Notebookin tarkistus</h2>
+  <div class="notes">
+    <div class="note"><span class="tag ok">Oikein</span><h3>Kaikki neljä tulosta</h3>
+      <p>Tarkka rationaalilukulaskenta toistaa notebookin arvot vähintään 13 merkitsevän numeron tarkkuudella: 4,6916·10<sup>−25</sup>, 2,5663·10<sup>−30</sup>, 1,1630·10<sup>−28</sup> ja 1,8640·10<sup>−21</sup>. Tämä sivu laskee samat arvot JavaScriptillä.</p></div>
+    <div class="note"><span class="tag rem">Huomautus</span><h3>Poisson-approksimaatio</h3>
+      <p>Poisson-jakauma sopii <em>Poissonin raja-arvolauseen</em> (harvinaisten tapahtumien lain) nojalla, ei keskeisen raja-arvolauseen. Ratkaisevaa on, että p on pieni (≈ 0,003). n = 24 ei ole erityisen suuri, mutta binomijakauma on joka tapauksessa tarkka malli.</p></div>
+    <div class="note"><span class="tag rem">Huomautus</span><h3>Lineaarinen p</h3>
+      <p>p = t/(8760·v) on eksponentiaalisen elinikämallin 1 − e<sup>−t/(8760v)</sup> ensimmäisen kertaluvun approksimaatio. Ero tuloksissa on noin 2 %, eikä se vaikuta johtopäätökseen.</p></div>
+    <div class="note"><span class="tag rem">Huomautus</span><h3>Jälkikäteen valittu ikkuna</h3>
+      <p>Jos 24 tunnin ikkuna valitaan vasta havainnon jälkeen koko vuoden ajalta, todennäköisyys kasvaa noin ikkunoiden määrällä kerrottuna (≈ 365×). Esimerkissä 1 tulos olisi noin 1,7·10<sup>−22</sup>, joten johtopäätös säilyy. Hylkäys kertoo vain, etteivät rikkoutumiset ole riippumattomia. Syy, kuten jännitepiikki tai sama valmistuserä, jää erikseen selvitettäväksi.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="concl-h">
+  <h2 id="concl-h">Johtopäätös</h2>
+  <div class="prose">
+    <p>Esimerkkien suurinkin todennäköisyys (Esimerkki 4, 1,86·10<sup>−21</sup>) on niin pieni, että nollahypoteesi
+    <em>valaisimien rikkoutumiset ovat satunnaisia ja toisistaan riippumattomia</em> hylätään 9,4 sigman tasolla.
+    Hiukkasfysiikassa jo 5 sigman raja (yksi 3,5 miljoonasta) riittää julkaisemaan havainnon löytönä.</p>
+    <p>Vertailun vuoksi: maapallon tuhoavan meteoriitin todennäköisyys seuraavan sekunnin aikana on karkeasti arvioiden
+    korkeintaan luokkaa 10<sup>−16</sup> (suurtuho kerran ~100 miljoonassa vuodessa ≈ 3·10<sup>15</sup> sekunnissa). Se on silti noin satatuhatta kertaa todennäköisempää kuin edellä mainittu 9,4 sigman tapahtuma pelkän sattuman vuoksi.</p>
+  </div>
+</section>
+
+<footer>Laskenta tehdään selaimessa logaritmisella asteikolla, joten myös hyvin pienet todennäköisyydet (≪ 10<sup>−308</sup>) näytetään oikein. Sivu ei tarvitse Mathematicaa eikä verkkoyhteyttä (fontteja lukuun ottamatta).</footer>
+</div>
+
+<script>
+(() => {
+  const EXAMPLES = [
+    {name:"Esimerkki 1", t:24, v:1, K:12, n:24, ref:"4.691610168143366e-25"},
+    {name:"Esimerkki 2", t:24, v:1, K:14, n:24, ref:"2.5663464635202068e-30"},
+    {name:"Esimerkki 3", t:24, v:2, K:12, n:24, ref:"1.162956840158063e-28"},
+    {name:"Esimerkki 4", t:48, v:1, K:12, n:24, ref:"1.864039619894457e-21"}
+  ];
+  const $ = id => document.getElementById(id);
+  const LN10 = Math.LN10;
+
+  // --- numerics (all in natural-log space) ---
+  let lfCache = [0];
+  function logFact(k){
+    for (let i = lfCache.length; i <= k; i++) lfCache[i] = lfCache[i-1] + Math.log(i);
+    return lfCache[k];
+  }
+  function logSumExp(arr){
+    let m = -Infinity; for (const a of arr) if (a > m) m = a;
+    if (m === -Infinity) return -Infinity;
+    let s = 0; for (const a of arr) s += Math.exp(a - m);
+    return m + Math.log(s);
+  }
+  function binomLogPmf(k, n, p){
+    if (p <= 0) return k === 0 ? 0 : -Infinity;
+    if (p >= 1) return k === n ? 0 : -Infinity;
+    return logFact(n) - logFact(k) - logFact(n-k) + k*Math.log(p) + (n-k)*Math.log1p(-p);
+  }
+  function binomLogTail(K, n, p){
+    if (K <= 0) return 0;
+    if (K > n) return -Infinity;
+    const terms = []; for (let k = K; k <= n; k++) terms.push(binomLogPmf(k, n, p));
+    return logSumExp(terms);
+  }
+  function poissonLogTail(K, lam){
+    if (K <= 0) return 0;
+    const terms = [];
+    for (let k = K; k <= K + 400; k++){
+      const t = -lam + k*Math.log(lam) - logFact(k);
+      terms.push(t);
+      if (k > lam && t < terms[0] - 50) break;
+    }
+    return logSumExp(terms);
+  }
+  // log of erfc(x), x >= 0  (Numerical Recipes erfcc, rel. error < 1.2e-7 everywhere)
+  function logErfcPos(x){
+    const t = 1/(1 + 0.5*x);
+    const poly = -1.26551223 + t*(1.00002368 + t*(0.37409196 + t*(0.09678418 + t*(-0.18628806 +
+      t*(0.27886807 + t*(-1.13520398 + t*(1.48851587 + t*(-0.82215223 + t*0.17087277))))))));
+    return Math.log(t) - x*x + poly;
+  }
+  function logQ(z){ // ln P(Z >= z)
+    if (z >= 0) return logErfcPos(z/Math.SQRT2) - Math.LN2;
+    return Math.log1p(-Math.exp(logErfcPos(-z/Math.SQRT2) - Math.LN2));
+  }
+  function sigmaFromLogP(lp){
+    if (lp >= 0) return -Infinity;
+    let lo = -40, hi = 80;
+    for (let i = 0; i < 200; i++){ const mid = (lo+hi)/2; if (logQ(mid) > lp) lo = mid; else hi = mid; }
+    return (lo+hi)/2;
+  }
+
+  // --- formatting (from ln value so nothing underflows) ---
+  const SUP = {"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+  const supNum = s => String(s).split("").map(c => SUP[c] ?? c).join("");
+  function fmtLog(lp, digits=5, html=true){
+    if (lp === -Infinity) return "0";
+    const l10 = lp / LN10;
+    if (l10 > -4){ return fi(Math.exp(lp).toPrecision(digits)); }
+    let e = Math.floor(l10), m = Math.pow(10, l10 - e);
+    if (m >= 9.99995){ m /= 10; e += 1; }
+    const ms = fi(m.toFixed(digits-1));
+    return html ? `${ms} × 10<sup>${e}</sup>` : `${ms} × 10${supNum(e)}`;
+  }
+  const fi = s => String(s).replace(".", ",");
+  function fmtOneIn(lp){
+    const l10 = -lp / LN10;
+    if (!isFinite(l10)) return "–";
+    if (l10 < 6) return "yksi " + Math.round(Math.exp(-lp)).toLocaleString("fi-FI") + ":sta";
+    const e = Math.floor(l10), m = Math.pow(10, l10 - e);
+    return `yksi ${fi(m.toFixed(1))} × 10<sup>${e}</sup>:sta`;
+  }
+
+  // --- state ---
+  let active = 0;
+  function readInputs(){
+    const num = (id, d) => { const x = parseFloat($(id).value); return isFinite(x) ? x : d; };
+    return {
+      t: Math.max(num("t", 24), 1e-9),
+      v: Math.max(num("v", 1), 1e-9),
+      K: Math.max(0, Math.round(num("K", 12))),
+      n: Math.min(100000, Math.max(1, Math.round(num("n", 24)))),
+      m: Math.max(1, Math.round(num("m", 1))),
+      model: $("model-exp").checked ? "exp" : "lin"
+    };
+  }
+  function setInputs(o){
+    $("t").value = o.t; $("v").value = o.v; $("K").value = o.K; $("n").value = o.n;
+    $("m").value = 1; $("model-lin").checked = true;
+  }
+
+  // --- tabs ---
+  function buildTabs(){
+    const wrap = $("tabs");
+    EXAMPLES.forEach((ex, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "tab"; b.role = "tab"; b.id = "ex-" + (i+1);
+      b.innerHTML = `<span class="t">${ex.name}</span>
+        <span class="params">t = ${ex.t} h · v = ${ex.v} v · K = ${ex.K} · n = ${ex.n}</span>
+        <span class="ref">${fmtLog(Math.log(+ex.ref), 5)}</span>
+`;
+      b.addEventListener("click", () => { active = i; setInputs(ex); update(); });
+      wrap.appendChild(b);
+    });
+  }
+  function markTabs(inp){
+    active = EXAMPLES.findIndex(ex => ex.t === inp.t && ex.v === inp.v && ex.K === inp.K && ex.n === inp.n && inp.model === "lin" && inp.m === 1);
+    [...$("tabs").children].forEach((b, i) => b.setAttribute("aria-selected", i === active ? "true" : "false"));
+  }
+
+  // --- render ---
+  function update(){
+    const inp = readInputs();
+    markTabs(inp);
+    const x = inp.t / (8760 * inp.v);
+    let p = inp.model === "exp" ? -Math.expm1(-x) : x;
+    const pInvalid = p > 1;
+    if (pInvalid) p = 1;
+    const { n, K, m } = inp;
+
+    const lTail = binomLogTail(K, n, p);
+    const lPoint = (K >= 0 && K <= n) ? binomLogPmf(K, n, p) : -Infinity;
+    const lam = n * p;
+    const lPois = poissonLogTail(K, lam);
+    // look-elsewhere: 1 - (1-P)^m
+    let lAny = lTail;
+    if (m > 1 && lTail > -Infinity){
+      const P = Math.exp(lTail);
+      lAny = (P < 1e-12) ? lTail + Math.log(m) : Math.log(-Math.expm1(m * Math.log1p(-P)));
+    }
+    const lUse = lAny;
+    const z = sigmaFromLogP(lUse);
+
+    $("derived").innerHTML =
+      `<span>p = <b>${fmtLog(Math.log(p), 6)}</b>${pInvalid ? " (rajattu arvoon 1)" : ""}</span>
+       <span>odotusarvo n·p = <b>${fi((lam).toPrecision(4))}</b></span>
+       <span>keskihajonta = <b>${fi(Math.sqrt(lam*(1-p)).toPrecision(4))}</b></span>`;
+
+    $("tail").innerHTML = fmtLog(lUse, 5);
+    $("tail-sub").innerHTML = (m > 1 ? `vähintään yhdessä ${m} ikkunasta · ` : "") + fmtOneIn(lUse);
+
+    let cls = "ok", txt = "Nollahypoteesia ei hylätä 5 %:n tasolla";
+    if (z >= 10) { cls = "crit"; txt = `Hylätään yli 10σ tasolla (${fi(z.toFixed(2))}σ)`; }
+    else if (z >= 5) { cls = "crit"; txt = `Hylätään yli 5σ tasolla (${fi(z.toFixed(2))}σ)`; }
+    else if (lUse < Math.log(0.05)) { cls = "mid"; txt = `Hylätään 5 %:n tasolla (${fi(z.toFixed(2))}σ)`; }
+    $("verdict").innerHTML = `<span class="verdict ${cls}">${txt}</span>`;
+
+
+    const rows = [
+      ["Pistetodennäköisyys P(X = K)", fmtLog(lPoint, 5)],
+      ["P(X = K) / P(X ≥ K)", lTail > -Infinity ? fi((Math.exp(lPoint - lTail)*100).toFixed(2)) + " %" : "–"],
+      ["Poisson-approksimaatio P(X ≥ K)", fmtLog(lPois, 5)],
+      ["Yksi ikkuna, P(X ≥ K)", fmtLog(lTail, 5)],
+      ["10σ-raja (yksisuuntainen)", fmtLog(logQ(10), 4)],
+      ["5σ-raja (yksisuuntainen)", fmtLog(logQ(5), 4)]
+    ];
+    $("kv").innerHTML = rows.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+
+    drawScale(z);
+    drawChart(n, K, p);
+    drawLamps(n, K, lam);
+  }
+
+  function drawScale(z){
+    const W = 640, x0 = 20, x1 = 620, max = 14;
+    const X = s => x0 + (Math.max(0, Math.min(max, s)) / max) * (x1 - x0);
+    let s = `<rect x="${x0}" y="26" width="${x1-x0}" height="8" rx="4" fill="var(--surface-2)"/>`;
+    s += `<rect x="${X(5)}" y="26" width="${X(max)-X(5)}" height="8" fill="var(--crit-soft)"/>`;
+    for (let k = 0; k <= max; k += 1){
+      const big = [0,3,5,10,14].includes(k);
+      s += `<line x1="${X(k)}" x2="${X(k)}" y1="${big?40:40}" y2="${big?48:44}" stroke="var(--muted)" stroke-width="1"/>`;
+      if (big) s += `<text x="${X(k)}" y="62" text-anchor="middle">${k}σ</text>`;
+    }
+    if (isFinite(z)){
+      const zx = X(z), lbl = z > max ? `> ${max}σ` : `${fi(z.toFixed(2))}σ`;
+      const anchor = zx > W - 70 ? "end" : zx < 70 ? "start" : "middle";
+      s += `<g class="marker"><line x1="${zx}" x2="${zx}" y1="18" y2="40" stroke="var(--crit)" stroke-width="2.5"/>
+        <circle cx="${zx}" cy="30" r="5" fill="var(--crit)"/>
+        <text x="${zx}" y="13" text-anchor="${anchor}" style="fill:var(--crit);font-weight:500">${lbl}</text></g>`;
+    }
+    $("scale").innerHTML = s;
+  }
+
+  function drawChart(n, K, p){
+    // choose window of k values
+    const mu = n*p, sd = Math.sqrt(n*p*(1-p));
+    let kMin = 0, kMax = n;
+    if (n > 60){
+      kMin = Math.max(0, Math.min(Math.floor(mu - 4*sd) , K - 10));
+      kMax = Math.min(n, Math.max(Math.ceil(mu + 4*sd), K + 10));
+      if (kMax - kMin > 80){ kMin = Math.max(0, K - 40); kMax = Math.min(n, K + 40); }
+    }
+    const ks = []; for (let k = kMin; k <= kMax; k++) ks.push(k);
+    const l10 = ks.map(k => binomLogPmf(k, n, p) / LN10);
+    const finite = l10.filter(isFinite);
+    let yMin = Math.floor(Math.min(...finite) / 5) * 5; if (!isFinite(yMin)) yMin = -10;
+    const yMax = 0;
+    const W = 720, H = 300, L = 54, R = 12, T = 12, B = 34;
+    const bw = (W - L - R) / ks.length;
+    const Y = v => T + (yMax - v) / (yMax - yMin) * (H - T - B);
+    let s = "";
+    const step = Math.max(5, Math.ceil((yMax - yMin) / 6 / 5) * 5);
+    for (let v = yMax; v >= yMin; v -= step){
+      s += `<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/>`;
+      s += `<text x="${L-6}" y="${Y(v)+4}" text-anchor="end">10${supNum(v)}</text>`;
+    }
+    ks.forEach((k, i) => {
+      const v = l10[i]; if (!isFinite(v)) return;
+      const x = L + i*bw + bw*0.15, y = Y(v), h = Y(yMin) - y;
+      const tail = k >= K;
+      s += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${(bw*0.7).toFixed(2)}" height="${Math.max(0,h).toFixed(2)}" fill="${tail ? "var(--crit)" : "var(--bar)"}"><title>P(X = ${k}) = ${fmtLog(v*LN10, 4, false)}</title></rect>`;
+    });
+    const every = Math.ceil(ks.length / 16);
+    ks.forEach((k, i) => {
+      if (i % every === 0 || k === K) s += `<text x="${(L + i*bw + bw/2).toFixed(2)}" y="${H-B+16}" text-anchor="middle" ${k===K?'style="fill:var(--crit);font-weight:500"':''}>${k}</text>`;
+    });
+    s += `<text x="${(L + W - R)/2}" y="${H-2}" text-anchor="middle">rikkoutuneiden valaisimien määrä k</text>`;
+    const svg = $("chart");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = s;
+  }
+
+  function drawLamps(n, K, lam){
+    const shown = Math.min(n, 400);
+    const broken = Math.min(K, shown);
+    let s = "";
+    for (let i = 0; i < shown; i++) s += `<span class="lamp${i < broken ? " off" : ""}"></span>`;
+    $("lamps").innerHTML = s;
+    $("lamps-sub").innerHTML = `${K} / ${n} rikkoutunut${n > shown ? ` (näytetään ${shown} ensimmäistä)` : ""}. Nollahypoteesin mukaan odotusarvo on vain ${fi(lam.toPrecision(3))} rikkoutumista.`;
+  }
+
+  buildTabs();
+  ["t","v","K","n","m"].forEach(id => $(id).addEventListener("input", update));
+  document.querySelectorAll('input[name="model"]').forEach(r => r.addEventListener("change", update));
+  $("form").addEventListener("submit", e => e.preventDefault());
+  setInputs(EXAMPLES[0]);
+  update();
+})();
+</script>
+</body>
+</html>

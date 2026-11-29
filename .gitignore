@@ -1,0 +1,17 @@
+# Python cache
+__pycache__/
+
+# a second, nested clone of this repository
+/Combinatorics-on-Words/
+
+# per-computer Claude Code settings
+.claude/settings.local.json
+
+# third-party papers and figures (copyright with their publishers or authors);
+# kept locally, not published in this public repository
+/322203.322211 J. Engelfriet and G. Rozenberg, Fixed point languages, equality languages, and representation of recursively enumerable languages.pdf
+/AI-Medicine.2026.science.aeg6779.pdf
+/Avoidability_of_long_$k$-abelian_repetitions.pdf
+/Figure designed by Erik Jensen.pdf
+/On Makelas Conjectures - deciding if a morphic word avoids long abelian-powers - 2015.pdf
+/Turing_Watson_Crick_And_Lindenmayer_Aspe.pdf

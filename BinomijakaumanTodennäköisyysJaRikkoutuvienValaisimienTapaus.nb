@@ -1,0 +1,469 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     20015,        461]
+NotebookOptionsPosition[     17421,        411]
+NotebookOutlinePosition[     18079,        433]
+CellTagsIndexPosition[     18036,        430]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+Binomijakauman todenn\[ADoubleDot]k\[ODoubleDot]isyys ja rikkoutuvien \
+valaisimien tapaus\
+\>", "Subsection",
+ CellChangeTimes->{{3.9980263786849213`*^9, 3.9980264001100616`*^9}, {
+   3.999839037478464*^9, 3.9998390569810715`*^9}, {3.9998391203180027`*^9, 
+   3.99983923934918*^9}, {3.9998393087924747`*^9, 3.999839342409872*^9}, {
+   3.9998396777280426`*^9, 3.9998396995478287`*^9}, 
+   3.999853123745655*^9},ExpressionUUID->"5d60c582-ffbf-d84d-b173-\
+88588ec960a0"],
+
+Cell["Veikko Ker\[ADoubleDot]nen 1.10.26", "Text",
+ CellChangeTimes->{{3.9998395979613113`*^9, 
+  3.999839608911743*^9}},ExpressionUUID->"dba5091c-dae6-fa44-87d3-\
+ba781d355ba9"],
+
+Cell[TextData[{
+ "Binomijakaumassa todenn\[ADoubleDot]k\[ODoubleDot]isyys tapahtumien lukum\
+\[ADoubleDot]\[ADoubleDot]r\[ADoubleDot]lle ",
+ StyleBox["x",
+  FontSlant->"Italic"],
+ " on ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"(", GridBox[{
+       {"n"},
+       {"x"}
+      }], ")"}], 
+    SuperscriptBox[
+     RowBox[{
+      SuperscriptBox["p", "x"], "(", 
+      RowBox[{"1", "-", "p"}], ")"}], 
+     RowBox[{"n", "-", "x"}]]}], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "f33e9436-9fed-d74d-8c93-5b97d8a80ab6"],
+ ", miss\[ADoubleDot] ",
+ StyleBox["x",
+  FontSlant->"Italic"],
+ " voi saada kokonaislukuarvoja v\[ADoubleDot]lill\[ADoubleDot] 0, ..., ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ ";  ",
+ StyleBox["p",
+  FontSlant->"Italic"],
+ " on yksitt\[ADoubleDot]isen tapahtuman esiintymistodenn\[ADoubleDot]k\
+\[ODoubleDot]isyys (esim. yhden valaisimen rikkoutuminen tarkastelujakson \
+aikana) ja ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ " on (valaisimien) kokonaism\[ADoubleDot]\[ADoubleDot]r\[ADoubleDot].",
+ "   "
+}], "Text",
+ CellChangeTimes->{{3.99982846336528*^9, 3.9998288065256596`*^9}, {
+  3.999828964921198*^9, 3.9998290326502094`*^9}, {3.99982911543194*^9, 
+  3.9998291489071484`*^9}, {3.9998291845168743`*^9, 3.9998292118766327`*^9}, {
+  3.999830139173422*^9, 3.999830175579357*^9}, {3.9998325418167953`*^9, 
+  3.9998325870227222`*^9}},ExpressionUUID->"f23157db-008c-b34e-b6fc-\
+b80cd6019c51"],
+
+Cell["\<\
+Binomijakauma soveltuu hyvin valaisimien rikkoutumisten tilanteen \
+tarkasteluun. 
+Muitakin jakaumia voitaisiin k\[ADoubleDot]ytt\[ADoubleDot]\[ADoubleDot], \
+koska tarkastellut todenn\[ADoubleDot]k\[ODoubleDot]isyydet ovat pieni\
+\[ADoubleDot] ja lukum\[ADoubleDot]\[ADoubleDot]r\[ADoubleDot]t kohtuullisen \
+suuria (esimerkiksi Poisson-jakauma sopisi Poissonin raja-arvolauseen \[Dash] \
+harvinaisten tapahtumien lain \[Dash] nojalla). \
+\>", "Text",
+ CellChangeTimes->{{3.99983360427627*^9, 3.9998337248383656`*^9}, {
+  3.9998337704125156`*^9, 3.9998338432519817`*^9}, {3.9998339010823326`*^9, 
+  3.999833912961132*^9}, {3.9998340109110374`*^9, 3.999834092548273*^9}, {
+  3.9998348774559917`*^9, 3.999834878451988*^9}, {3.999839396372986*^9, 
+  3.999839412322359*^9}, {3.9998540792220516`*^9, 
+  3.999854125150791*^9}},ExpressionUUID->"91816aa8-4b24-9047-a7e0-\
+a0de10ef827a"],
+
+Cell[TextData[{
+ "M\[ADoubleDot]\[ADoubleDot]ritell\[ADoubleDot]\[ADoubleDot]n funktio ",
+ StyleBox["tn",
+  FontWeight->"Bold"],
+ ", joka laskee todenn\[ADoubleDot]k\[ODoubleDot]isyyden v\[ADoubleDot]hint\
+\[ADoubleDot]\[ADoubleDot]n ",
+ StyleBox["K",
+  FontSlant->"Italic"],
+ " rikkoutumiselle olettaen nollahypoteesin ",
+ StyleBox["valaisimien rikkoutumiset ovat satunnaisia ja toisistaan \
+riippumattomia",
+  FontSlant->"Italic"],
+ ":"
+}], "Text",
+ CellChangeTimes->{{3.9998281770057735`*^9, 3.999828211782503*^9}, {
+   3.9998283682842503`*^9, 3.999828438310501*^9}, {3.999830069686493*^9, 
+   3.9998300747572727`*^9}, {3.99983478196579*^9, 3.9998348438580837`*^9}, {
+   3.9998394370773144`*^9, 3.9998394546613865`*^9}, 3.9998495651811123`*^9, {
+   3.9998542716552734`*^9, 3.9998542721817627`*^9}, {3.9998543641353855`*^9, 
+   3.999854413748781*^9}},ExpressionUUID->"84b29f78-5537-d841-be7c-\
+3f0edb6bde8e"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", "tn", "]"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"tn", "[", 
+     RowBox[{"vikAika_", ",", "v_", ",", "K_", ",", "n_"}], "]"}], ":=", 
+    RowBox[{"Sum", "[", 
+     RowBox[{
+      RowBox[{"Probability", "[", 
+       RowBox[{
+        RowBox[{"x", "\[Equal]", "k"}], ",", 
+        RowBox[{"x", "\[Distributed]", 
+         RowBox[{"BinomialDistribution", "[", 
+          RowBox[{"n", ",", 
+           RowBox[{"N", "[", 
+            RowBox[{"vikAika", "/", 
+             RowBox[{"(", 
+              RowBox[{"24", "*", "365", "*", "v"}], ")"}]}], "]"}]}], 
+          "]"}]}]}], "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", "K", ",", "n"}], "}"}]}], "]"}]}], ";"}], " ", 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Huom", ".", " ", "1"}], " ", "vuosi"}], " ", "=", " ", 
+    RowBox[{
+     RowBox[{"365", "*", "24", " ", "tuntia"}], " ", "=", " ", 
+     RowBox[{"8760", " ", "tuntia"}]}]}], " ", "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{" "}]}], "Input",
+ CellChangeTimes->{{3.9998341823124714`*^9, 3.9998342628731785`*^9}, {
+   3.99983454825976*^9, 3.999834585998663*^9}, 3.9998346348807526`*^9, {
+   3.9998349593651943`*^9, 3.9998349648352757`*^9}, {3.9998350226374664`*^9, 
+   3.9998350260994167`*^9}, {3.999855187443264*^9, 
+   3.999855194439352*^9}},ExpressionUUID->"d55c6d65-97ae-f946-bcc3-\
+d36e1e7eaaa0"],
+
+Cell[TextData[StyleBox["Esimerkki 1",
+ FontWeight->"Bold"]], "Text",
+ CellChangeTimes->{{3.999832358508272*^9, 
+  3.9998323641525364`*^9}},ExpressionUUID->"93ceacbd-d1cf-6a43-a304-\
+71b96e1a0c82"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"vikaantumistenAikav\[ADoubleDot]liTunneissa", "=", 
+    RowBox[{"vikAika", "=", "24"}]}], ";"}], " ", 
+  RowBox[{"(*", " ", 
+   RowBox[{"1", " ", "vuorokausi"}], " ", "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"odotettavissaOlevaElinik\[ADoubleDot]Vuosissa", "=", 
+    RowBox[{"v", "=", "1"}]}], ";"}], "  "}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+  "vikaantuneidenValaisimienV\[ADoubleDot]himm\[ADoubleDot]ism\[ADoubleDot]\
+\[ADoubleDot]r\[ADoubleDot]", "=", 
+   RowBox[{"K", "=", "12"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"valaisimienKokonaism\[ADoubleDot]\[ADoubleDot]r\[ADoubleDot]", "=", 
+   RowBox[{"n", "=", "24"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"tn", "[", 
+  RowBox[{"vikAika", ",", "v", ",", "K", ",", "n"}], "]"}]}], "Input",
+ CellChangeTimes->{{3.999821042558079*^9, 3.9998211253479424`*^9}, {
+   3.9998280506716137`*^9, 3.9998280613615913`*^9}, {3.9998280918587646`*^9, 
+   3.9998281258265057`*^9}, {3.999829298473322*^9, 3.9998293181699734`*^9}, 
+   3.9998296522790756`*^9, {3.999829873900526*^9, 3.9998298897483215`*^9}, {
+   3.9998299418629513`*^9, 3.9998300041243153`*^9}, {3.9998300891607647`*^9, 
+   3.9998301092368393`*^9}, {3.999830195902172*^9, 3.9998301968192043`*^9}, {
+   3.9998328421416683`*^9, 3.9998328437709293`*^9}, 3.9998328770778294`*^9, {
+   3.9998343428036423`*^9, 3.9998343487116146`*^9}, {3.99983443823703*^9, 
+   3.9998344391735973`*^9}, {3.9998344795750065`*^9, 3.999834524527729*^9}, {
+   3.9998349290014*^9, 3.9998349748576508`*^9}, 3.9998350187805023`*^9, {
+   3.9998352880680504`*^9, 3.999835324742016*^9}, 3.999849595790457*^9},
+ CellLabel->
+  "In[730]:=",ExpressionUUID->"181cf731-20e7-c341-a945-e8fa629fac44"],
+
+Cell[BoxData["4.691610168143366`*^-25"], "Output",
+ CellChangeTimes->{3.9998349299794197`*^9, 3.9998349756143303`*^9, 
+  3.999849609388712*^9},
+ CellLabel->
+  "Out[734]=",ExpressionUUID->"01458c76-00ee-c045-8953-c5c8a8020bae"]
+}, Open  ]],
+
+Cell[TextData[StyleBox["Esimerkki 2",
+ FontWeight->"Bold"]], "Text",
+ CellChangeTimes->{{3.999832358508272*^9, 3.9998323844666576`*^9}, 
+   3.9998326796209793`*^9, 
+   3.9998352248864727`*^9},ExpressionUUID->"f79687e8-a22f-8347-b352-\
+7b047e9bf44c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"vikaantumistenAikav\[ADoubleDot]liTunneissa", "=", 
+   RowBox[{"vikAika", "=", "24"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"odotettavissaOlevaElinik\[ADoubleDot]Vuosissa", "=", 
+    RowBox[{"v", "=", "1"}]}], ";"}], "  "}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+  "vikaantuneidenValaisimienV\[ADoubleDot]himm\[ADoubleDot]ism\[ADoubleDot]\
+\[ADoubleDot]r\[ADoubleDot]", "=", 
+   RowBox[{"K", "=", "14"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"valaisimienKokonaism\[ADoubleDot]\[ADoubleDot]r\[ADoubleDot]", "=", 
+   RowBox[{"n", "=", "24"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"tn", "[", 
+  RowBox[{"vikAika", ",", "v", ",", "K", ",", "n"}], "]"}]}], "Input",
+ CellChangeTimes->{{3.999821042558079*^9, 3.9998211253479424`*^9}, {
+   3.9998280506716137`*^9, 3.9998280613615913`*^9}, {3.9998280918587646`*^9, 
+   3.9998281258265057`*^9}, {3.999829298473322*^9, 3.9998293181699734`*^9}, 
+   3.9998296522790756`*^9, {3.999829873900526*^9, 3.9998298897483215`*^9}, {
+   3.9998299418629513`*^9, 3.9998300041243153`*^9}, {3.9998300891607647`*^9, 
+   3.9998301092368393`*^9}, {3.999830195902172*^9, 3.9998301968192043`*^9}, {
+   3.999832481128544*^9, 3.9998324816373386`*^9}, {3.9998328604455833`*^9, 
+   3.9998328755450535`*^9}, {3.9998346978666763`*^9, 
+   3.9998346981237373`*^9}, {3.999834990017477*^9, 3.9998350025986633`*^9}, 
+   3.9998350535941715`*^9, 3.99983523035927*^9, 3.999849592520878*^9},
+ CellLabel->
+  "In[735]:=",ExpressionUUID->"beef7f3b-178c-b242-8e2d-a0e9eb336ce1"],
+
+Cell[BoxData["2.5663464635202068`*^-30"], "Output",
+ CellChangeTimes->{3.9998346989389286`*^9, 3.9998349183336143`*^9, 
+  3.999835054726204*^9, 3.9998352311794605`*^9, 3.9998496115638103`*^9},
+ CellLabel->
+  "Out[739]=",ExpressionUUID->"8dde3543-fcc5-d441-ad75-426d8e0232a4"]
+}, Open  ]],
+
+Cell[TextData[StyleBox["Esimerkki 3",
+ FontWeight->"Bold"]], "Text",
+ CellChangeTimes->{{3.999832358508272*^9, 3.9998323844666576`*^9}, 
+   3.9998326796209793`*^9},ExpressionUUID->"ce27f153-e090-8748-aab2-\
+a2f12bc23496"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"vikaantumistenAikav\[ADoubleDot]liTunneissa", "=", 
+   RowBox[{"vikAika", "=", "24"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"odotettavissaOlevaElinik\[ADoubleDot]Vuosissa", "=", 
+    RowBox[{"v", "=", "2"}]}], ";"}], "  "}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+  "vikaantuneidenValaisimienV\[ADoubleDot]himm\[ADoubleDot]ism\[ADoubleDot]\
+\[ADoubleDot]r\[ADoubleDot]", "=", 
+   RowBox[{"K", "=", "12"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"valaisimienKokonaism\[ADoubleDot]\[ADoubleDot]r\[ADoubleDot]", "=", 
+   RowBox[{"n", "=", "24"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"tn", "[", 
+  RowBox[{"vikAika", ",", "v", ",", "K", ",", "n"}], "]"}]}], "Input",
+ CellChangeTimes->{{3.999821042558079*^9, 3.9998211253479424`*^9}, {
+   3.9998280506716137`*^9, 3.9998280613615913`*^9}, {3.9998280918587646`*^9, 
+   3.9998281258265057`*^9}, {3.999829298473322*^9, 3.9998293181699734`*^9}, 
+   3.9998296522790756`*^9, {3.999829873900526*^9, 3.9998298897483215`*^9}, {
+   3.9998299418629513`*^9, 3.9998300041243153`*^9}, {3.9998300891607647`*^9, 
+   3.9998301092368393`*^9}, {3.999830195902172*^9, 3.9998301968192043`*^9}, {
+   3.999832481128544*^9, 3.9998324816373386`*^9}, {3.999832685769705*^9, 
+   3.9998326894597244`*^9}, {3.9998328633728504`*^9, 
+   3.9998328743114986`*^9}, {3.999835069420744*^9, 3.9998350845247574`*^9}, {
+   3.9998351172818146`*^9, 3.999835145167282*^9}, 3.9998496030533237`*^9},
+ CellLabel->
+  "In[740]:=",ExpressionUUID->"544e3cc5-ea60-584f-83df-dab2b3c7538a"],
+
+Cell[BoxData["1.162956840158063`*^-28"], "Output",
+ CellChangeTimes->{{3.999835125997919*^9, 3.999835150393696*^9}, 
+   3.9998496134824886`*^9},
+ CellLabel->
+  "Out[744]=",ExpressionUUID->"7c4b3eeb-e6aa-c145-89bc-7cccf24a921b"]
+}, Open  ]],
+
+Cell["", "PageBreak",
+ PageBreakBelow->True,ExpressionUUID->"2a843b2b-5744-3a40-aade-899f38329dd5"],
+
+Cell[TextData[StyleBox["Esimerkki 4",
+ FontWeight->"Bold"]], "Text",
+ CellChangeTimes->{{3.999832358508272*^9, 3.9998323844666576`*^9}, 
+   3.9998326796209793`*^9, 
+   3.999835198569332*^9},ExpressionUUID->"14fc2700-6cab-8e43-9708-\
+c757a3024ed1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"vikaantumistenAikav\[ADoubleDot]liTunneissa", "=", 
+    RowBox[{"vikAika", "=", "48"}]}], ";"}], " ", 
+  RowBox[{"(*", " ", 
+   RowBox[{"2", " ", "vuorokautta"}], " ", "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"odotettavissaOlevaElinik\[ADoubleDot]Vuosissa", "=", 
+    RowBox[{"v", "=", "1"}]}], ";"}], "  "}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+  "vikaantuneidenValaisimienV\[ADoubleDot]himm\[ADoubleDot]ism\[ADoubleDot]\
+\[ADoubleDot]r\[ADoubleDot]", "=", 
+   RowBox[{"K", "=", "12"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"valaisimienKokonaism\[ADoubleDot]\[ADoubleDot]r\[ADoubleDot]", "=", 
+   RowBox[{"n", "=", "24"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"tn", "[", 
+  RowBox[{"vikAika", ",", "v", ",", "K", ",", "n"}], "]"}]}], "Input",
+ CellChangeTimes->{{3.999821042558079*^9, 3.9998211253479424`*^9}, {
+   3.9998280506716137`*^9, 3.9998280613615913`*^9}, {3.9998280918587646`*^9, 
+   3.9998281258265057`*^9}, {3.999829298473322*^9, 3.9998293181699734`*^9}, 
+   3.9998296522790756`*^9, {3.999829873900526*^9, 3.9998298897483215`*^9}, {
+   3.9998299418629513`*^9, 3.9998300041243153`*^9}, {3.9998300891607647`*^9, 
+   3.9998301092368393`*^9}, {3.999830195902172*^9, 3.9998301968192043`*^9}, {
+   3.999832481128544*^9, 3.9998324816373386`*^9}, {3.999832685769705*^9, 
+   3.9998326894597244`*^9}, {3.9998328633728504`*^9, 
+   3.9998328743114986`*^9}, {3.999835069420744*^9, 3.9998350845247574`*^9}, {
+   3.9998351172818146`*^9, 3.999835145167282*^9}, {3.999835283799341*^9, 
+   3.9998353476200333`*^9}, {3.9998469409518433`*^9, 3.9998469413639336`*^9}, 
+   3.9998496059259624`*^9},
+ CellLabel->
+  "In[745]:=",ExpressionUUID->"ed3c8abb-2d79-ab4f-a0a3-03c769cb0309"],
+
+Cell[BoxData["1.8640396198944585`*^-21"], "Output",
+ CellChangeTimes->{{3.999835125997919*^9, 3.999835150393696*^9}, 
+   3.9998353360318756`*^9, {3.9998469420175056`*^9, 3.9998469531552715`*^9}, 
+   3.9998496158938713`*^9},
+ CellLabel->
+  "Out[749]=",ExpressionUUID->"45fd6862-09ff-6f4b-bffa-9e50106c4119"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Esimerkkien suurinkin todenn\[ADoubleDot]k\[ODoubleDot]isyys (Esimerkki 4,  \
+1,86\[CenterDot]",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["10", 
+    RowBox[{"-", "21"}]], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "4666b8b8-0fea-a547-93b4-bcbd586103ff"],
+ ") on niin pieni, ett\[ADoubleDot] nollahypoteesi ",
+ StyleBox["valaisimien rikkoutumiset ovat satunnaisia ja toisistaan \
+riippumattomia",
+  FontSlant->"Italic"],
+ " hyl\[ADoubleDot]t\[ADoubleDot]\[ADoubleDot]n 9,4 sigman tasolla. \
+Hiukkasfysiikassa jo 5 sigman raja (yksi 3,5 miljoonasta) riitt\[ADoubleDot]\
+\[ADoubleDot] julkaisemaan havainnon l\[ODoubleDot]yt\[ODoubleDot]n\
+\[ADoubleDot]. \n\nVertailun vuoksi: maapallon tuhoavan meteoriitin todenn\
+\[ADoubleDot]k\[ODoubleDot]isyys seuraavan sekunnin aikana on karkeasti \
+arvioiden korkeintaan luokkaa ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["10", 
+    RowBox[{"-", "16"}]], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "9795a285-37c8-3a49-b2ca-4149276e77f4"],
+ " (suurtuho kerran ~100 miljoonassa vuodessa \[TildeTilde] 3\[CenterDot]",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["10", "15"], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "d9df1524-e755-3044-ab89-60ed57e89048"],
+ " sekunnissa). Se on silti noin satatuhatta kertaa kertaa \
+todenn\[ADoubleDot]k\[ODoubleDot]isemp\[ADoubleDot]\[ADoubleDot] kuin edell\
+\[ADoubleDot] mainittu 9,4 sigman tapahtuma pelk\[ADoubleDot]n sattuman \
+vuoksi."
+}], "Text",
+ CellChangeTimes->{{3.9998378618528614`*^9, 3.9998379651382084`*^9}, {
+   3.9998380296775684`*^9, 3.9998380862735977`*^9}, {3.999838116658556*^9, 
+   3.9998381204593525`*^9}, {3.999838177643799*^9, 3.9998381783586426`*^9}, {
+   3.999838227329811*^9, 3.999838285962721*^9}, {3.999838505851351*^9, 
+   3.9998385076543484`*^9}, {3.9998387485163574`*^9, 3.999838755455332*^9}, {
+   3.9998388548992615`*^9, 3.999838937169201*^9}, {3.99983947342441*^9, 
+   3.9998395351148853`*^9}, {3.9998471039618225`*^9, 3.999847119538275*^9}, {
+   3.999849666268852*^9, 3.999849678180683*^9}, {3.999851831407568*^9, 
+   3.9998519148830967`*^9}, {3.999852038421728*^9, 3.9998520493940334`*^9}, {
+   3.999852091904745*^9, 3.9998521472855396`*^9}, {3.999852184819927*^9, 
+   3.9998522070191708`*^9}, {3.999852354726408*^9, 3.999852391059452*^9}, {
+   3.9998524920753098`*^9, 3.99985249644462*^9}, 3.9998526042174664`*^9, {
+   3.999852638666336*^9, 3.999852651206623*^9}, 3.9998530071129704`*^9, 
+   3.999855880076256*^9},ExpressionUUID->"7372191e-144e-514a-9b6e-\
+1ed50a7ee065"]
+}, Open  ]]
+},
+WindowSize->{1615.5, 999.75},
+WindowMargins->{{123, Automatic}, {Automatic, 128.25}},
+PrintingCopies->1,
+PrintingPageRange->{Automatic, Automatic},
+PrintingOptions->{"Magnification"->1.,
+"PaperOrientation"->"Portrait",
+"PaperSize"->{Automatic, Automatic},
+"PrintingMargins"->{{42.661417785, 42.661417785}, {72.00000078, 72.00000078}}},
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"7a988850-3782-3a4e-a45b-58790cefdf8b"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 478, 9, 53, "Subsection",ExpressionUUID->"5d60c582-ffbf-d84d-b173-88588ec960a0"],
+Cell[1057, 33, 178, 3, 33, "Text",ExpressionUUID->"dba5091c-dae6-fa44-87d3-ba781d355ba9"],
+Cell[1238, 38, 1446, 42, 70, "Text",ExpressionUUID->"f23157db-008c-b34e-b6fc-b80cd6019c51"],
+Cell[2687, 82, 889, 15, 55, "Text",ExpressionUUID->"91816aa8-4b24-9047-a7e0-a0de10ef827a"],
+Cell[3579, 99, 910, 20, 33, "Text",ExpressionUUID->"84b29f78-5537-d841-be7c-3f0edb6bde8e"],
+Cell[4492, 121, 1427, 36, 66, "Input",ExpressionUUID->"d55c6d65-97ae-f946-bcc3-d36e1e7eaaa0"],
+Cell[5922, 159, 196, 4, 33, "Text",ExpressionUUID->"93ceacbd-d1cf-6a43-a304-71b96e1a0c82"],
+Cell[CellGroupData[{
+Cell[6143, 167, 1763, 33, 104, "Input",ExpressionUUID->"181cf731-20e7-c341-a945-e8fa629fac44"],
+Cell[7909, 202, 226, 4, 32, "Output",ExpressionUUID->"01458c76-00ee-c045-8953-c5c8a8020bae"]
+}, Open  ]],
+Cell[8150, 209, 249, 5, 33, "Text",ExpressionUUID->"f79687e8-a22f-8347-b352-7b047e9bf44c"],
+Cell[CellGroupData[{
+Cell[8424, 218, 1570, 29, 104, "Input",ExpressionUUID->"beef7f3b-178c-b242-8e2d-a0e9eb336ce1"],
+Cell[9997, 249, 275, 4, 32, "Output",ExpressionUUID->"8dde3543-fcc5-d441-ad75-426d8e0232a4"]
+}, Open  ]],
+Cell[10287, 256, 221, 4, 33, "Text",ExpressionUUID->"ce27f153-e090-8748-aab2-a2f12bc23496"],
+Cell[CellGroupData[{
+Cell[10533, 264, 1573, 29, 104, "Input",ExpressionUUID->"544e3cc5-ea60-584f-83df-dab2b3c7538a"],
+Cell[12109, 295, 227, 4, 32, "Output",ExpressionUUID->"7c4b3eeb-e6aa-c145-89bc-7cccf24a921b"]
+}, Open  ]],
+Cell[12351, 302, 99, 1, 4, "PageBreak",ExpressionUUID->"2a843b2b-5744-3a40-aade-899f38329dd5",
+ PageBreakBelow->True],
+Cell[12453, 305, 247, 5, 33, "Text",ExpressionUUID->"14fc2700-6cab-8e43-9708-c757a3024ed1"],
+Cell[CellGroupData[{
+Cell[12725, 314, 1773, 34, 104, "Input",ExpressionUUID->"ed3c8abb-2d79-ab4f-a0a3-03c769cb0309"],
+Cell[14501, 350, 306, 5, 32, "Output",ExpressionUUID->"45fd6862-09ff-6f4b-bffa-9e50106c4119"]
+}, Open  ]],
+Cell[14822, 358, 2583, 50, 121, "Text",ExpressionUUID->"7372191e-144e-514a-9b6e-1ed50a7ee065"]
+}, Open  ]]
+}
+]
+*)
+

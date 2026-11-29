@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On the Abelian Square Avoidance in Words Over a Ternary Alphabet: A Geometric Approach</title>
+    <!-- Include MathJax for LaTeX rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1 {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+        .author-date {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 30px;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .proof-box {
+            background: #fdfdfd;
+            border-left: 4px solid #3498db;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .equation-block {
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>On the Abelian Square Avoidance in Words Over a Ternary Alphabet: A Geometric Approach</h1>
+        <div class="author-date">Veikko Keränen &bull; October 9, 2026</div>
+
+        <p>A word \( w \) is called <em>almost abelian square-free</em> (\(\text{aa2f}\)) if it does not contain an abelian square \( uv \) as a factor, with the exception that the shortest squares of period 1 (\(|u| = |v| = 1\)) are permitted.</p>
+
+        <p>Originally, the \(\text{aa2f}\) problem on a three-letter alphabet was posed by Sami Mäkelä in his M.Sc. thesis, <em>Patterns in words</em> (University of Turku, 2002). Whether there exists an infinite word avoiding abelian squares of period greater than 1 over a ternary alphabet remains an open problem. However, a partial solution was established by M. Rao and M. Rosenfeld in their 2015 paper, “On Mäkelä’s Conjectures: deciding if a morphic word avoids long abelian-powers,” where they demonstrated that abelian squares of period greater than 5 are avoidable on the ternary alphabet.</p>
+
+        <p>Here, we approach the subject from a geometric perspective, demonstrating a novel and unconventional method within combinatorics on words that may prove fruitful for applications.</p>
+
+        <p>Consider an abelian square-free (\(\text{a2f}\)) word \( w \) over the 4-letter alphabet \(\{a, b, c, d\}\). Replace all occurrences of the letter \( d \) with the letter \( a \), \( b \), or \( c \) located immediately to its left. Thus, this substitution of \( d \) is context-dependent. This operation yields a word \( w' \) over the ternary alphabet \(\{a, b, c\}\). Next, replace all occurrences of two identical adjacent letters with a single indivisible double-width instance of that letter (applied, for example, to the leftmost pair if a letter repeats three times consecutively). Let the resulting word be denoted by \( w'' \).</p>
+
+        <p>Let us also agree that the standard letters \( a \), \( b \), and \( c \), along with their three corresponding indivisible double-width versions, are equivalent in terms of their calculated counts. Analogously, single-atom and two-atom molecules are treated as identical except for their geometric nature—specifically, their length; the two-atom molecules are twice as long as single atoms. In this sense, we continue to discuss words formed over a three-letter alphabet, where two-atom letters double their length at each step. For a potential abelian square \( uv \), the lengths \( |u| \) and \( |v| \) are measured conventionally, except that each occurrence of an indivisible double-width letter is counted twice for the length, but only once for the corresponding Parikh (frequency) vector component.</p>
+
+        <h3>Claim</h3>
+        <p>The geometrically formed word \( w'' \) over the ternary alphabet \(\{a, b, c\}\) is almost abelian square-free (\(\text{aa2f}\)); in other words, geometrically it contains no abelian squares other than the shortest permitted squares of period 1.</p>
+
+        <div class="proof-box">
+            <h3>Proof</h3>
+            <p>Proceeding by contradiction, let us assume that an abelian square \( u''v'' \), with \( |u''| = |v''| \), occurs in \( w'' \). Let the Parikh vectors of \( u'' \) and \( v'' \) be given by \(\mathbf{vec}(u'') = (|u''|_a, |u''|_b, |u''|_c)\) and \(\mathbf{vec}(v'') = (|v''|_a, |v''|_b, |v''|_c)\), respectively. We have \(\mathbf{vec}(u'') = \mathbf{vec}(v'')\), since \( u''v'' \) is an abelian square by assumption. By the construction of \( w'' \) from \( w \), it follows that a factor \( uv \), with \( |u| = |v| = |u''| = |v''| \), occurs in \( w \) at the same position. Moreover, \(\mathbf{vec}(u) = (|u''|_a, |u''|_b, |u''|_c, |u|_d)\) and \(\mathbf{vec}(v) = (|u''|_a, |u''|_b, |u''|_c, |v|_d)\). Because \(\mathbf{vec}(u'') = \mathbf{vec}(v'')\), we obtain \(\mathbf{vec}(v) = (|u''|_a, |u''|_b, |u''|_c, |v|_d)\), and furthermore:</p>
+            
+            <div class="equation-block">
+                \[ |u| = |u''|_a + |u''|_b + |u''|_c + |u|_d \quad \text{and} \quad |v| = |u''|_a + |u''|_b + |u''|_c + |v|_d \]
+            </div>
+
+            <p>Since \( |u| = |v| \), this implies \( |v|_d = |u|_d \). Consequently, \(\mathbf{vec}(u) = \mathbf{vec}(v)\), which contradicts the abelian square-freeness of \( w \). Thus, the claim holds true. \(\square\)</p>
+        </div>
+    </div>
+</body>
+</html>

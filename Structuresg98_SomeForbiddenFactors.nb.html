@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0080)https://algebra.fi/keranen/research/web2/Structuresg98_SomeForbiddenFactors.html -->
+<html xmlns="http://www.w3.org/1999/xhtml" class="Notebook"><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<title>
+  Structuresg98_SomeForbiddenFactors.nb
+</title>
+
+<link href="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors.css" rel="stylesheet" type="text/css">
+<style>.f1l1o3bf{font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif, Arial;font-style:normal;font-weight:400}.f1l1o3bf button, .f1l1o3bf input, .f1l1o3bf textarea{font-family:inherit}.f4ofdyf{border:0.5px solid var(--origin-color-border-base-subdued);border-radius:8px;cursor:pointer;height:24px;transition:width 150ms cubic-bezier(0.05, 0.6, 0, 1), height 150ms cubic-bezier(0.05, 0.6, 0, 1), border-radius 150ms cubic-bezier(0.05, 0.6, 0, 1);width:24px}.f137tu7e{flex-shrink:0;transform:scale(1);transition:transform 150ms cubic-bezier(0.05, 0.6, 0, 1)}[data-origin-mode="dark"] .f137tu7e{--origin-color-logo-grammarly-light:var(--origin-color-logo-grammarly-dark);--origin-color-logo-grammarly-primary:var(--origin-color-logo-grammarly-default)}.ftwgcg0{-moz-appearance:none;-webkit-appearance:none;align-items:flex-start;appearance:none;background:transparent;border:none;color:inherit;cursor:pointer;display:flex;font:inherit;height:32px;justify-content:flex-start;padding:0;width:32px}.ftwgcg0:hover .f4ofdyf{border-radius:12px;height:32px;width:32px}.ftwgcg0:hover .f137tu7e{transform:scale(1.25)}.f13cnbb7 .f4ofdyf{border-radius:12px;height:32px;width:32px}.f13cnbb7 .f137tu7e{transform:scale(1.25)}.f8ia88a{--origin-color-button-ghost-content-default:#714cb6;--origin-color-button-ghost-content-states:#533192;--origin-color-button-primary-fill-active:#3f256f;--origin-color-button-primary-fill-default:#714cb6;--origin-color-button-primary-fill-hover:#533192;--origin-font-weight-heading-xsmall:600}[data-origin-mode="dark"] .f8ia88a{--origin-color-button-ghost-content-default:#d4c7ff;--origin-color-button-ghost-content-states:#bea1f5;--origin-color-button-primary-content-default:#141413;--origin-color-button-primary-fill-active:#e8e0ff;--origin-color-button-primary-fill-default:#bea1f5;--origin-color-button-primary-fill-hover:#d4c7ff}.f347vxz{font-weight:600}</style></head>
+
+<body data-new-gr-c-s-check-loaded="14.1345.0" data-gr-ext-installed="">
+
+<p class="Title" style="font-size: 18px;font-weight: bold;margin-right: -663px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_1.gif" border="0" alt="Semi-palindromes in g_98&amp; some 
+forbidden factors" width="715" height="34" align="absmiddle">
+</p>
+
+<p class="Section" style="margin-right: -663px;">
+ © 2003, 2026 V. Keränen 
+</p>
+
+
+
+<p class="Text" style="margin-right: -663px;">
+ 
+</p>
+
+
+
+<a href="https://algebra.fi/keranen/research/g85_g98.html"><p class="Subtitle" style="font-size: 18px;text-align: left;margin-left: 36px;margin-right: -51px;">
+ You may copy the image words of&nbsp;&nbsp;g85&nbsp;&nbsp;and&nbsp;&nbsp;g98&nbsp;&nbsp;as text from here
+</p>
+
+
+
+</a><p class="Subtitle" style="font-size: 16px;margin-left: 36px;margin-right: -663px;">
+ <span style="font-style: italic;"><br>Colored representation of&nbsp;&nbsp;g</span>98<br>
+</p>
+
+
+
+<p class="Input" style="font-size: 2px;background-color: #FFFFFF;margin-right: -1036px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/___Structures.In.g98_2.png" border="0" alt="g98a = &#62371; a   b   c   a   c   d   c   b   c   d   c   a   d   b   d   c   b   d   b   a  ...   b   c   b   a c   b   c   d   c   a   c   d   c   b   d   c   d   a   d   b   d   c   b   c   a " width="2000" height="36" align="absmiddle">
+</p>
+
+<p class="Text" style="font-size: 14px;margin-right: -663px;">
+ The underlined factors are semi-palindromes. <br>The longest of them (<span style="font-family: Courier 
+New;font-weight: bold;">factor55</span> - explained below) is of length = 55.<span style="font-family: Courier New;font-weight: bold;"> </span>
+</p>
+
+
+
+<p class="Text" style="font-size: 12px;font-family: Courier New;font-weight: bold;">
+ g98a = "abc <span style="text-decoration: underline;">acdcbcdca</span> db <span style="text-decoration: underline;">dcbdbabcbdc</span> <span style="text-decoration: underline;">acbabdbabca</span> bda <br><span style="text-decoration: underline;">dcdadbdcbdbabdbcbacbcdbabdc</span> <span style="text-decoration: underline;">d</span> <span style="text-decoration: underline;">bdcacdbcbacbcdcacdcbdcdadbd</span> cbca"
+</p>
+
+
+
+<p class="Text" style="font-size: 14px;margin-right: -663px;">
+ <span style="font-family: Courier New;font-weight: bold;">factor55 = w d (mir(w) /. {b &#8596; c})</span>
+</p>
+
+
+
+<p class="Text" style="font-size: 6px;background-color: #FFFFFF;margin-right: -1035px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/___Structures.In.g98_5.png" border="0" alt="&#62371; d                    c                    d                    a                    d ... p;&nbsp;&nbsp;   &nbsp;&nbsp;&nbsp;   &nbsp;&nbsp;&nbsp;   15                   &nbsp;&nbsp;&nbsp;" width="1125" height="48" align="absmiddle">
+</p>
+
+<p class="Text" style="font-size: 16px;font-style: italic;margin-right: -663px;">
+ <span style="font-style: normal;">The structure of&nbsp;&nbsp;</span><span style="font-family: Courier New;font-weight: bold;">factor55</span><span style="font-style: normal;">&nbsp;&nbsp;is easier to see from here:</span>
+</p>
+
+
+
+<p class="Text" style="font-size: 6px;background-color: #FFFFFF;margin-right: -1035px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_8.gif" border="0" alt="&#62371;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;d        c                    d                    a    ... p;&nbsp;    3                   &nbsp;&nbsp;&nbsp;    2                   &nbsp;&nbsp;&nbsp;    1 " width="671" height="84" align="absmiddle">
+</p>
+
+<p class="Input" style="margin-right: -663px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_9.gif" border="0" alt="formalSum[factor55]" width="179" height="20" align="absmiddle">
+</p>
+
+<p class="Output" style="margin-right: -663px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_10.gif" border="0" alt="8 a + 15 b + 15 c + 17 d" width="147" height="20" align="absmiddle">
+</p>
+
+<p class="Text" style="margin-right: -663px;">
+ 
+</p>
+
+
+
+<p class="Subtitle" style="font-size: 16px;margin-left: 36px;margin-right: -663px;">
+ <span style="font-style: italic;">g</span>98&nbsp;&nbsp;and&nbsp;&nbsp;<span style="font-style: italic;">g</span>85&nbsp;&nbsp;compared:
+</p>
+
+
+
+<p class="Input" style="font-size: 2px;background-color: #FFFFFF;margin-right: -1036px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_11.gif" border="0" alt="g98a = &#62371; a   b   c   a   c   d   c   b   c   d   c   a   d   b   d   c   b   d   b   a  ...   b   c   b   a c   b   c   d   c   a   c   d   c   b   d   c   d   a   d   b   d   c   b   c   a " width="646" height="73" align="absmiddle">
+</p>
+
+<p class="Input" style="font-size: 2px;background-color: #FFFFFF;margin-right: -1036px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_12.gif" border="0" alt="g85a = &#62371;abcacdcbcdcadcdbdaba c     a     bad   b     a     bc    b     d     b     c    ...                 d                   c                   b                   c                   a " width="411" height="91" align="absmiddle">
+</p>
+
+<p class="Input" style="font-size: 2px;background-color: #FFFFFF;margin-right: -663px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_13.gif" border="0" alt="&#62371;&#62371; pref_13(g_98) = pref_13(g_85) &nbsp;&nbsp;&amp;&nbsp;&nbsp;&nbsp; suff_30(g_9 ...              d             b             d             c             b             c             a" width="717" height="58" align="absmiddle">
+</p>
+
+<p class="Text" style="margin-right: -663px;">
+ 
+</p>
+
+
+
+<p class="Section" style="margin-right: -663px;">
+ Trying to construct a-2-free strings over&nbsp;&nbsp;4&nbsp;&nbsp;letters in some other way
+</p>
+
+
+
+<p class="Subtitle" style="margin-left: 36px;margin-right: -663px;">
+ A trial: every second letter is the same 5 times in succession
+</p>
+
+
+
+<p class="Input" style="font-size: 24px;margin-right: -1037px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_14.gif" border="0" alt=" abacadacabcbdbcbabdabacabada&#62371;cdcbcdcacbacadabadacdbabdbcbdb&#62371;adacabacadcbcdadbdcdbd&quot;" width="687" height="147" align="absmiddle">
+</p>
+
+<p class="Text" style="font-size: 14px;margin-right: -663px;">
+ You cannot continue this string of length 80.&nbsp;&nbsp;(ok with&nbsp;&nbsp;<span style="font-style: italic;">aba</span>&nbsp;&nbsp;but that's all)
+</p>
+
+
+
+<p class="Text" style="font-size: 14px;margin-right: -663px;">
+ 
+</p>
+
+
+
+<p class="Subtitle" style="margin-left: 36px;margin-right: -663px;">
+ Another example:&nbsp;&nbsp;Use&nbsp;&nbsp;<span style="font-style: normal;">{</span><span style="font-size: 24px;font-family: Courier New;font-style: normal;font-weight: bold;color: #FF00FF;">a</span><span style="font-style: normal;">,</span><span style="font-size: 24px;font-family: Courier New;font-style: normal;font-weight: bold;color: #FEF101;">c</span><span style="font-style: normal;">}</span>&nbsp;&nbsp;in odd places and&nbsp;&nbsp;<span style="font-style: normal;">{</span><span style="font-size: 24px;font-family: Courier New;font-style: normal;font-weight: bold;color: #2BEA15;">b</span><span style="font-style: normal;">,</span><span style="font-size: 24px;font-family: Courier New;font-style: normal;font-weight: bold;color: #0000FF;">d</span><span style="font-style: normal;">}</span>&nbsp;&nbsp;in even places. How long can you continue?
+</p>
+
+
+
+<p class="Text" style="font-size: 14px;margin-right: -663px;">
+ Answer. This string is the longest possible:
+</p>
+
+
+
+<p class="Input" style="font-size: 24px;margin-right: -1036px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_15.gif" border="0" alt=" abadabcbadabadcdadcb&lt;br /&gt; cdcbabcbadabadcdabada" width="476" height="96" align="absmiddle">
+</p>
+
+<p class="Text" style="font-size: 14px;margin-right: -663px;">
+ The same string in a readily comprehensible form:
+</p>
+
+
+
+<p class="Input" style="font-size: 24px;margin-right: -1037px;">
+ <img src="./Structuresg98_SomeForbiddenFactors.nb_files/Structuresg98_SomeForbiddenFactors_16.gif" border="0" alt=" abadabcbadabadcdadcb&#62371;cdcbabcbadabadcdabada" width="488" height="96" align="absmiddle">
+</p>
+
+<p class="Text" style="font-size: 14px;margin-right: -663px;">
+ You cannot continue this string either!&nbsp;&nbsp;Add any letter from {a,b,c,d} and it always creates an abelian square.
+</p>
+
+
+
+<p class="Text" style="font-size: 16px;margin-right: -663px;">
+ So there are long (safe-looking) a-2-free strings that can not occur as factors in still longer a-2-free strings over&nbsp;&nbsp;4&nbsp;&nbsp;letters!<br>
+</p>
+
+
+
+<a href="https://algebra.fi/keranen/research/web2/HTMLLinks/Structuresg98_SomeForbiddenFactors_2.html"><p class="Subtitle" style="margin-left: 36px;margin-right: -663px;">
+ How did we find these examples?
+</p>
+
+
+
+</a><a href="https://algebra.fi/keranen/research/web2/HTMLLinks/Structuresg98_SomeForbiddenFactors_4.html"><p class="Subtitle" style="margin-left: 36px;margin-right: -663px;">
+ More details:
+</p>
+
+
+
+</a>
+<hr>
+<p style="font-family: Helvetica; font-size: 8pt">Created by
+<a href="http://www.wolfram.com/"><span style="font-style: italic">Mathematica</span></a>
+&nbsp;(November 2, 2003 &amp; April 13, 2026) </p>
+
+
+
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"><template shadowrootmode="open"><style>
+      div.grammarly-desktop-integration {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select:none;
+        user-select:none;
+      }
+
+      div.grammarly-desktop-integration:before {
+        content: attr(data-content);
+      }
+    </style><div aria-label="grammarly-integration" role="group" tabindex="-1" class="grammarly-desktop-integration" data-content="{&quot;mode&quot;:&quot;full&quot;,&quot;isActive&quot;:true,&quot;isUserDisabled&quot;:false}"></div></template></grammarly-desktop-integration></html>
