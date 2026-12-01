@@ -1,0 +1,4 @@
+aa2f F=6 L=8: NO nodes [262, 34559, 689, 2, 0, 0] compat 2.8s total 6.1s
+aa2f F=6 L=9: NO nodes [519, 97455, 1232, 0, 0, 0] compat 13.3s total 20.3s
+aa2f F=6 L=10: NO nodes [975, 255774, 2119, 1, 0, 0] compat 50.5s total 67.2s
+aa2f F=6 L=11: NO nodes [1845, 636699, 3655, 7, 0, 0] compat 250.3s total 292.9s

@@ -1,0 +1,17 @@
+aa2fr L=3 F=3: yes  nodes [5, 12, 1, 2, 1, 2]  0.0s
+       aaa aaa ccc bbb abc ccc
+aa2fr L=3 F=4: yes  nodes [5, 12, 1, 2, 1, 1]  0.1s
+       aaa aaa ccc bbb bbb ccc
+aa2fr L=3 F=5: yes  nodes [5, 12, 1, 1, 1, 1]  0.1s
+       aaa aaa ccc bbb bbb ccc
+aa2fr L=3 F=6: NO  nodes [5, 45, 4, 0, 0, 0]  0.1s
+aa2fr L=4 F=3: NO  nodes [10, 116, 14, 24, 16, 0]  0.1s
+aa2fr L=5 F=3: yes  nodes [21, 250, 13, 20, 15, 1]  0.2s
+       abbbc abbbc ccbaa baaac acccb ccbaa
+aa2fr L=5 F=4: yes  nodes [21, 250, 8, 8, 6, 1]  0.3s
+       abbbc abbbc ccacb bacbc cccaa ccacb
+aa2fr L=5 F=5: NO  nodes [21, 297, 11, 7, 6, 0]  0.4s
+aa2fr L=6 F=3: yes  nodes [39, 279, 14, 23, 44, 2]  0.6s
+       aabbbc aabbbc ccbbba bbbabc bbbcba ccbbba
+aa2fr L=6 F=4: NO  nodes [39, 725, 19, 49, 51, 0]  1.5s
+aa2fr L=7 F=3: NO  nodes [69, 1703, 6, 13, 6, 0]  4.8s

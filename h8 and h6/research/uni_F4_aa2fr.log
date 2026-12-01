@@ -1,0 +1,11 @@
+aa2fr F=4 L=4: NO nodes [10, 116, 10, 16, 10, 0] compat 0.0s total 0.1s
+aa2fr F=4 L=5: yes nodes [21, 250, 8, 8, 6, 1] compat 0.0s total 0.1s
+       abbbc abbbc ccacb bacbc cccaa ccacb
+aa2fr F=4 L=6: NO nodes [39, 725, 19, 49, 51, 0] compat 0.1s total 0.2s
+aa2fr F=4 L=7: NO nodes [69, 1703, 6, 9, 6, 0] compat 0.2s total 0.3s
+aa2fr F=4 L=8: NO nodes [116, 3741, 4, 4, 6, 0] compat 0.7s total 0.8s
+aa2fr F=4 L=9: NO nodes [191, 7742, 7, 7, 7, 0] compat 2.1s total 2.2s
+aa2fr F=4 L=10: NO nodes [297, 15313, 11, 11, 11, 0] compat 5.7s total 5.9s
+aa2fr F=4 L=11: yes nodes [467, 1395, 3, 3, 3, 1] compat 15.6s total 15.7s
+       aaabacbabbb aaabacbabbb cccacccbccc cccbaaacbbb aaacbbbaccc cccacccbccc
+aa2fr F=4 L=12: NO nodes [725, 53799, 5, 6, 5, 0] compat 43.0s total 43.4s

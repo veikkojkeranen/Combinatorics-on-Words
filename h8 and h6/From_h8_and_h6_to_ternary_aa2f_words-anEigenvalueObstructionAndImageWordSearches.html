@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From h8 and h6 to ternary aa2f words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+  :root{
+    --bg:#FBFBF8; --ink:#1D2230; --ink-soft:#505769; --ink-faint:#80869A; --rule:#D9DBD2;
+    --accent:#2F4F8A; --panel:#F1F2EC; --fig:#FFFFFF; --hl:#7A5FC8;
+    /* letter colours: a pink, b green, c dark yellow */
+    --la:#E23CC4; --lb:#2DB52D; --lc:#C9A000;
+    --fc:#F2CC1C; --fd:#3D8BF2; --blk0:#ECEEF6; --blk1:#F6F1E6;
+    --sq:rgba(122,95,200,.20);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#15171E; --ink:#E7E8E2; --ink-soft:#B0B5C4; --ink-faint:#7C8296; --rule:#33374A;
+      --accent:#8FAAE6; --panel:#1E212B; --fig:#1A1D26; --hl:#C9B8FF;
+      --la:#F27BDD; --lb:#5ED65E; --lc:#F0CB33; --fc:#C7A111; --fd:#2B6FCF; --blk0:#232838; --blk1:#2E2A22;
+      --sq:rgba(201,184,255,.22);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#15171E; --ink:#E7E8E2; --ink-soft:#B0B5C4; --ink-faint:#7C8296; --rule:#33374A;
+    --accent:#8FAAE6; --panel:#1E212B; --fig:#1A1D26; --hl:#C9B8FF;
+    --la:#F27BDD; --lb:#5ED65E; --lc:#F0CB33; --fc:#C7A111; --fd:#2B6FCF; --blk0:#232838; --blk1:#2E2A22;
+    --sq:rgba(201,184,255,.22);
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"STIX Two Text",Cambria,"Times New Roman",serif; font-size:18px; line-height:1.6; }
+  .page{ max-width:1180px; margin:0 auto; padding:56px 16px 90px; }
+  header{ margin-bottom:28px; }
+  h1{ font-weight:600; font-size:clamp(1.75rem,4.4vw,2.35rem); line-height:1.14; margin:0 0 20px; text-wrap:balance; }
+  h1 .sub{ display:block; font-weight:400; font-style:italic; color:var(--ink-soft); font-size:0.72em; margin-top:8px; }
+  .byline{ font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; font-size:13px; color:var(--ink-soft);
+           display:flex; gap:14px; flex-wrap:wrap; padding-top:16px; border-top:1px solid var(--rule); }
+  .byline b{ color:var(--ink); }
+  h2{ font-size:0.82rem; font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; font-weight:600; letter-spacing:0.1em;
+      text-transform:uppercase; color:var(--accent); margin:56px 0 14px; }
+  h3{ font-size:1.02rem; font-weight:600; margin:22px 0 6px; }
+  p{ max-width:820px; margin:0 0 1em; }
+  a{ color:var(--accent); }
+  code{ font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; font-size:0.86em; }
+  .w{ font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; font-weight:700; }
+  .a{ color:var(--la); } .b{ color:var(--lb); } .c{ color:var(--lc); }
+  .nw{ white-space:nowrap; }
+  ul, ol{ max-width:820px; padding-left:1.4em; } li{ margin:5px 0; }
+  figure{ margin:18px 0; max-width:1000px; } figcaption{ font-size:15px; color:var(--ink-soft); margin-top:8px; max-width:820px; }
+  .frame{ background:var(--fig); border:1px solid var(--rule); border-radius:6px; padding:8px; overflow-x:auto; }
+  .frame svg{ max-width:100%; height:auto; display:block; }
+  svg text{ font-family:"JetBrains Mono",monospace; fill:var(--ink); }
+  .eq{ font-family:"STIX Two Text",Cambria,"Times New Roman",serif; font-size:17px; background:var(--panel); border-radius:4px; padding:6px 10px; margin:8px 0 14px; max-width:820px; overflow-x:auto; white-space:pre-wrap; line-height:1.55; }
+  table.t{ border-collapse:collapse; font-size:15px; margin:8px 0 14px; }
+  table.t td, table.t th{ border-bottom:1px solid var(--rule); padding:3px 10px; text-align:left; vertical-align:top; }
+  table.t th{ font-family:system-ui,sans-serif; font-size:13px; color:var(--ink-soft); font-weight:600; }
+  table.t th.n{ text-align:right; }
+  table.t td.n{ text-align:right; font-family:"JetBrains Mono",monospace; font-size:13.5px; white-space:nowrap; }
+  .tw{ overflow-x:auto; max-width:100%; }
+  .key{ border-left:3px solid var(--hl); background:var(--panel); border-radius:0 6px 6px 0; padding:10px 16px; margin:18px 0; max-width:860px; }
+  .key ol{ margin:4px 0; }
+  .thm{ border:1px solid var(--rule); border-radius:6px; padding:10px 14px; margin:14px 0; max-width:820px; background:var(--fig); }
+  .thm b.h{ font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-right:6px; }
+  .word{ font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; line-height:1.9; overflow-wrap:anywhere; word-break:break-all;
+         background:var(--fig); border:1px solid var(--rule); border-radius:6px; padding:8px 10px; max-width:1000px; }
+  .word .blk0{ background:var(--blk0); border-radius:2px; } .word .blk1{ background:var(--blk1); border-radius:2px; }
+  .word .mol{ padding:0 1px; outline:1px solid var(--ink-faint); outline-offset:-1px; border-radius:2px; }
+  details{ max-width:1000px; margin:10px 0; } summary{ cursor:pointer; font-family:system-ui,sans-serif; font-size:14px; color:var(--accent); }
+  ol.refs{ font-size:15px; color:var(--ink-soft); } ol.refs li{ overflow-wrap:anywhere; }
+  footer{ margin-top:60px; font-size:14px; color:var(--ink-soft); border-top:1px solid var(--rule); padding-top:12px; }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>From h<sub>8</sub> and h<sub>6</sub> to ternary aa2f words<span class="sub">An eigenvalue obstruction for h<sub>8</sub>, and image-word searches on h<sub>6</sub></span></h1>
+  <div class="byline"><b>V. Keränen</b><span>Working notes, 30 November – 1 December 2026</span><span>Computations and drawings with Claude Code</span></div>
+</header>
+
+<h2>1 · The setting</h2>
+<p>A word over {<span class="w a">a</span>, <span class="w b">b</span>, <span class="w c">c</span>} is <b>aa2f</b> (almost abelian square-free) if it contains no abelian square <i>uv</i> with <span class="nw">|<i>u</i>|&nbsp;= |<i>v</i>|&nbsp;≥&nbsp;2</span>. It is <b>aa2fr</b> if, in addition, it has no factor <i>yxxz</i> with <span class="nw"><i>y</i>&nbsp;≠ <i>x</i>&nbsp;≠&nbsp;<i>z</i></span>. Whether an infinite aa2f word exists is Mäkelä's Problem&nbsp;1 [1]. Rao and Rosenfeld showed that abelian squares of period more than 5 are avoidable over three letters [2].</p>
+<p>We ask whether an infinite aa2f word can be obtained as a morphic image <span class="nw"><i>g</i>(<i>h</i><sup>ω</sup>)</span>, where <i>h</i> is one of the two abelian square-free morphisms of Rao and Rosenfeld [2],</p>
+<div class="eq"><span class="nw">h<sub>8</sub>: a&nbsp;→ h, b&nbsp;→ g, c&nbsp;→ f, d&nbsp;→ e, e&nbsp;→ hc, f&nbsp;→ ac, g&nbsp;→ db, h&nbsp;→ eb,</span>
+<span class="nw">h<sub>6</sub>: a&nbsp;→ ace, b&nbsp;→ adf, c&nbsp;→ bdf, d&nbsp;→ bdc, e&nbsp;→ afe, f&nbsp;→ bce,</span></div>
+<p>and <i>g</i> maps each letter to a word over {<span class="w a">a</span>, <span class="w b">b</span>, <span class="w c">c</span>}. For a morphism <i>f</i> we write <i>M</i><sub><i>f</i></sub> for its letter matrix, so that <span class="nw">ψ(<i>f</i>(<i>w</i>))&nbsp;= <i>M</i><sub><i>f</i></sub>&nbsp;ψ(<i>w</i>)</span>, where ψ is the Parikh vector. Earlier experiments in the Mathematica notebook on h<sub>6</sub> and h<sub>8</sub> showed that no uniform <i>g</i> of length at most 7 works for h<sub>8</sub>. Below we explain why, and we give strong evidence that no length works at all.</p>
+
+<h2>2 · The morphism h<sub>8</sub> and its symmetry</h2>
+<p>The characteristic polynomial of <i>M</i><sub>h<sub>8</sub></sub> splits into two quartic factors,</p>
+<div class="eq"><span class="nw">χ(<i>x</i>)&nbsp;= (<i>x</i><sup>4</sup>&nbsp;− <i>x</i><sup>3</sup>&nbsp;− <i>x</i><sup>2</sup>&nbsp;+ <i>x</i>&nbsp;− 1)&nbsp;(<i>x</i><sup>4</sup>&nbsp;+ <i>x</i><sup>3</sup>&nbsp;− <i>x</i><sup>2</sup>&nbsp;− <i>x</i>&nbsp;+ 1),</span></div>
+<p>and its determinant is −1. Each factor has two roots outside and two roots inside the unit circle:</p>
+<div class="tw"><table class="t">
+<tr><th>factor</th><th>expanding roots</th><th class="n">|λ|</th><th>contracting roots</th><th class="n">|λ|</th></tr>
+<tr><td><span class="nw"><i>x</i><sup>4</sup>&nbsp;− <i>x</i><sup>3</sup>&nbsp;− <i>x</i><sup>2</sup>&nbsp;+ <i>x</i>&nbsp;− 1</span></td><td>1.51288 (Perron), −1.17872</td><td class="n">1.513, 1.179</td><td><span class="nw">0.33292&nbsp;± 0.67077<i>i</i></span></td><td class="n">0.749</td></tr>
+<tr><td><span class="nw"><i>x</i><sup>4</sup>&nbsp;+ <i>x</i><sup>3</sup>&nbsp;− <i>x</i><sup>2</sup>&nbsp;− <i>x</i>&nbsp;+ 1</span></td><td><span class="nw">−1.19244&nbsp;± 0.54788<i>i</i></span></td><td class="n">1.312</td><td><span class="nw">0.69244&nbsp;± 0.31815<i>i</i></span></td><td class="n">0.762</td></tr>
+</table></div>
+<p>The splitting has a combinatorial reason. Let σ be the involution of the alphabet</p>
+<div class="eq"><span class="nw">σ&nbsp;= (a d)(b c)(e h)(f g).</span></div>
+<p>A direct check shows that <span class="nw">σ∘h<sub>8</sub>&nbsp;= h<sub>8</sub>∘σ</span> as morphisms; for instance <span class="nw">h<sub>8</sub>(σ(e))&nbsp;= h<sub>8</sub>(h)&nbsp;= eb&nbsp;= σ(hc)&nbsp;= σ(h<sub>8</sub>(e))</span>. Each of the four pairs of σ joins one letter of {a, b, g, e} with one letter of {c, d, f, h}. This is the complementarity of the abge and cdfh factors in the iterations of h<sub>8</sub> that we observed in 2023. Parikh vectors fixed by σ span the invariant subspace of the first quartic factor, and vectors that σ turns into their negatives span the subspace of the second factor. Identifying each letter with its partner gives the four-letter morphism</p>
+<div class="eq"><span class="nw">A&nbsp;→ E, B&nbsp;→ F, E&nbsp;→ EB, F&nbsp;→ AB&nbsp;&nbsp;&nbsp;(A&nbsp;= {a, d}, B&nbsp;= {b, c}, E&nbsp;= {e, h}, F&nbsp;= {f, g}),</span></div>
+<p>whose matrix has the first quartic as its characteristic polynomial. So the fixed point of h<sub>8</sub> is a four-letter morphic word together with a binary layer that tells which letter of each pair occurs. The imbalance of this layer is governed by the complex pair <span class="nw">−1.19244&nbsp;± 0.54788<i>i</i></span>.</p>
+
+<h2>3 · A dimension obstruction</h2>
+<p>For a matrix <i>M</i> without eigenvalues of modulus 1, we call an eigenvalue λ <b>expanding</b> if <span class="nw">|λ|&nbsp;&gt; 1</span>, and we let <i>E</i><sub>e</sub>(<i>M</i>) be the <b>expanding subspace</b> of <i>M</i>: the subspace of all vectors that <i>M</i> stretches along its expanding eigenvalues. When the eigenvalues are distinct, as they are for h<sub>8</sub>, <i>E</i><sub>e</sub>(<i>M</i>) is simply the span of the eigenvectors of the expanding eigenvalues. For a complex pair λ,&nbsp;λ̄ we take the real and imaginary parts of the eigenvector, so that the subspace is real. In general an eigenvalue of multiplicity <i>m</i> may have fewer than <i>m</i> independent eigenvectors, and then one also includes the vectors <i>x</i> with <span class="nw">(<i>M</i>&nbsp;− λ<i>I</i>)<sup><i>m</i></sup><i>x</i>&nbsp;= 0</span>. These form the <i>generalized eigenspace</i> of λ, and <i>E</i><sub>e</sub>(<i>M</i>) is the sum of the generalized eigenspaces of the expanding eigenvalues. In every case, the dimension of <i>E</i><sub>e</sub>(<i>M</i>) is the number of expanding eigenvalues, counted with multiplicity, and <i>M</i> maps <i>E</i><sub>e</sub>(<i>M</i>) onto itself. Rao and Rosenfeld proved the following [2, Theorem&nbsp;2].</p>
+<div class="thm"><b class="h">Theorem (Rao–Rosenfeld)</b> Let <i>h</i> be a total morphism without eigenvalues of modulus 1, and let <i>g</i> be a morphism. If <span class="nw"><i>E</i><sub>e</sub>(<i>M</i><sub><i>h</i></sub>)&nbsp;∩ ker&nbsp;<i>M</i><sub><i>g</i></sub>&nbsp;= {0}</span>, then one can decide whether <span class="nw"><i>g</i>(<i>h</i><sup>ω</sup>)</span> avoids abelian <i>k</i>-powers of period larger than <i>p</i>.</div>
+<p>Behind the condition is the fact that the Parikh vectors of factors of <span class="nw"><i>h</i><sup>ω</sup></span> stay within bounded distance of <i>E</i><sub>e</sub>. Consider an abelian square <i>uv</i> in <span class="nw"><i>g</i>(<i>h</i><sup>ω</sup>)</span> whose cuts lie between images of letters. Then <span class="nw"><i>u</i>&nbsp;= <i>g</i>(<i>u</i>′)</span> and <span class="nw"><i>v</i>&nbsp;= <i>g</i>(<i>v</i>′)</span> for consecutive factors <i>u</i>′, <i>v</i>′ of <span class="nw"><i>h</i><sup>ω</sup></span>, the preimage words, and with <span class="nw">Δ&nbsp;= ψ(<i>v</i>′)&nbsp;− ψ(<i>u</i>′)</span> we have <span class="nw">ψ(<i>v</i>)&nbsp;− ψ(<i>u</i>)&nbsp;= <i>M</i><sub><i>g</i></sub>&nbsp;Δ&nbsp;= 0</span>. If <i>E</i><sub>e</sub> meets the kernel of <i>M</i><sub><i>g</i></sub>, then Δ can grow without bound along the common direction while <span class="nw"><i>M</i><sub><i>g</i></sub>&nbsp;Δ</span> stays small.</p>
+<div class="thm"><b class="h">Proposition 1</b> For every morphism <i>g</i> from {a, …, h}<sup>*</sup> to {a, b, c}<sup>*</sup> and every <span class="nw"><i>k</i>&nbsp;≥&nbsp;0</span>, the intersection <span class="nw"><i>E</i><sub>e</sub>(<i>M</i><sub>h<sub>8</sub></sub>)&nbsp;∩ ker&nbsp;<i>M</i><sub><i>g</i>∘h<sub>8</sub><sup><i>k</i></sup></sub></span> is not {0}.</div>
+<p><i>Proof.</i> By the table above, <span class="nw">dim&nbsp;<i>E</i><sub>e</sub>&nbsp;= 4</span>. The matrix <i>M</i><sub><i>g</i></sub> has 3 rows and 8 columns, so its kernel has dimension at least 5. Since <span class="nw">4&nbsp;+ 5&nbsp;&gt;&nbsp;8</span>, the two subspaces meet. For <span class="nw"><i>g</i>∘h<sub>8</sub><sup><i>k</i></sup></span> we use that <i>M</i><sub>h<sub>8</sub></sub> is invertible and maps <i>E</i><sub>e</sub> onto itself. ∎</p>
+<p>So the decision method of Rao and Rosenfeld can never be applied to h<sub>8</sub> and three letters. This alone does not prove that every <span class="nw"><i>g</i>(h<sub>8</sub><sup>ω</sup>)</span> contains long abelian squares, but the experiments in the next section show that this is what happens. The same dimension count applies to codings with a sliding window, since the Parikh space of the factors of length 2 or more has more dimensions while the expanding ones stay four.</p>
+
+<h2>4 · Aligned abelian squares in <i>g</i>(h<sub>8</sub><sup>ω</sup>)</h2>
+<p>We call an abelian square in <span class="nw"><i>g</i>(<i>w</i>)</span> <b>aligned</b> if its start, middle and end fall between images of letters of <i>w</i>. Aligned abelian squares depend only on the matrix <i>M</i><sub><i>g</i></sub>, not on the order of letters inside the image words. So if aligned abelian squares of unbounded period occur for a matrix, then every morphism with that matrix fails. Let <i>w</i> be the fixed point of (h<sub>8</sub>)<sup>2</sup> that starts with e. To find them, we use the prefix sums</p>
+<div class="eq"><span class="nw"><i>Q</i>(<i>i</i>)&nbsp;= <i>M</i><sub><i>g</i></sub>&nbsp;ψ(<i>w</i>[1..<i>i</i>])&nbsp;= ψ(<i>g</i>(<i>w</i>[1..<i>i</i>])),&nbsp;&nbsp;&nbsp;<i>Q</i>(0)&nbsp;= 0.</span></div>
+<p>Here <i>Q</i>(<i>i</i>) is the Parikh vector of the ternary word up to the end of the image of the <i>i</i>-th letter of <i>w</i>. An aligned abelian square is given by three cut points <span class="nw"><i>i</i>&nbsp;&lt; <i>j</i>&nbsp;&lt;&nbsp;<i>k</i></span> in <i>w</i>, with the preimage words <span class="nw"><i>u</i>′&nbsp;= <i>w</i>[<i>i</i>+1..<i>j</i>]</span> and <span class="nw"><i>v</i>′&nbsp;= <i>w</i>[<i>j</i>+1..<i>k</i>]</span> and the halves <span class="nw"><i>u</i>&nbsp;= <i>g</i>(<i>u</i>′)</span> and <span class="nw"><i>v</i>&nbsp;= <i>g</i>(<i>v</i>′)</span>. Their Parikh vectors are differences of prefix sums, <span class="nw">ψ(<i>u</i>)&nbsp;= <i>Q</i>(<i>j</i>)&nbsp;− <i>Q</i>(<i>i</i>)</span> and <span class="nw">ψ(<i>v</i>)&nbsp;= <i>Q</i>(<i>k</i>)&nbsp;− <i>Q</i>(<i>j</i>)</span>. So <i>uv</i> is an abelian square exactly when</p>
+<div class="eq"><span class="nw"><i>Q</i>(<i>j</i>)&nbsp;− <i>Q</i>(<i>i</i>)&nbsp;= <i>Q</i>(<i>k</i>)&nbsp;− <i>Q</i>(<i>j</i>),&nbsp;&nbsp;&nbsp;that is,&nbsp;&nbsp;&nbsp;<i>Q</i>(<i>i</i>)&nbsp;+ <i>Q</i>(<i>k</i>)&nbsp;= 2<i>Q</i>(<i>j</i>).</span></div>
+<p>Equal Parikh vectors also give equal lengths, so <span class="nw">|<i>u</i>|&nbsp;= |<i>v</i>|</span> holds automatically. Geometrically, <i>Q</i>(<i>j</i>) is the midpoint of <i>Q</i>(<i>i</i>) and <i>Q</i>(<i>k</i>) on the lattice path of the ternary word. This makes the search fast: for each <i>j</i> and each <span class="nw"><i>i</i>&nbsp;&lt; <i>j</i></span>, the only candidate is the point <span class="nw">2<i>Q</i>(<i>j</i>)&nbsp;− <i>Q</i>(<i>i</i>)</span>, and since the path is strictly increasing, it visits that point at most once. A hash table of all prefix sums finds it, so the cost is quadratic in <i>n</i> instead of cubic. The period of the abelian square is <span class="nw">|<i>u</i>|&nbsp;= |<i>Q</i>(<i>j</i>)&nbsp;− <i>Q</i>(<i>i</i>)|</span>, the sum of the coordinates.</p>
+<p>First we drew twelve random matrices with entries from 0 to 3. The first three columns give the largest period, in ternary letters, of an aligned abelian square <i>uv</i> whose preimage <i>u</i>′<i>v</i>′ lies within the first <i>n</i> letters of <i>w</i>, that is, with <span class="nw"><i>k</i>&nbsp;≤ <i>n</i></span>. The last column gives the number of all such aligned abelian squares for <span class="nw"><i>n</i>&nbsp;= 3000</span>, that is, the number of triples <span class="nw"><i>i</i>&nbsp;&lt; <i>j</i>&nbsp;&lt; <i>k</i>&nbsp;≤ 3000</span> with <span class="nw"><i>Q</i>(<i>i</i>)&nbsp;+ <i>Q</i>(<i>k</i>)&nbsp;= 2<i>Q</i>(<i>j</i>)</span>. Abelian squares that are not aligned are not counted.</p>
+<div class="tw"><table class="t">
+<tr><th>matrix</th><th class="n"><i>n</i>&nbsp;= 750</th><th class="n"><i>n</i>&nbsp;= 1500</th><th class="n"><i>n</i>&nbsp;= 3000</th><th class="n">number of aligned abelian squares, <i>n</i>&nbsp;= 3000</th></tr>
+<tr><td>1</td><td class="n">1745</td><td class="n">4051</td><td class="n">8283</td><td class="n">673</td></tr>
+<tr><td>2</td><td class="n">1087</td><td class="n">1790</td><td class="n">4375</td><td class="n">756</td></tr>
+<tr><td>3</td><td class="n">535</td><td class="n">2622</td><td class="n">6414</td><td class="n">811</td></tr>
+<tr><td>4</td><td class="n">1172</td><td class="n">3232</td><td class="n">6087</td><td class="n">1665</td></tr>
+<tr><td>5</td><td class="n">1499</td><td class="n">1499</td><td class="n">3249</td><td class="n">392</td></tr>
+<tr><td>6</td><td class="n">588</td><td class="n">4097</td><td class="n">7769</td><td class="n">449</td></tr>
+<tr><td>7</td><td class="n">646</td><td class="n">2129</td><td class="n">4891</td><td class="n">218</td></tr>
+<tr><td>8</td><td class="n">873</td><td class="n">1966</td><td class="n">6553</td><td class="n">768</td></tr>
+<tr><td>9</td><td class="n">1259</td><td class="n">2207</td><td class="n">5173</td><td class="n">546</td></tr>
+<tr><td>10</td><td class="n">1048</td><td class="n">2773</td><td class="n">4527</td><td class="n">1935</td></tr>
+<tr><td>11</td><td class="n">1350</td><td class="n">2657</td><td class="n">6423</td><td class="n">1416</td></tr>
+<tr><td>12</td><td class="n">819</td><td class="n">1842</td><td class="n">4879</td><td class="n">533</td></tr>
+</table></div>
+<p>The largest period roughly doubles when the prefix doubles. Then we tested 120 further matrices: 60 uniform ones with image lengths from 3 to 20, and 60 matrices with entries from 0 to 6. Every one of them has aligned abelian squares within the first 2000 letters. The largest period divided by the length of the image of the prefix has median 0.27, and its 10% and 90% quantiles are 0.14 and 0.36. The two matrices with the smallest values were tested again on 6000 letters, and they reached periods 8097 and 12&nbsp;367.</p>
+<h3>One abelian square in detail</h3>
+<p>For the first matrix of the table,</p>
+<div class="eq"><span class="nw"><i>M</i><sub><i>g</i></sub>&nbsp;= ((4, 2, 2, 1, 2, 4, 2, 1), (3, 3, 3, 4, 4, 2, 3, 1), (3, 1, 4, 2, 4, 2, 4, 1))</span></div>
+<p>(rows for <span class="w a">a</span>, <span class="w b">b</span>, <span class="w c">c</span>; columns for a, …, h), the longest aligned abelian square <i>uv</i> found has the preimage words <span class="nw"><i>u</i>′&nbsp;= <i>w</i>[200..1298]</span> and <span class="nw"><i>v</i>′&nbsp;= <i>w</i>[1299..2412]</span>, that is, <span class="nw">(<i>i</i>, <i>j</i>, <i>k</i>)&nbsp;= (199, 1298, 2412)</span>. The halves <span class="nw"><i>u</i>&nbsp;= <i>g</i>(<i>u</i>′)</span> and <span class="nw"><i>v</i>&nbsp;= <i>g</i>(<i>v</i>′)</span> have length 8283, the period of the abelian square. The preimage words have 1099 and 1114 letters, so they are not even of the same length. Their difference vector is</p>
+<div class="eq"><span class="nw">Δ&nbsp;= ψ(<i>v</i>′)&nbsp;− ψ(<i>u</i>′)&nbsp;= (−3, −3, 10, 8, −16, 1, 0, 18).</span></div>
+<p>It is nonzero, as abelian square-freeness of <i>w</i> requires, but <span class="nw">ψ(<i>v</i>)&nbsp;− ψ(<i>u</i>)&nbsp;= <i>M</i><sub><i>g</i></sub>&nbsp;Δ&nbsp;= 0</span>. In the eigenbasis, the expanding part of Δ has the normalized absolute coordinates (0.158, 0.695, 0.695, 0.099), while the unit vector of <span class="nw"><i>E</i><sub>e</sub>&nbsp;∩ ker&nbsp;<i>M</i><sub><i>g</i></sub></span> has (0.144, 0.687, 0.687, 0.191). So the abelian square lies along the common direction of Proposition&nbsp;1, mainly along the complex pair, that is, in the antisymmetric layer of σ.</p>
+
+<h2>5 · Why h<sub>6</sub> fits three letters</h2>
+<p>The matrix of h<sub>6</sub> has the eigenvalues 3, √3, −√3, and 0 with multiplicity 3 [2]. Here <span class="nw">dim&nbsp;<i>E</i><sub>e</sub>&nbsp;= 3</span>, and a generic <span class="nw">3&nbsp;× 6</span> matrix has a kernel of dimension 3, so the two subspaces can meet only in {0}. In other words, the three expanding directions can be mapped one to one onto the three dimensions of the ternary Parikh space. This is the situation of the morphism</p>
+<div class="eq"><span class="nw">g<sub>3</sub>: a&nbsp;→ bbbaabaaac, b&nbsp;→ bccacccbcc, c&nbsp;→ ccccbbbcbc, d&nbsp;→ ccccccccaa, e&nbsp;→ bbbbbcabaa, f&nbsp;→ aaaaaaabaa</span></div>
+<p>of Rao and Rosenfeld, for which <span class="nw">g<sub>3</sub>(h<sub>6</sub><sup>ω</sup>)</span> has no abelian square of period more than 5 [2]. We checked this independently on prefixes: g<sub>3</sub> has no aligned abelian squares on the first 4000 letters of <span class="nw">h<sub>6</sub><sup>ω</sup></span>, and the abelian squares in the image of the first 400 letters have the periods 1, 2, 3, 4 and 5 only.</p>
+<p>The kernel condition does not by itself exclude long abelian squares. We drew 15 random <span class="nw">3&nbsp;× 6</span> matrices with entries from 0 to 6, and all 15 satisfy <span class="nw"><i>E</i><sub>e</sub>&nbsp;∩ ker&nbsp;<i>M</i><sub><i>g</i></sub>&nbsp;= {0}</span>. Nine of them have no aligned abelian squares at all within 6000 letters, but six have aligned abelian squares of growing period (for instance 7146, 12&nbsp;439 and 21&nbsp;581 at 1500, 3000 and 6000 letters). The difference from h<sub>8</sub> is that for h<sub>6</sub> many matrices avoid aligned abelian squares, whereas for h<sub>8</sub> none of the 132 tested matrices did.</p>
+<p>Since h<sub>6</sub> is compatible with three letters in this sense, what remains for Mäkelä's problem is local: one needs a <i>g</i> that also avoids the abelian squares of periods 2 to 5, which g<sub>3</sub> does not do.</p>
+
+<h2>6 · Searching for <i>g</i> on h<sub>6</sub></h2>
+<p>What we need is a morphism <i>g</i> such that <span class="nw"><i>g</i>(h<sub>6</sub><sup>ω</sup>)</span> is aa2f, that is, <span class="nw"><i>g</i>(<i>f</i>)</span> is aa2f for every factor <i>f</i> of <span class="nw">h<sub>6</sub><sup>ω</sup></span>. A computer search can only test finitely many factors, so we fix a bound <i>F</i> and require</p>
+<div class="eq"><span class="nw"><i>g</i>(<i>f</i>) is aa2f (aa2fr) for every factor <i>f</i> of h<sub>6</sub><sup>ω</sup> with |<i>f</i>|&nbsp;≤&nbsp;<i>F</i>.</span></div>
+<p>This is a necessary condition, and it becomes stronger as <i>F</i> grows. So if, for some <i>F</i>, no morphism <i>g</i> with given image lengths passes the test, then no morphism with these image lengths maps h<sub>6</sub><sup>ω</sup> to an aa2f word. For instance, <span class="nw"><i>F</i>&nbsp;= 6</span> means testing the images of the 44 factors of length 6 and of all shorter factors. A <i>g</i> that passes for a large <i>F</i> is a candidate that the decision method of Rao and Rosenfeld can then check for all periods.</p>
+<p>Conversely, passing the test with bound <i>F</i> already settles the short periods in the whole infinite word. Let <i>L</i> be the shortest image length, so <span class="nw">|<i>g</i>(<i>x</i>)|&nbsp;≥ <i>L</i></span> for every letter <i>x</i>.</p>
+<div class="thm"><b class="h">Lemma</b> If <span class="nw"><i>g</i>(<i>f</i>)</span> is aa2f for every factor <i>f</i> of <span class="nw">h<sub>6</sub><sup>ω</sup></span> with <span class="nw">|<i>f</i>|&nbsp;≤ <i>F</i></span>, then <span class="nw"><i>g</i>(h<sub>6</sub><sup>ω</sup>)</span> contains no abelian square of period <i>p</i> with <span class="nw">2&nbsp;≤ <i>p</i>&nbsp;≤ (<i>F</i>&nbsp;− 1)<i>L</i>&nbsp;/ 2</span>.</div>
+<p><i>Proof.</i> Let <i>uv</i> be an abelian square of period <i>p</i> in <span class="nw"><i>g</i>(h<sub>6</sub><sup>ω</sup>)</span>, so <span class="nw">|<i>uv</i>|&nbsp;= 2<i>p</i></span>. We cut <span class="nw"><i>g</i>(h<sub>6</sub><sup>ω</sup>)</span> into the images of the letters of h<sub>6</sub><sup>ω</sup>, and we let <i>f</i> be the factor of h<sub>6</sub><sup>ω</sup> formed by the letters whose images meet <i>uv</i>. Then <i>uv</i> is a factor of <span class="nw"><i>g</i>(<i>f</i>)</span>. Suppose <i>uv</i> takes <span class="nw"><i>t</i>&nbsp;≥ 1</span> letters from the first of these images. The remaining <span class="nw">2<i>p</i>&nbsp;− <i>t</i></span> letters are covered by images of length at least <i>L</i>, so they meet at most <span class="nw">⌈(2<i>p</i>&nbsp;− <i>t</i>)&nbsp;/ <i>L</i>⌉</span> images. Hence</p>
+<div class="eq"><span class="nw">|<i>f</i>|&nbsp;≤ 1&nbsp;+ ⌈(2<i>p</i>&nbsp;− 1)&nbsp;/ <i>L</i>⌉&nbsp;≤ 1&nbsp;+ ⌈2<i>p</i>&nbsp;/ <i>L</i>⌉.</span></div>
+<p>If <span class="nw">2<i>p</i>&nbsp;≤ (<i>F</i>&nbsp;− 1)<i>L</i></span>, then <span class="nw">⌈2<i>p</i>&nbsp;/ <i>L</i>⌉&nbsp;≤ <i>F</i>&nbsp;− 1</span>, so <span class="nw">|<i>f</i>|&nbsp;≤ <i>F</i></span>. But <span class="nw"><i>g</i>(<i>f</i>)</span> was tested and is aa2f, so it contains no abelian square of period at least 2. ∎</p>
+<p>The bound counts the worst case, in which <i>uv</i> starts with the last letter of one image and then runs through as many further images as possible. With uniform length <span class="nw"><i>L</i>&nbsp;= 10</span> and <span class="nw"><i>F</i>&nbsp;= 6</span>, an abelian square of period 25 has length 50. It meets at most <span class="nw">1&nbsp;+ ⌈49&nbsp;/ 10⌉&nbsp;= 6</span> images, so it lies in the image of a factor of length 6. Thus the test excludes the periods 2 to 25 everywhere in the infinite word. The lemma needs every factor of length at most <i>F</i> to be tested. We take them from a prefix of 200&nbsp;000 letters of h<sub>6</sub><sup>ω</sup>, and since h<sub>6</sub> is primitive, all factors of length at most 10 already occur in it.</p>
+<p>The image words come from the pools of all aa2f words of a given length:</p>
+<div class="tw"><table class="t">
+<tr><th>length</th><th class="n">2</th><th class="n">4</th><th class="n">6</th><th class="n">8</th><th class="n">10</th><th class="n">12</th><th class="n">14</th><th class="n">16</th></tr>
+<tr><td>aa2f words</td><td class="n">9</td><td class="n">66</td><td class="n">360</td><td class="n">1572</td><td class="n">5850</td><td class="n">20&nbsp;454</td><td class="n">67&nbsp;746</td><td class="n">207&nbsp;354</td></tr>
+<tr><td>without an inner pure square</td><td class="n">9</td><td class="n">60</td><td class="n">234</td><td class="n">696</td><td class="n">1782</td><td class="n">4350</td><td class="n">10&nbsp;218</td><td class="n">22&nbsp;446</td></tr>
+</table></div>
+<p>The factor complexity of <span class="nw">h<sub>6</sub><sup>ω</sup></span> is small: it has 14 factors of length 2, 22 of length 3, 30 of length 4, 44 of length 6 and 74 of length 10. The search is a backtracking over the six letters. Pairwise compatibility along the 14 factors of length 2 is precomputed as bitsets, and every longer factor is tested as soon as all its letters have images. Solutions are counted up to renaming of the letters <span class="w a">a</span>, <span class="w b">b</span>, <span class="w c">c</span>.</p>
+<h3>Uniform image lengths</h3>
+<div class="tw"><table class="t">
+<tr><th>rule</th><th>length <i>L</i></th><th>result (all searches exhaustive)</th></tr>
+<tr><td>aa2f</td><td>3, 4, 5, 6, 7</td><td>solutions for <span class="nw"><i>F</i>&nbsp;= 5</span>, none for <span class="nw"><i>F</i>&nbsp;= 6</span></td></tr>
+<tr><td>aa2f</td><td>8, 9, 10</td><td>none for <span class="nw"><i>F</i>&nbsp;= 6</span></td></tr>
+<tr><td>aa2fr</td><td>3</td><td>solutions for <span class="nw"><i>F</i>&nbsp;= 5</span>, none for <span class="nw"><i>F</i>&nbsp;= 6</span></td></tr>
+<tr><td>aa2fr</td><td>5, 11</td><td>solutions for <span class="nw"><i>F</i>&nbsp;= 4</span>, all with <span class="nw"><i>g</i>(a)&nbsp;= <i>g</i>(b)</span>; none for <span class="nw"><i>F</i>&nbsp;= 5</span> when <span class="nw"><i>L</i>&nbsp;= 5</span></td></tr>
+<tr><td>aa2fr</td><td>4, 6, 7, 8, 9, 10</td><td>none for <span class="nw"><i>F</i>&nbsp;= 4</span></td></tr>
+</table></div>
+<p>The numbers of solutions for <span class="nw"><i>F</i>&nbsp;= 5</span> in the aa2f case are 24, 101, 13, 18 and 158 for <span class="nw"><i>L</i>&nbsp;= 3, …, 7</span>. In every one of them, <span class="nw">ψ(<i>g</i>(a))&nbsp;= ψ(<i>g</i>(b))</span> and <span class="nw">ψ(<i>g</i>(c))&nbsp;= ψ(<i>g</i>(f))</span>, although 66 of the 158 solutions for <span class="nw"><i>L</i>&nbsp;= 7</span> have <span class="nw"><i>g</i>(a)&nbsp;≠ <i>g</i>(b)</span>.</p>
+<h3>The killing factor acebce</h3>
+<p>All these solutions are killed by one factor of length 6, namely <span class="nw">acebce&nbsp;= h<sub>6</sub>(af)</span>. Its two halves <span class="nw">h<sub>6</sub>(a)&nbsp;= ace</span> and <span class="nw">h<sub>6</sub>(f)&nbsp;= bce</span> share the suffix ce, so its image has the form</p>
+<div class="eq"><span class="nw"><i>g</i>(acebce)&nbsp;= <i>X</i>&nbsp;<i>W</i>&nbsp;<i>Y</i>&nbsp;<i>W</i>,&nbsp;&nbsp;&nbsp;<i>X</i>&nbsp;= <i>g</i>(a), <i>Y</i>&nbsp;= <i>g</i>(b), <i>W</i>&nbsp;= <i>g</i>(ce).</span></div>
+<p>When <span class="nw">ψ(<i>X</i>)&nbsp;= ψ(<i>Y</i>)</span>, the word <span class="nw">(<i>X</i><i>W</i>)(<i>Y</i><i>W</i>)</span> is an aligned abelian square of period 3<i>L</i>; this one occurs in every solution above. When ψ(<i>X</i>) and ψ(<i>Y</i>) differ only slightly, shifted abelian squares of period <span class="nw">3<i>L</i>&nbsp;− 1</span> appear, starting at offset 0, 1 or 2 of <i>X</i>. In them, the difference <span class="nw">ψ(<i>X</i>)&nbsp;− ψ(<i>Y</i>)</span> is balanced by letters at the ends of <i>W</i>. The same pattern occurs in <span class="nw">h<sub>6</sub>(bc)&nbsp;= adfbdf</span> and <span class="nw">h<sub>6</sub>(fa)&nbsp;= bceace</span>, and with a common prefix in <span class="nw">h<sub>6</sub>(dc)&nbsp;= bdcbdf</span>. Our reading of the data is that, with uniform lengths, the factors of length at most 5 forbid every small nonzero difference <span class="nw">ψ(<i>g</i>(a))&nbsp;− ψ(<i>g</i>(b))</span>, and the factor acebce then forbids the difference zero.</p>
+<p>The morphism g<sub>3</sub> of Rao and Rosenfeld escapes this by a large difference: <span class="nw">ψ(g<sub>3</sub>(a))&nbsp;= (5, 4, 1)</span> and <span class="nw">ψ(g<sub>3</sub>(b))&nbsp;= (1, 2, 7)</span>. But its images contain long runs such as c<sup>8</sup>, so it is far from aa2f.</p>
+<h3>Non-uniform image lengths</h3>
+<p>Different lengths <span class="nw">|<i>g</i>(a)|&nbsp;≠ |<i>g</i>(b)|</span> and <span class="nw">|<i>g</i>(c)|&nbsp;≠ |<i>g</i>(f)|</span> remove the aligned abelian square in acebce and change the periods of the shifted ones. We therefore swept all 4096 length vectors (|<i>g</i>(a)|, …, |<i>g</i>(f)|) with entries from 3 to 6. Every search was exhaustive, and the longest took 2.8 seconds.</p>
+<div class="tw"><table class="t">
+<tr><th>factors tested up to length <i>F</i></th><th class="n">4</th><th class="n">5</th><th class="n">6</th></tr>
+<tr><td>length vectors with a solution</td><td class="n">1836</td><td class="n">452</td><td class="n">0</td></tr>
+</table></div>
+<p>For 448 of the 452 length vectors with a solution for <span class="nw"><i>F</i>&nbsp;= 5</span>, the first solution again has <span class="nw">ψ(<i>g</i>(a))&nbsp;= ψ(<i>g</i>(b))</span> or <span class="nw">ψ(<i>g</i>(c))&nbsp;= ψ(<i>g</i>(f))</span>. The remaining four vectors <span class="nw">(3, 5, 3, 5, 4, 5)</span>, <span class="nw">(3, 5, 3, 6, 4, 5)</span>, <span class="nw">(5, 3, 5, 4, 5, 3)</span> and <span class="nw">(5, 3, 5, 4, 6, 3)</span> have only one or two solutions each, for example</p>
+<div class="eq"><span class="nw"><i>g</i>: a&nbsp;→ aaa, b&nbsp;→ aaabb, c&nbsp;→ ccc, d&nbsp;→ baacb, e&nbsp;→ bbbc, f&nbsp;→ bbccc,</span></div>
+<p>and these are killed by the factors <span class="nw">adfbdc&nbsp;= h<sub>6</sub>(bd)</span> and <span class="nw">acebce&nbsp;= h<sub>6</sub>(af)</span>. So short images do not fail by chance. In both factors, the images of two letters under h<sub>6</sub> share letters in the same positions, and the image under <i>g</i> takes the form <i>X W Y W</i>, or <i>W X W Y</i>, with short <i>X</i> and <i>Y</i>.</p>
+<h3>Longer images, lengths 9 to 12</h3>
+<p>We then swept all 4096 length vectors with entries from 9 to 12, which includes the uniform lengths 11 and 12. Here the pools of aa2f words are much larger: 3114, 5850, 11070 and 20454 words of lengths 9, 10, 11 and 12. To make this feasible, the pairwise test was rewritten. Every abelian square that crosses the border of <span class="nw"><i>g</i>(<i>x</i>)<i>g</i>(<i>y</i>)</span> is an equation between a Parikh vector of <i>g</i>(<i>x</i>) and one of <i>g</i>(<i>y</i>), so the incompatible pairs are found by matching equal vectors. Then a 20454&nbsp;× 20454 compatibility matrix takes about 6 seconds. We checked the new test against the old one on all pools of lengths 3 to 7.</p>
+<div class="tw"><table class="t">
+<tr><th>image lengths</th><th class="n">length vectors</th><th class="n">with a solution for <i>F</i>&nbsp;= 6</th><th class="n">timeouts</th><th class="n">mean time</th><th class="n">longest time</th></tr>
+<tr><td>9 to 12</td><td class="n">4096</td><td class="n">0</td><td class="n">0</td><td class="n">37 s</td><td class="n">106 s</td></tr>
+</table></div>
+<p>So every search was exhaustive, and none succeeded. Factors of length 4 are no obstacle: for <span class="nw"><i>F</i>&nbsp;= 4</span> solutions are found within seconds, for example for the uniform lengths 10 and 11, but these have <span class="nw"><i>g</i>(a)&nbsp;= <i>g</i>(b)</span>. With the letter order a, d, f, b, c, e, no search for <span class="nw"><i>F</i>&nbsp;= 6</span> ever placed c: in 3584 vectors the search reached b, and in 512 it stopped at f. Unlike the short images, there is no single killing factor. For uniform length 11 we followed 3003 choices of <span class="nw"><i>g</i>(a), <i>g</i>(d), <i>g</i>(f)</span> and every candidate for <i>g</i>(b) that passes the pairwise test. Most of these candidates die at the short factors bdf, dfb and fbd (45147, 17901 and 15055 candidates), and the rest at adfbdf, adfb, bdfaf and nine other factors over {a,&nbsp;b,&nbsp;d,&nbsp;f}. Only 6 candidates survive all these factors, and they then fail as soon as <i>g</i>(c) is placed. The abelian squares that kill them are long: periods 7 to 32, compared with images of length 11.</p>
+
+<h2>7 · Conclusions and open questions</h2>
+<ul>
+<li>The morphism h<sub>8</sub> has four expanding eigenvalues, one more than the dimension of the ternary Parikh space. By Proposition&nbsp;1 the Rao–Rosenfeld method never applies to <span class="nw"><i>g</i>(h<sub>8</sub><sup>ω</sup>)</span> over three letters, and for all 132 tested matrices the image contains aligned abelian squares of growing period. We conjecture that no morphism from eight letters to three letters, uniform or not, gives an aa2f word from h<sub>8</sub>.</li>
+<li>The abge/cdfh complementarity is the involution σ, which commutes with h<sub>8</sub>. The long abelian squares in the images live mainly in the antisymmetric layer of σ.</li>
+<li>A suitable base morphism <i>h</i>, the morphism whose fixed point <span class="nw"><i>h</i><sup>ω</sup></span> (the base word) is mapped by <i>g</i>, has at most three expanding eigenvalues, as h<sub>6</sub> has. Naturally, the base word itself must be abelian square-free: an abelian square <i>u</i>′<i>v</i>′ in <span class="nw"><i>h</i><sup>ω</sup></span> gives the abelian square <span class="nw"><i>g</i>(<i>u</i>′)<i>g</i>(<i>v</i>′)</span>, since <span class="nw">ψ(<i>g</i>(<i>v</i>′))&nbsp;− ψ(<i>g</i>(<i>u</i>′))&nbsp;= <i>M</i><sub><i>g</i></sub>&nbsp;(ψ(<i>v</i>′)&nbsp;− ψ(<i>u</i>′))&nbsp;= 0</span>. Both h<sub>6</sub><sup>ω</sup> and h<sub>8</sub><sup>ω</sup> are abelian square-free. The converse fails, and this is the whole difficulty: <i>g</i> can also map different Parikh vectors to the same one, as Δ in section&nbsp;4 shows.</li>
+<li>For h<sub>6</sub>, uniform images of length at most 10, and images of mixed lengths from 3 to 6, all fail at factors of length 6. For short images, the cause is the pattern <i>X W Y W</i> in <span class="nw">h<sub>6</sub>(af)&nbsp;= acebce</span> and <span class="nw">h<sub>6</sub>(bd)&nbsp;= adfbdc</span>. All 4096 length vectors with entries from 9 to 12 fail at factors of length 6 too, now through many factors over {a,&nbsp;b,&nbsp;d,&nbsp;f}. We conjecture that no morphism of moderate size maps <span class="nw">h<sub>6</sub><sup>ω</sup></span> to an aa2f word, and that a successful base morphism has to have a richer set of factors of length 3 to 6.</li>
+<li>Open: is there a morphism of the size of g<sub>3</sub> with aa2f images and no abelian squares of periods 2 to 5? Is there a variant of h<sub>6</sub> without the shared suffixes of h<sub>6</sub>(a), h<sub>6</sub>(f) and of h<sub>6</sub>(b), h<sub>6</sub>(c), with three expanding eigenvalues?</li>
+</ul>
+
+<h2>8 · Programs</h2>
+<p>The programs are in the folder <code>h8 and h6/research</code>. The Wolfram Language computations (eigenstructure, σ, aligned abelian squares) are in <code>h8_h6_aligned_squares.wl</code>. The Python programs need numpy: <code>aa2f_core.py</code> (tests and pools), <code>search_h6.py</code> (factors and pairwise compatibility), <code>csp2.py</code> (uniform search), <code>csp3.py</code> (non-uniform search), <code>sweep3.py</code> and <code>sweepF.py</code> (sweeps over length vectors) <code>why6.py</code>, <code>why6b.py</code> (analysis of the killing factor), <code>lcsp.py</code> (fast pairwise test and search for long images), <code>sweepL.py</code> (sweep over lengths 9 to 12, results in <code>sweepL_aa2f_F6_9_12.jsonl</code>) and <code>why_long.py</code> (where the long searches die).</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>S. Mäkelä, <i>Patterns in words</i> (in Finnish), M.Sc. thesis, University of Turku, 2002.</li>
+  <li>M. Rao, M. Rosenfeld, On Mäkelä's conjectures: deciding if a morphic word avoids long abelian-powers, 2015; Avoidability of long <i>k</i>-abelian repetitions, Mathematics of Computation 85 (2016), <a href="http://dx.doi.org/10.1090/mcom/3085">doi:10.1090/mcom/3085</a>.</li>
+  <li>M. Rao, M. Rosenfeld, Avoiding two consecutive blocks of same size and same sum over ℤ<sup>2</sup>, preprint, October 2016.</li>
+  <li>V. Keränen, A. Gavrilenko, J. Huhta, Aa2f words over 3 letters of lengths 15796 and 25379, and special aa2fr cases of lengths 1928 to 3268, web page, <a href="https://www.algebra.fi/keranen/research/web110117/aa2f15796_aa2f25379_aa2fr1928+More.html">https://www.algebra.fi/keranen/research/web110117/aa2f15796_aa2f25379_aa2fr1928+More.html</a>.</li>
+</ol>
+
+<footer>Working notes, 30 November – 1 December 2026. The computations were done with the Wolfram Language and with Python and numpy; the page was written with Claude Code.</footer>
+</div>
+</body>
+</html>

@@ -7,11 +7,12 @@
 - Use non-breaking spaces around mathematical expressions.
 - Write indices as subscripts.
 - Byline: "V. Keränen", the date, and "Computations and drawings with Claude Code".
+- File names of pages and notes have no spaces, so links stay readable (no %20). Join words with underscores or CamelCase, e.g. From_h8_and_h6_to_ternary_aa2f_words-anEigenvalueObstructionAndImageWordSearches.html.
 
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **Combinatorics-on-Words** (143 symbols, 356 relationships, 16 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
+This project is indexed by GitNexus as **Combinatorics-on-Words** (1531 symbols, 2709 relationships, 89 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
 
 > Index stale? Run `node .gitnexus/run.cjs analyze` from the project root — it auto-selects an available runner. No `.gitnexus/run.cjs` yet? `npx gitnexus analyze` (npm 11 crash → `npm i -g gitnexus`; #1939).
 
