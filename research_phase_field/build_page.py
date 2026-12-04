@@ -1,6 +1,6 @@
 """Build ../LagFields_ForcedLettersAndMusic_ofTernaryAa2fWords.html from template.html."""
 import json, statistics
-from charts import growth_svg, hist_svg
+from charts import growth_svg, hist_svg, portrait_svg, wheel_svg
 def fnv(w):
     h=0x811c9dc5
     for ch in w.encode(): h^=ch; h=(h*16777619)&0xffffffff
@@ -24,6 +24,9 @@ for line in open('dfs_results.txt'):
 names={0:'random',1:'one-step look-ahead',2:'look-ahead with pressure'}
 drows=[f'<tr><td>{names[m]}</td><td class="n">{int(statistics.median(v))}</td><td class="n">{round(statistics.mean(v))}</td><td class="n">{max(v)}</td></tr>' for m,v in sorted(res.items())]
 hist,total,tail=hist_svg()
+mut=json.load(open('mutation.json'))
+desc={'aa2f25379':'position 1: b&nbsp;→ c','aa2f15796':'position 2: b&nbsp;→ a','aa2fr3268':'position 3267: a&nbsp;→ b'}
+mrows=[f'<tr><td class="w">{k}</td><td class="n">{mut[k]["N"]}</td><td class="n">{mut[k]["near_misses"]}</td><td class="n">{2*mut[k]["N"]}</td><td class="n">{len(mut[k]["survive"])}</td><td>{desc.get(k,"—")}</td></tr>' for k in order]
 mos=[]
 for k in order:
     N=words[k]['N']; cols=200 if N>10000 else 100; cell=1 if N>10000 else 2
@@ -38,7 +41,7 @@ css=open('css_base.txt').read()
 s=open('template.html').read()
 for a,b in [('{{CSS}}',css),('{{GROWTH}}',growth_svg()),('{{HIST}}',hist),('{{HIST_TOTAL}}',str(total)),('{{HIST_TAIL}}',str(tail)),('{{TAILPCT}}','%.1f'%(100*tail/total)),
             ('{{FREEDOM_ROWS}}','\n'.join(rows)),('{{KILL_ROWS}}','\n'.join(krows)),('{{DFS_ROWS}}','\n'.join(drows)),('{{MOSAICS}}',mos_html),('{{CODES}}',''.join(cds)),
-            ('{{OPTIONS}}',opts),('{{WORDS_JSON}}',json.dumps(words,separators=(',',':'))),('{{SCRIPT}}',open('page.js').read())]:
+            ('{{OPTIONS}}',opts),('{{MUTATION_ROWS}}','\n'.join(mrows)),('{{WHEEL}}',wheel_svg()),('{{PORTRAIT_aa2f25379}}',portrait_svg('aa2f25379',25379)),('{{PORTRAIT_aa2fr3268}}',portrait_svg('aa2fr3268',3268)),('{{PORTRAIT_random3268}}',portrait_svg('random3268',3268)),('{{WORDS_JSON}}',json.dumps(words,separators=(',',':'))),('{{SCRIPT}}',open('page.js').read())]:
     assert a in s, a; s=s.replace(a,b)
 assert '{{' not in s
 open('../LagFields_ForcedLettersAndMusic_ofTernaryAa2fWords.html','w').write(s)

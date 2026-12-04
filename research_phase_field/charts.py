@@ -40,3 +40,46 @@ def hist_svg():
     s.append('</svg>'); return ''.join(s), total, sum(h[K:])
 if __name__=='__main__':
     print(len(growth_svg()), hist_svg()[1:])
+
+def portrait_svg(name, N, W=1100, H=460):
+    """The phase portrait image with axes: start t horizontally, lag n vertically (log scale)."""
+    L, R, T, B = 84, 18, 14, 64
+    nmax = N // 2
+    X = lambda t: L + t / N * W
+    Y = lambda n: T + (H - 1 - math.log(n) / math.log(nmax) * (H - 1)) + 0.5
+    s = [f'<svg viewBox="0 0 {L+W+R} {T+H+B}" role="img" aria-label="Phase portrait of the lag field of {name}">',
+         f'<image href="research_phase_field/img/portrait_{name}.jpg" x="{L}" y="{T}" width="{W}" height="{H}" preserveAspectRatio="none"/>',
+         f'<rect x="{L}" y="{T}" width="{W}" height="{H}" fill="none" stroke="var(--rule)"/>']
+    step = 5000 if N > 10000 else 500
+    for t in range(0, N + 1, step):
+        s.append(f'<line x1="{X(t):.1f}" x2="{X(t):.1f}" y1="{T+H}" y2="{T+H+7}" stroke="var(--ink-soft)"/><text x="{X(t):.1f}" y="{T+H+26}" text-anchor="middle" font-size="18">{t}</text>')
+    for n in [1, 10, 100, 1000, 10000]:
+        if n > nmax: break
+        s.append(f'<line x1="{L-7}" x2="{L}" y1="{Y(n):.1f}" y2="{Y(n):.1f}" stroke="var(--ink-soft)"/><text x="{L-11}" y="{Y(n)+6:.1f}" text-anchor="end" font-size="18">{n}</text>')
+    s.append(f'<text x="{L+W/2}" y="{T+H+56}" text-anchor="middle" font-size="18">start t</text>')
+    s.append(f'<text x="22" y="{T+H/2}" text-anchor="middle" font-size="18" transform="rotate(-90 22 {T+H/2})">lag n</text>')
+    s.append('</svg>'); return ''.join(s)
+
+def wheel_svg():
+    """Colour wheel of the phase portraits: hue = argument of z, darker towards 0."""
+    S, cx, cy, r = 520, 260, 200, 120
+    s = [f'<svg viewBox="0 0 {S} 400" role="img" aria-label="Colour wheel of the phase portraits">',
+         '<defs><radialGradient id="wdark"><stop offset="0" stop-color="#000" stop-opacity="1"/><stop offset="0.25" stop-color="#000" stop-opacity="0.75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>']
+    K = 120
+    for k in range(K):
+        a0, a1 = 2 * math.pi * k / K, 2 * math.pi * (k + 1.05) / K
+        p0 = (cx + r * math.cos(a0), cy - r * math.sin(a0)); p1 = (cx + r * math.cos(a1), cy - r * math.sin(a1))
+        hue = 360 * (k + 0.5) / K
+        s.append(f'<path d="M{cx},{cy} L{p0[0]:.2f},{p0[1]:.2f} A{r},{r} 0 0 0 {p1[0]:.2f},{p1[1]:.2f} Z" fill="hsl({hue:.1f} 85% 55%)"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#wdark)"/>')
+    labels = [(0, 'more <tspan class="wa">a</tspan>'), (60, 'fewer <tspan class="wc">c</tspan>'), (120, 'more <tspan class="wb">b</tspan>'),
+              (180, 'fewer <tspan class="wa">a</tspan>'), (240, 'more <tspan class="wc">c</tspan>'), (300, 'fewer <tspan class="wb">b</tspan>')]
+    for deg, txt in labels:
+        a = math.radians(deg); x = cx + (r + 16) * math.cos(a); y = cy - (r + 16) * math.sin(a)
+        anchor = 'start' if math.cos(a) > 0.3 else ('end' if math.cos(a) < -0.3 else 'middle')
+        dy = 6 if abs(math.sin(a)) < 0.3 else (-4 if math.sin(a) > 0 else 16)
+        s.append(f'<line x1="{cx + r*math.cos(a):.1f}" y1="{cy - r*math.sin(a):.1f}" x2="{cx + (r+10)*math.cos(a):.1f}" y2="{cy - (r+10)*math.sin(a):.1f}" stroke="var(--ink-soft)"/>')
+        s.append(f'<text x="{x:.1f}" y="{y+dy:.1f}" text-anchor="{anchor}" font-size="17">{txt}</text>')
+    s.append(f'<text x="{cx}" y="{cy+5}" text-anchor="middle" font-size="14" style="fill:#fff">0</text>')
+    s.append(f'<text x="{cx}" y="390" text-anchor="middle" font-size="14" style="fill:var(--ink-soft)">in v compared with u; darker = closer to an abelian square</text>')
+    s.append('</svg>'); return ''.join(s)

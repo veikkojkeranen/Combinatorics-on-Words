@@ -14,11 +14,16 @@ def hsl_img(H, L, mask):
     rgb[~mask]=1.0
     return (rgb*255).astype(np.uint8)
 def portrait(word, W=1100, H=360, out='p.png', bg=255, nmin=1):
-    P=prefix(word); N=len(word); nmax=N//2-1
-    ns=np.unique(np.round(np.exp(np.linspace(np.log(nmin), np.log(nmax), H))).astype(int))
+    # row r (from the bottom) shows the lag n = round(exp(r/(H-1) * log nmax)): an exact logarithmic scale,
+    # small lags are repeated over several rows
+    P=prefix(word); N=len(word); nmax=N//2
+    ns=np.round(np.exp(np.linspace(np.log(nmin), np.log(nmax), H))).astype(int)
     Hh=np.zeros((len(ns),W)); Ll=np.zeros((len(ns),W)); M=np.zeros((len(ns),W),bool)
     edges=np.linspace(0,N,W+1).astype(int)
+    cache={}
     for r,n in enumerate(ns):
+        if n in cache:
+            Hh[r],Ll[r],M[r]=cache[n]; continue
         z,_=zrow(P,n); a=np.abs(z); L=len(z)
         for c in range(W):
             lo,hi=edges[c],min(edges[c+1],L)
@@ -27,6 +32,7 @@ def portrait(word, W=1100, H=360, out='p.png', bg=255, nmin=1):
             M[r,c]=True; Hh[r,c]=(np.angle(z[k])/(2*np.pi))%1.0
             v=a[k]/np.sqrt(n)
             Ll[r,c]=0.0 if a[k]==0 else 0.18+0.62*(1-np.exp(-1.2*v))
+        cache[n]=(Hh[r].copy(),Ll[r].copy(),M[r].copy())
     img=hsl_img(Hh,Ll,M)[::-1]
     Image.fromarray(img).save(out, optimize=True)
     return ns
@@ -35,5 +41,7 @@ if __name__=='__main__':
     random.seed(3)
     for name,path,w in [('aa2f25379',D+'len25379.txt',None),('aa2f15796',D+'len15796.txt',None),('aa2fr3268',D+'len3268.txt',None),('aa2fr1928',D+'len1928.txt',None),('random3268',None,''.join(random.choice('abc') for _ in range(3268)))]:
         w=w or load(path)
-        portrait(w,out=f"img/portrait_{name}.png", W=1100, H=900)
+        portrait(w,out=f"img/portrait_{name}.png", W=1100, H=460)
+        from PIL import Image as I; import os
+        I.open(f'img/portrait_{name}.png').convert('RGB').save(f'img/portrait_{name}.jpg',quality=86,optimize=True); os.remove(f'img/portrait_{name}.png')
         print(name,flush=True)

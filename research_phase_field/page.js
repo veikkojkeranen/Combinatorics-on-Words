@@ -128,15 +128,43 @@ function analyseSequence(seq) {
   return { endsSq, total, best, bestEnd };
 }
 
+/* ---------- g85: the four-letter abelian square-free morphism ---------- */
+const G85A = 'abcacdcbcdcadcdbdabacabadbabcbdbcbacbcdcacbabdabacadcbcdcacdbcbacbcdcacdcbdcdadbdcbca';
+function g85image(x) { return Array.from(G85A, ch => (ch.charCodeAt(0) - 97 + x) % 4); }   // g85(b) = σ(g85(a)), σ: a→b→c→d→a
+function g85power(k) { let w = [0]; for (let i = 0; i < k; i++) { const out = []; for (const x of w) out.push(...g85image(x)); w = out; } return Uint8Array.from(w); }
+// number of possible letters at each position, read from the left, for words without abelian squares of period >= minN
+function freedomK(word, k, minN) {
+  const N = word.length, P = new Int32Array(k * (N + 1)), free = new Uint8Array(N);
+  for (let j = 0; j < N; j++) {
+    let mask = (1 << k) - 1;
+    for (let n = minN; 2 * n <= j + 1; n++) {
+      const a = k * (j + 1 - n), b = k * (j + 1 - 2 * n);
+      let neg = -1, ok = true;
+      for (let t = 0; t < k; t++) {
+        const q = P[k * j + t] - 2 * P[a + t] + P[b + t];
+        if (q === 0) continue;
+        if (q === -1 && neg < 0) neg = t; else { ok = false; break; }
+      }
+      if (ok && neg >= 0) mask &= ~(1 << neg);
+    }
+    let c = 0; for (let t = 0; t < k; t++) c += mask >> t & 1;
+    free[j] = c;
+    for (let t = 0; t < k; t++) P[k * (j + 1) + t] = P[k * j + t] + (word[j] === t);
+  }
+  return free;
+}
+let G85 = null;
+function getG85() { if (!G85) { const w = g85power(2); G85 = { word: w, free: freedomK(w, 4, 1) }; } return G85; }
+
 /* ---------- music ---------- */
 // Runs of one letter (x, xx, xxx) are the notes; their lengths are the note values.
 // Harmony changes every 8 notes and follows the letter that dominates the last 24 letters.
-// Letters are chord tones (a root, b third, c fifth; a fourth letter of a pasted sequence is the sixth).
-// Forced letters are soft, chosen letters louder, and a three-way choice adds a small bell.
+// Letters are chord tones (a root, b third, c fifth, d sixth).
+// Forced letters are soft, chosen letters louder, and a choice among three or more letters adds a small bell.
 // In a pasted sequence the bell marks the end of an abelian square instead.
 const Music = {
   ctx: null, master: null, wet: null, playing: false, events: [], idx: 0, next: 0, timer: null, name: '',
-  step: 0.15, vol: 0.6, onPos: null,
+  step: 0.15, vol: 0.6, queue: [], src: null, pos: -1,
 };
 const CHORDS = [ // root (MIDI) and chord tones as semitone offsets; D major colour: I, vi, IV, V
   { root: 50, tones: [0, 4, 7, 9] },   // D
@@ -144,27 +172,30 @@ const CHORDS = [ // root (MIDI) and chord tones as semitone offsets; D major col
   { root: 43, tones: [0, 4, 7, 9] },   // G
   { root: 45, tones: [0, 4, 7, 10] },  // A
 ];
-function buildEvents(word, free, marks) {
+function buildEvents(word, free, marks, k) {
   const ev = []; const N = word.length;
   let i = 0, chord = 0, noteCount = 0;
-  const cnt = [0, 0, 0, 0]; const win = 24;
+  const cnt = new Array(k).fill(0); const win = 24;
   let prevPitch = 69;
   while (i < N) {
     const x = word[i]; let r = 1; while (i + r < N && word[i + r] === x && r < 4) r++;
     if (noteCount % 8 === 0) {       // choose the chord from the last 24 letters
       cnt.fill(0); for (let t = Math.max(0, i - win); t < i; t++) cnt[word[t]]++;
-      const s = [...cnt.slice(0, 3)].map((v, t) => [v, t]).sort((p, q) => q[0] - p[0]);
-      chord = (i === 0) ? 0 : (s[0][0] - s[2][0] <= 2 ? 3 : [0, 1, 2][s[0][1]]);
+      const s = cnt.map((v, t) => [v, t]).sort((p, q) => q[0] - p[0]);
+      if (i === 0) chord = 0;
+      else if (k === 3) chord = s[0][0] - s[2][0] <= 2 ? 3 : s[0][1];
+      else chord = s[0][1];
     }
     const C = CHORDS[chord];
-    // chord tone of the letter, octave nearest to the previous pitch, drifting with the chord
+    // chord tone of the letter, in the octave nearest to the previous pitch, kept between C4 and A5
     const base = C.root + 12 + C.tones[Math.min(x, 3)];
     let best = base, bd = 99;
     for (let o = 0; o <= 3; o++) { const p = base + 12 * o; const d = Math.abs(p - prevPitch) + (p > 81 ? 6 : 0) + (p < 60 ? 6 : 0); if (d < bd) { bd = d; best = p; } }
     prevPitch = best;
     const f = free ? free[i] : 1;
-    ev.push({ pos: i, len: r, pitch: best, vel: f >= 2 ? 1 : 0.55, bell: marks ? marks.slice(i, i + r).some(v => v) : f === 3,
-      chord, newChord: noteCount % 8 === 0, letter: x });
+    let bell = false;
+    if (marks) { for (let t = i; t < i + r; t++) if (marks[t]) bell = true; } else bell = f >= 3;
+    ev.push({ pos: i, len: r, pitch: best, vel: f >= 2 ? 1 : 0.55, bell, chord, newChord: noteCount % 8 === 0 });
     i += r; noteCount++;
   }
   return ev;
@@ -197,84 +228,131 @@ function voice(type, freq, t0, dur, peak, attack, release, detune = 0, cutoff = 
 }
 function schedule() {
   const { ctx } = Music;
-  while (Music.next < ctx.currentTime + 0.25) {
+  const fast = Music.step < 0.07;       // at high tempos: shorter release, no bell tails
+  while (Music.next < ctx.currentTime + 0.2) {
     if (Music.idx >= Music.events.length) { Music.idx = 0; Music.next += Music.step * 4; continue; }
     const e = Music.events[Music.idx], t = Music.next, d = e.len * Music.step;
-    const fq = mtof(e.pitch);
-    voice('triangle', fq, t, d * 0.92, 0.11 * e.vel, 0.012, 0.18, -4, 2600);
-    voice('sine', fq, t, d * 0.92, 0.07 * e.vel, 0.008, 0.25, 5, 4000);
-    if (e.bell) voice('sine', fq * 2, t, 0.05, 0.05, 0.004, 0.9, 0, 8000);
+    const fq = mtof(e.pitch), rel = fast ? 0.08 : 0.18;
+    voice('triangle', fq, t, d * 0.92, 0.11 * e.vel, 0.008, rel, -4, 2600);
+    if (!fast) voice('sine', fq, t, d * 0.92, 0.07 * e.vel, 0.008, 0.25, 5, 4000);
+    if (e.bell) voice('sine', fq * 2, t, 0.04, fast ? 0.03 : 0.05, 0.004, fast ? 0.35 : 0.9, 0, 8000);
     if (e.newChord) {
-      const C = CHORDS[e.chord], span = 8 * 1.7 * Music.step;
+      const C = CHORDS[e.chord], span = Math.max(0.4, 8 * 1.7 * Music.step);
       voice('sine', mtof(C.root - 12), t, span, 0.16, 0.03, 0.6);
-      for (const s of C.tones.slice(0, 3)) voice('triangle', mtof(C.root + 12 + s), t, span, 0.022, 0.5, 0.9, 0, 1200);
+      for (const s of C.tones.slice(0, 3)) voice('triangle', mtof(C.root + 12 + s), t, span, 0.022, Math.min(0.5, span / 3), 0.9, 0, 1200);
     }
-    const pos = e.pos;
-    setTimeout(() => Music.onPos && Music.onPos(pos), Math.max(0, (t - ctx.currentTime) * 1000));
+    Music.queue.push([t, e.pos]);
     Music.next += d; Music.idx++;
   }
 }
-function play(name, word, free, marks) {
-  ensureAudio();
-  Music.ctx.resume();
-  if (name !== Music.name) { Music.events = buildEvents(word, free, marks); Music.idx = 0; Music.name = name; Music.len = word.length; }
-  Music.next = Music.ctx.currentTime + 0.08;
-  clearInterval(Music.timer); Music.timer = setInterval(schedule, 40); Music.playing = true;
+function startAt(pos) {             // continue from the note that contains the letter pos
+  const ev = Music.events; let lo = 0, hi = ev.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (ev[m].pos <= pos) lo = m; else hi = m - 1; }
+  Music.idx = lo; Music.queue = [];
+  if (Music.ctx) Music.next = Music.ctx.currentTime + 0.06;
+  showPos(ev.length ? ev[lo].pos : 0);
 }
-function pause() { clearInterval(Music.timer); Music.playing = false; }
+function play() {
+  ensureAudio(); Music.ctx.resume();
+  Music.next = Music.ctx.currentTime + 0.08; Music.queue = [];
+  clearInterval(Music.timer); Music.timer = setInterval(schedule, 30); Music.playing = true;
+  requestAnimationFrame(tick);
+}
+function pause() { clearInterval(Music.timer); Music.playing = false; Music.queue = []; }
+function tick() {                    // show the letter that sounds now
+  if (!Music.playing) return;
+  const now = Music.ctx.currentTime; let p = -1;
+  while (Music.queue.length && Music.queue[0][0] <= now) p = Music.queue.shift()[1];
+  if (p >= 0) showPos(p);
+  requestAnimationFrame(tick);
+}
 
 /* ---------- player UI ---------- */
 const ui = {
   sel: document.getElementById('mWord'), btn: document.getElementById('mPlay'), tempo: document.getElementById('mTempo'),
-  vol: document.getElementById('mVol'), pos: document.getElementById('mPos'), bar: document.getElementById('mBar'),
+  vol: document.getElementById('mVol'), pos: document.getElementById('mPos'), seek: document.getElementById('mSeek'),
+  strip: document.getElementById('mStrip'),
   mini: document.getElementById('mini'), miniBtn: document.getElementById('miniPlay'), miniTxt: document.getElementById('miniTxt'),
 };
-let PASTED = null;
-function currentSource() {
-  const v = ui.sel.value;
-  if (v === 'pasted') return PASTED ? { name: 'pasted:' + PASTED.id, word: PASTED.seq, free: null, marks: PASTED.endsSq, label: 'your sequence' } : null;
-  const d = DEC[v]; return d ? { name: v, word: d.word, free: d.free, marks: null, label: v } : null;
+let PASTED = null, dragging = false;
+function sourceFor(v) {
+  if (v === 'pasted') return PASTED ? { name: 'pasted:' + PASTED.id, word: PASTED.seq, free: null, marks: PASTED.endsSq, k: 4, labels: PASTED.labels, label: 'your sequence' } : null;
+  if (v === 'g85') { const g = getG85(); return { name: 'g85', word: g.word, free: g.free, marks: null, k: 4, labels: 'abcd', label: 'g85²(a)' }; }
+  const d = DEC[v]; return d ? { name: v, word: d.word, free: d.free, marks: null, k: 3, labels: 'abc', label: v } : null;
+}
+function load(v) {                  // make v the current source of the player
+  const s = sourceFor(v); if (!s) return false;
+  if (!Music.src || Music.src.name !== s.name) {
+    Music.src = s; Music.events = buildEvents(s.word, s.free, s.marks, s.k);
+    ui.seek.max = s.word.length - 1; ui.seek.value = 0; startAt(0);
+  }
+  return true;
 }
 function toggle() {
   if (Music.playing) { pause(); setButtons(); return; }
-  const s = currentSource(); if (!s) return;
-  play(s.name, s.word, s.free, s.marks); setButtons(); ui.mini.hidden = false;
+  if (!load(ui.sel.value)) return;
+  startAt(+ui.seek.value); play(); setButtons(); ui.mini.hidden = false;
 }
 function setButtons() {
   const t = Music.playing ? 'Pause' : 'Play';
   ui.btn.textContent = t; ui.miniBtn.textContent = Music.playing ? '❚❚' : '▶';
   ui.miniBtn.setAttribute('aria-label', t);
 }
-ui.btn.addEventListener('click', toggle); ui.miniBtn.addEventListener('click', toggle);
-ui.sel.addEventListener('change', () => { const was = Music.playing; pause(); Music.name = ''; if (was) toggle(); setButtons(); });
-ui.tempo.addEventListener('input', () => { Music.step = 60 / (+ui.tempo.value) / 2; document.getElementById('mTempoV').textContent = ui.tempo.value; });
-ui.vol.addEventListener('input', () => { Music.vol = +ui.vol.value; if (Music.master) Music.master.gain.value = Music.vol; });
-Music.onPos = pos => {
-  const n = Music.len || 1;
+const LETTER_CLASS = ['a', 'b', 'c', 'd'];
+function showPos(pos) {
+  const s = Music.src; if (!s) return;
+  Music.pos = pos; const n = s.word.length;
   ui.pos.textContent = `letter ${pos + 1} of ${n}`;
-  ui.bar.style.width = (100 * (pos + 1) / n).toFixed(2) + '%';
-  ui.miniTxt.textContent = `${Music.name.startsWith('pasted') ? 'your sequence' : Music.name} · ${pos + 1}/${n}`;
-};
+  if (!dragging) ui.seek.value = pos;
+  ui.miniTxt.textContent = `${s.label} · ${pos + 1}/${n}`;
+  const R = 30; let html = '';
+  for (let i = pos - R; i <= pos + R; i++) {
+    if (i < 0 || i >= n) { html += '<span class="pad"> </span>'; continue; }
+    const x = s.word[i], f = s.free ? s.free[i] : 1;
+    html += `<span class="${LETTER_CLASS[x]}${i === pos ? ' cur' : ''}${f >= 2 ? ' ch' : ''}">${s.labels[x]}</span>`;
+  }
+  ui.strip.innerHTML = html;
+}
+ui.btn.addEventListener('click', toggle); ui.miniBtn.addEventListener('click', toggle);
+ui.sel.addEventListener('change', () => {
+  const was = Music.playing; pause();
+  if (load(ui.sel.value)) { startAt(0); if (was) play(); }
+  setButtons();
+});
+ui.seek.addEventListener('pointerdown', () => { dragging = true; });
+ui.seek.addEventListener('input', () => {
+  if (!Music.src && !load(ui.sel.value)) return;
+  const p = +ui.seek.value; startAt(p);
+});
+ui.seek.addEventListener('change', () => { dragging = false; });
+window.addEventListener('pointerup', () => { dragging = false; });
+function setTempo() { Music.step = 60 / (+ui.tempo.value) / 2; document.getElementById('mTempoV').textContent = ui.tempo.value; }
+ui.tempo.addEventListener('input', setTempo); setTempo();
+ui.vol.addEventListener('input', () => { Music.vol = +ui.vol.value; if (Music.master) Music.master.gain.value = Music.vol; });
 
 /* ---------- pasted sequences ---------- */
 document.getElementById('dnaGo').addEventListener('click', () => {
-  const raw = document.getElementById('dnaIn').value.toUpperCase().replace(/[^A-Z]/g, '').replace(/U/g, 'T');
+  const rawIn = document.getElementById('dnaIn').value.toUpperCase().replace(/[^A-Z]/g, '');
+  const isRNA = /U/.test(rawIn) && !/T/.test(rawIn);
+  const raw = rawIn.replace(/U/g, 'T');
   const out = document.getElementById('dnaOut');
   if (raw.length < 4) { out.textContent = 'Please paste at least four letters.'; return; }
   const order = ['A', 'C', 'G', 'T'];
-  const letters = [...new Set(raw)].sort((p, q) => (order.indexOf(p) + 99 * (order.indexOf(p) < 0)) - (order.indexOf(q) + 99 * (order.indexOf(q) < 0)));
+  const rank = l => order.indexOf(l) < 0 ? 99 + l.charCodeAt(0) : order.indexOf(l);
+  const letters = [...new Set(raw)].sort((p, q) => rank(p) - rank(q));
   if (letters.length > 4) { out.textContent = `The sequence uses ${letters.length} different letters; the player takes at most four.`; return; }
   const cut = raw.slice(0, 12000);
   const seq = Uint8Array.from(cut, ch => letters.indexOf(ch));
   const r = analyseSequence(Array.from(seq));
-  PASTED = { id: Date.now(), seq, endsSq: r.endsSq };
+  const labels = letters.map(l => (isRNA && l === 'T') ? 'U' : l).join('');
+  PASTED = { id: Date.now(), seq, endsSq: r.endsSq, labels };
   ui.sel.querySelector('option[value="pasted"]').disabled = false; ui.sel.value = 'pasted';
-  out.innerHTML = `Letters ${letters.map((l, i) => `${l === 'T' && /U/.test(document.getElementById('dnaIn').value.toUpperCase()) ? 'U' : l}&nbsp;→ ${['root', 'third', 'fifth', 'sixth'][i]}`).join(', ')}. `
+  out.innerHTML = `Letters ${[...labels].map((l, i) => `${l}&nbsp;→ ${['root', 'third', 'fifth', 'sixth'][i]}`).join(', ')}. `
     + `Length ${cut.length}${raw.length > cut.length ? ' (the first 12000 letters of ' + raw.length + ')' : ''}. `
     + `Occurrences of abelian squares of period at least 2: ${r.total}. `
     + `The longest factor without them has length ${r.best} (it ends at letter ${r.bestEnd}). `
     + `A bell marks each letter where an abelian square ends. Press Play.`;
-  if (Music.playing) { pause(); Music.name = ''; toggle(); }
+  const was = Music.playing; pause(); load('pasted'); startAt(0); if (was) play(); setButtons();
 });
 document.getElementById('dnaRandom').addEventListener('click', () => {
   let s = ''; for (let i = 0; i < 600; i++) s += 'ACGU'[Math.floor(Math.random() * 4)];
