@@ -332,7 +332,15 @@ ui.vol.addEventListener('input', () => { Music.vol = +ui.vol.value; if (Music.ma
 
 /* ---------- pasted sequences ---------- */
 document.getElementById('dnaGo').addEventListener('click', () => {
-  const rawIn = document.getElementById('dnaIn').value.toUpperCase().replace(/[^A-Z]/g, '');
+  // FASTA header lines (starting with >) are dropped; in a nucleotide sequence, other letters are skipped and reported
+  const body = document.getElementById('dnaIn').value.split(/\r?\n/).filter(l => !l.trim().startsWith('>')).join('');
+  let rawIn = body.toUpperCase().replace(/[^A-Z]/g, '');
+  let skipped = [];
+  const nuc = (rawIn.match(/[ACGTU]/g) || []).length;
+  if (nuc >= 0.9 * rawIn.length) {
+    [...rawIn].forEach((ch, i) => { if (!'ACGTU'.includes(ch)) skipped.push(`${ch} at position ${i + 1}`); });
+    rawIn = rawIn.replace(/[^ACGTU]/g, '');
+  }
   const isRNA = /U/.test(rawIn) && !/T/.test(rawIn);
   const raw = rawIn.replace(/U/g, 'T');
   const out = document.getElementById('dnaOut');
@@ -351,8 +359,15 @@ document.getElementById('dnaGo').addEventListener('click', () => {
     + `Length ${cut.length}${raw.length > cut.length ? ' (the first 12000 letters of ' + raw.length + ')' : ''}. `
     + `Occurrences of abelian squares of period at least 2: ${r.total}. `
     + `The longest factor without them has length ${r.best} (it ends at letter ${r.bestEnd}). `
-    + `A bell marks each letter where an abelian square ends. Press Play.`;
+    + `A bell marks each letter where an abelian square ends. Press Play.`
+    + (skipped.length ? ` <b>Note:</b> ${skipped.length} letter${skipped.length > 1 ? 's' : ''} that ${skipped.length > 1 ? 'are' : 'is'} not a nucleotide ${skipped.length > 1 ? 'were' : 'was'} left out: ${skipped.slice(0, 10).join(', ')}${skipped.length > 10 ? ', …' : ''}.` : '');
   const was = Music.playing; pause(); load('pasted'); startAt(0); if (was) play(); setButtons();
+});
+// Human insulin (INS) mRNA as given in the note; the letter L at position 147 is kept as given and skipped by the analysis
+const INSULIN = '>NC_000011.10:c2161209-2159779 Homo sapiens insulin (INS)\nAGCCCTCCAGGACAGGCTGCATCAGAAGAGGCCATCAAGCAGATCACTGTCCTTCTGCCATGGCCCTGTGGATGCGCCTCCTGCCCCTGCTGGCGCTGCTGGCCCTCTGGGGACCTGACCCAGCCGCAGCCTTTGTGAACCAACACLCGTGCGGCTCACACCTGGTGGAAGCTCTCTACCTAGTGTGCGGGGAACGAGGCTTCTTCTACACACCCAAGACCCGCCGGGAGGCAGAGGACCTGCAGGTGGGGCAGGTGGAGCTGGGCGGGGGCCCTGGTGCAGGCAGCCTGCAGCCCTTGGCCCTGGAGGGGTCCCTGCAGAAGCGTGGCATTGTGGAACAATGCTGTACCAGCATCTGCTCCCTCTACCAGCTGGAGAACTACTGCAACTAGACGCAGCCCGCAGGCAGCCCCACACCCGCCGCCTCCTGCACCGAGAGAGATGGAATAAAGCCCTTGAACCAGC';
+document.getElementById('dnaInsulin').addEventListener('click', () => {
+  document.getElementById('dnaIn').value = INSULIN;
+  document.getElementById('dnaGo').click();
 });
 document.getElementById('dnaRandom').addEventListener('click', () => {
   let s = ''; for (let i = 0; i < 600; i++) s += 'ACGU'[Math.floor(Math.random() * 4)];
