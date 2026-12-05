@@ -8,6 +8,7 @@
 - Write indices as subscripts.
 - Byline: "V. Keränen", the date, and "Computations and drawings with Claude Code".
 - File names of pages and notes have no spaces, so links stay readable (no %20). Join words with underscores or CamelCase, e.g. From_h8_and_h6_to_ternary_aa2f_words-anEigenvalueObstructionAndImageWordSearches.html.
+- Whenever the index page StructuresGraphicsMusic.html is changed, set the date in its byline ("Updated 5 December 2026") to the date of the change.
 
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
