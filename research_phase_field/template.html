@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lag fields, forced letters and music of ternary aa2f words</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+{{CSS}}
+  .portrait img{ width:100%; height:auto; display:block; border-radius:3px; image-rendering:auto; }
+  .grid2{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; max-width:1100px; }
+  .mosaic canvas, .code canvas{ display:block; width:100%; height:auto; image-rendering:pixelated; border-radius:2px; }
+  .mosaic figcaption b, .code figcaption b{ font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--ink); }
+  .legend{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; color:var(--ink-soft); margin:6px 0 10px; }
+  .sw{ display:inline-block; width:14px; height:14px; border-radius:2px; vertical-align:-2px; margin-right:5px; border:1px solid var(--rule); }
+  #decodeStatus{ font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--ink-soft); }
+  .player{ border:1px solid var(--rule); background:var(--fig); border-radius:8px; padding:14px 16px; max-width:860px; margin:16px 0; }
+  .player .row{ display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; font:14px system-ui,sans-serif; color:var(--ink-soft); }
+  .player select, .player button, .dna button{ font:14px system-ui,sans-serif; color:var(--ink); background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:6px 10px; }
+  .player button#mPlay{ background:var(--accent); color:var(--fig); border-color:var(--accent); font-weight:600; min-width:90px; }
+  .player input[type=range]{ width:130px; accent-color:var(--accent); }
+  #mPos{ font-family:"JetBrains Mono",monospace; font-size:12.5px; }
+  .dna textarea{ width:100%; max-width:860px; height:90px; font:13px "JetBrains Mono",monospace; color:var(--ink); background:var(--fig); border:1px solid var(--rule); border-radius:6px; padding:8px; }
+  #dnaOut{ max-width:860px; font-size:15px; color:var(--ink-soft); margin-top:8px; }
+  #mini{ position:fixed; right:14px; bottom:14px; z-index:10; display:flex; align-items:center; gap:10px; background:var(--fig); border:1px solid var(--rule);
+         border-radius:999px; padding:6px 14px 6px 6px; box-shadow:0 4px 16px rgba(0,0,0,.12); font:12.5px "JetBrains Mono",monospace; color:var(--ink-soft); }
+  #mini button{ width:32px; height:32px; border-radius:50%; border:none; background:var(--accent); color:var(--fig); font-size:13px; cursor:pointer; }
+  #mini[hidden]{ display:none; }
+  .iu{ font-style:normal; }
+  .wheelfig{ max-width:520px; } .wheelfig svg{ width:100%; height:auto; display:block; }
+  .portrait svg{ width:100%; height:auto; display:block; } .portrait svg image{ image-rendering:auto; }
+  .d{ color:var(--fd); }
+  svg tspan.wa{ fill:var(--la); font-weight:700; } svg tspan.wb{ fill:var(--lb); font-weight:700; } svg tspan.wc{ fill:var(--lc); font-weight:700; }
+  .seekrow{ margin-top:12px; } .seekrow input{ flex:1 1 300px; width:auto !important; accent-color:var(--hl); }
+  .strip{ margin-top:12px; font:700 17px "JetBrains Mono",monospace; white-space:nowrap; overflow:hidden; text-align:center; letter-spacing:.04em;
+          background:var(--panel); border-radius:6px; padding:8px 4px; min-height:2.2em; }
+  .strip span{ display:inline-block; width:0.78em; }
+  .strip span.ch{ text-decoration:underline; text-underline-offset:4px; }
+  .strip span.cur{ outline:2px solid var(--hl); outline-offset:1px; border-radius:3px; background:var(--fig); transform:scale(1.25); }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>Lag fields, forced letters and music of ternary aa2f words<span class="sub">A two-dimensional object behind each word, compact pictures of the long words, and a way to listen to them</span></h1>
+  <div class="byline"><b>V. Keränen</b><span>3–4 December 2026</span><span>Computations and drawings with Claude Code</span></div>
+</header>
+
+<p>A word over {<span class="w a">a</span>, <span class="w b">b</span>, <span class="w c">c</span>} is <b>aa2f</b> (almost abelian square-free) if it contains no abelian square <i>uv</i> with <span class="nw">|<i>u</i>|&nbsp;= |<i>v</i>|&nbsp;≥&nbsp;2</span>, and <b>aa2fr</b> if, in addition, no run of exactly two equal letters occurs. The long words of the page <a href="https://www.algebra.fi/keranen/research/web110117/aa2f15796_aa2f25379_aa2fr1928+More.html">aa2f15796, aa2f25379 and aa2fr1928 to aa2fr3268</a> were all found by search, and in most cases they cannot be extended. Whether an infinite aa2f word exists is an open problem of Mäkelä&nbsp;[1]. In this note we look for structure that a search cannot see letter by letter.</p>
+<p>Throughout, <i>N</i> is the length of the word under study, and we number its letters from 0 to <span class="nw"><i>N</i>&nbsp;− 1</span>. Every factor of even length 2<i>n</i> splits into two halves <i>u</i> and <i>v</i> of length <i>n</i>, and it is an abelian square when <i>u</i> and <i>v</i> contain the same numbers of each letter. We call <i>n</i>, the length of one half, the <b>lag</b> of the factor; if the factor <i>uv</i> is an abelian square, <i>n</i> is its period. For every lag and every starting position we record how far the two halves are from being an abelian square. These numbers fill a triangle with one row for each lag, and we call this triangle the <b>lag field</b> of the word. Its bottom row, the row of lag 1, is the word itself, read as the jumps between neighbouring letters.</p>
+<p>We do three things: we study the lag field and draw it; we look at which letters of a word are forced and draw the long words compactly; and we turn the words into music that can play in the background of this page.</p>
+
+<div class="key"><b>Main findings</b>
+<ol>
+<li>Every ternary word of length <i>N</i> is the bottom edge of its lag field, a triangle of points in the hexagonal plane with one row for each lag from 1 to about <span class="nw"><i>N</i>/2</span>. The word is aa2f exactly when this field never takes the value 0 above its bottom row. One stream of letters drives all rows at once, so the word is a multiplexed signal with about <span class="nw"><i>N</i>/2</span> channels, one for each lag.</li>
+<li>In the long words, the field is organised in fans of nearly constant colour along curves on which the centre of the abelian square is fixed. Near misses, factors <i>uv</i> that become abelian squares when one letter of <i>v</i> is exchanged for another, occur at every lag from 2 to 709 of aa2f25379. At small lags the field keeps further from 0 than in a random word; at large lags it grows like a random walk.</li>
+<li>About 46&nbsp;% of the letters of aa2f15796 and aa2f25379, and about 38&nbsp;% of the letters of the aa2fr words, are <b>forced</b>, read from left to right: the two other letters would complete an abelian square that ends there. The lag of that abelian square has median 3, but it reaches 6058 in aa2f25379.</li>
+<li>Seen in the whole word, every letter is forced. Changing any single letter that lies at least two places from both ends creates an abelian square, in all nine words.</li>
+<li>Each word is determined by its <b>choice code</b>, the sequence of decisions at the letters that are not forced from the left. For aa2f25379 the code has 13757 digits, about 1.76&nbsp;kB, and it does not compress at all. So the visible structure of these words lies in the forcing, and their free decisions look like coin flips.</li>
+<li>Three ideas gave negative results: a search that keeps the lag field away from 0, a hidden interleaving of simpler words, and a self-similarity of the field that a uniform morphism would create.</li>
+<li>The page stores only the choice codes and decodes all nine words in the browser. The music plays runs <span class="w">x</span>, <span class="w">xx</span>, <span class="w">xxx</span> as notes of length 1, 2 and 3, forced letters softly and chosen letters louder, and it shows the letters as they are played. The four-letter abelian square-free word g<sub>85</sub><sup>2</sup>(a) and pasted DNA or RNA sequences can be played in the same way.</li>
+</ol></div>
+
+<h2>1 · The lag field: a two-dimensional object behind each word</h2>
+<p>Let <span class="nw"><i>w</i>&nbsp;= <i>x</i><sub>0</sub><i>x</i><sub>1</sub>⋯<i>x</i><sub><i>N</i>−1</sub></span>. For a starting position <i>t</i> and a lag <i>n</i> with <span class="nw"><i>t</i>&nbsp;+ 2<i>n</i>&nbsp;≤ <i>N</i></span>, the factor <span class="nw"><i>x</i><sub><i>t</i></sub>⋯<i>x</i><sub><i>t</i>+2<i>n</i>−1</sub></span> of length 2<i>n</i> splits into the halves</p>
+<div class="eq"><span class="nw"><i>u</i>&nbsp;= <i>x</i><sub><i>t</i></sub>⋯<i>x</i><sub><i>t</i>+<i>n</i>−1</sub>&nbsp;&nbsp;and&nbsp;&nbsp;<i>v</i>&nbsp;= <i>x</i><sub><i>t</i>+<i>n</i></sub>⋯<i>x</i><sub><i>t</i>+2<i>n</i>−1</sub>.</span></div>
+<p>We write |<i>v</i>|<sub>a</sub> for the number of letters <span class="w a">a</span> in <i>v</i>, and similarly for the other letters and for <i>u</i>. The three differences</p>
+<div class="eq"><span class="nw"><i>d</i><sub>a</sub>&nbsp;= |<i>v</i>|<sub>a</sub>&nbsp;− |<i>u</i>|<sub>a</sub>,&nbsp;&nbsp;&nbsp;<i>d</i><sub>b</sub>&nbsp;= |<i>v</i>|<sub>b</sub>&nbsp;− |<i>u</i>|<sub>b</sub>,&nbsp;&nbsp;&nbsp;<i>d</i><sub>c</sub>&nbsp;= |<i>v</i>|<sub>c</sub>&nbsp;− |<i>u</i>|<sub>c</sub></span></div>
+<p>tell how many more letters of each kind the second half has than the first. They depend on <i>t</i> and <i>n</i>, and together they form the vector <span class="nw"><i>D</i><sub><i>n</i></sub>(<i>t</i>)&nbsp;= (<i>d</i><sub>a</sub>, <i>d</i><sub>b</sub>, <i>d</i><sub>c</sub>)</span>, which is the Parikh vector of <i>v</i> minus the Parikh vector of <i>u</i>. The factor <i>uv</i> is an abelian square exactly when all three differences are 0. Since both halves have <i>n</i> letters, the differences always sum to 0, so two numbers would suffice. We therefore place the vector in the plane as the complex number</p>
+<div class="eq"><span class="nw"><i>z</i><sub><i>n</i></sub>(<i>t</i>)&nbsp;= <i>d</i><sub>a</sub>&nbsp;+ <i>d</i><sub>b</sub>&nbsp;ω&nbsp;+ <i>d</i><sub>c</sub>&nbsp;ω<sup>2</sup>,&nbsp;&nbsp;&nbsp;ω&nbsp;= e<sup>2π<span class="iu">i</span>/3</sup>&nbsp;= −1/2&nbsp;+ (√3/2)&nbsp;<span class="iu">i</span>,</span></div>
+<p>where the upright <span class="iu">i</span> is the imaginary unit; it is never an index in this note. The three letters point in three directions 120° apart: an extra <span class="w a">a</span> in <i>v</i> pushes <i>z</i> to the right, an extra <span class="w b">b</span> up and to the left, an extra <span class="w c">c</span> down and to the left. The point <span class="nw"><i>z</i><sub><i>n</i></sub>(<i>t</i>)</span> lies in the hexagonal lattice, it loses no information about <i>D</i><sub><i>n</i></sub>(<i>t</i>), and the shortest non-zero points have length √3. For example, aa2f25379 begins with <span class="w">bccaabbbcb</span>. For <span class="nw"><i>t</i>&nbsp;= 0</span> and <span class="nw"><i>n</i>&nbsp;= 4</span> we have <span class="nw"><i>u</i>&nbsp;= bcca</span> and <span class="nw"><i>v</i>&nbsp;= abbb</span>, so <span class="nw">(<i>d</i><sub>a</sub>, <i>d</i><sub>b</sub>, <i>d</i><sub>c</sub>)&nbsp;= (0, 2, −2)</span> and <span class="nw"><i>z</i><sub>4</sub>(0)&nbsp;= 2ω&nbsp;− 2ω<sup>2</sup>&nbsp;= 2√3&nbsp;<span class="iu">i</span></span>, a point straight up from 0.</p>
+<p>The <b>lag field</b> of <i>w</i> is the triangle of all these points, <span class="nw">(<i>n</i>, <i>t</i>)&nbsp;↦ <i>z</i><sub><i>n</i></sub>(<i>t</i>)</span> for <span class="nw"><i>n</i>&nbsp;≥&nbsp;1</span> and <span class="nw">0&nbsp;≤ <i>t</i>&nbsp;≤ <i>N</i>&nbsp;− 2<i>n</i></span>. Row <i>n</i> has <span class="nw"><i>N</i>&nbsp;− 2<i>n</i>&nbsp;+ 1</span> entries, so the rows get shorter as the lag grows, and the last row has lag <span class="nw">⌊<i>N</i>/2⌋</span>.</p>
+<div class="thm"><b class="h">Reformulation</b> A ternary word is aa2f if and only if its lag field takes the value 0 in no row <span class="nw"><i>n</i>&nbsp;≥&nbsp;2</span>.</div>
+<p>The bottom row is the word itself: <span class="nw"><i>z</i><sub>1</sub>(<i>t</i>)</span> is the jump from the letter <i>x</i><sub><i>t</i></sub> to <i>x</i><sub><i>t</i>+1</sub>, and it vanishes exactly at the allowed repetitions <span class="w">xx</span>. So the word is a projection of the field to its edge, in the sense asked for in the plan of this note. The field is also a <b>multiplexed</b> signal. When the start moves from <i>t</i> to <span class="nw"><i>t</i>&nbsp;+ 1</span>, the first half loses <i>x</i><sub><i>t</i></sub> and gains <i>x</i><sub><i>t</i>+<i>n</i></sub>, and the second half loses <i>x</i><sub><i>t</i>+<i>n</i></sub> and gains <i>x</i><sub><i>t</i>+2<i>n</i></sub>. So every row moves by a small step,</p>
+<div class="eq"><span class="nw"><i>z</i><sub><i>n</i></sub>(<i>t</i>+1)&nbsp;− <i>z</i><sub><i>n</i></sub>(<i>t</i>)&nbsp;= ε(<i>x</i><sub><i>t</i>+2<i>n</i></sub>)&nbsp;− 2ε(<i>x</i><sub><i>t</i>+<i>n</i></sub>)&nbsp;+ ε(<i>x</i><sub><i>t</i></sub>),&nbsp;&nbsp;&nbsp;ε(a)&nbsp;= 1, ε(b)&nbsp;= ω, ε(c)&nbsp;= ω<sup>2</sup>.</span></div>
+<p>Row <i>n</i> is therefore a walk in the hexagonal plane that reads the same letter stream through three taps at distances 0, <i>n</i> and 2<i>n</i>. About <span class="nw"><i>N</i>/2</span> such walks run in parallel, one channel for each lag, and an aa2f word must keep all of them off the origin. The difficulty of the problem is that one stream of decisions has to serve all channels at once.</p>
+
+<h3>Phase portraits</h3>
+<p>A <b>phase portrait</b> draws each value of the field as one coloured pixel. The pixel of the start <i>t</i> and the lag <i>n</i> stands for the factor <i>uv</i> of length 2<i>n</i> that begins at <i>x</i><sub><i>t</i></sub>. The horizontal axis is the start <i>t</i>, from 0 at the left to <i>N</i> at the right. The vertical axis is the lag <i>n</i>, on a logarithmic scale from 1 at the bottom to <span class="nw"><i>N</i>/2</span> at the top. Since row <i>n</i> ends at <span class="nw"><i>t</i>&nbsp;= <i>N</i>&nbsp;− 2<i>n</i></span>, the picture is a triangle whose right side is curved by the logarithmic scale.</p>
+<p>The <b>hue</b> of a pixel is the direction of <span class="nw"><i>z</i><sub><i>n</i></sub>(<i>t</i>)</span> in the plane, that is, which letters the second half <i>v</i> has in excess, as shown in the colour wheel below. The <b>lightness</b> shows the distance from 0 compared with its typical size at that lag, <span class="nw">|<i>z</i><sub><i>n</i></sub>(<i>t</i>)|/√<i>n</i></span>: pale pixels are far from an abelian square and dark pixels close to one. A black pixel is an abelian square. The word aa2f25379 has 25379 starts, and its picture is 1100 pixels wide, so each pixel covers about 23 starts and shows the one that is closest to 0.</p>
+<figure class="portrait"><div class="frame">{{PORTRAIT_aa2f25379}}</div>
+<figcaption>The lag field of aa2f25379: 25379 starts, lags from 1 to 12689. The black band at the bottom is the row of lag 1, where the allowed repetitions <span class="w">xx</span> are abelian squares of period 1; since each pixel covers about 23 starts, almost every pixel of that row contains one. No pixel above that row is black. The small lags fill several rows of pixels each, because of the logarithmic scale.</figcaption></figure>
+<div class="grid2">
+<figure class="portrait"><div class="frame">{{PORTRAIT_aa2fr3268}}</div><figcaption>The aa2fr word of length 3268.</figcaption></figure>
+<figure class="portrait"><div class="frame">{{PORTRAIT_random3268}}</div><figcaption>A random ternary word of the same length. The black pixels are abelian squares; they occur at every lag.</figcaption></figure>
+</div>
+<figure class="wheelfig">{{WHEEL}}<figcaption>The colour wheel: the hue tells which letters the second half <i>v</i> has more of, or fewer of, than the first half <i>u</i>. The example <span class="nw"><i>z</i><sub>4</sub>(0)&nbsp;= 2√3&nbsp;<span class="iu">i</span></span> above, with two more <span class="w b">b</span> and two fewer <span class="w c">c</span>, points straight up and gets a yellowish green.</figcaption></figure>
+<p>Three features stand out.</p>
+<ul>
+<li><b>Fans of fixed centre.</b> The colour is nearly constant along the curves <span class="nw"><i>t</i>&nbsp;+ <i>n</i>&nbsp;= <i>c</i></span>, on which the two halves meet at the same point <i>c</i> of the word. For a fixed centre <i>c</i>, growing the lag by one adds one letter at each outer end of <i>uv</i>. This moves the point by at most two unit steps, while its distance from 0 grows like&nbsp;√<i>n</i>. So the field is best read outwards from a centre, as in the note on the long near miss <a href="https://algebra.fi/keranen/research/web271126/TheLongNearMiss_cU4975bV4975a_InAa2f25379-MirroredParikhDifferences.html"><span class="nw">c&nbsp;<i>u</i><sub>4975</sub>&nbsp;b&nbsp;<i>v</i><sub>4975</sub>&nbsp;a</span></a>. An abelian square is a fan that returns to 0, that is, three points of the Parikh path in arithmetic progression, as in the view of Dekking&nbsp;[4].</li>
+<li><b>Near misses at many lags.</b> A <b>near miss</b> is a factor <i>uv</i> with <span class="nw">|<i>z</i><sub><i>n</i></sub>(<i>t</i>)|&nbsp;= √3</span>, the smallest possible non-zero value. Then <i>v</i> has one letter more of one kind and one letter fewer of another, and exchanging one such letter of <i>v</i> for the other gives an abelian square. In aa2f25379 near misses occur at every lag from 2 to 709, at 913 of the lags up to 1000 and at 1804 of all 12688 lags from 2 upwards. In aa2f15796 they occur at 1401 of the 7897 lags from 2 upwards, and in aa2fr3268 at 403 of the 1633 such lags.</li>
+<li><b>Repulsion at small lags, random growth at large lags.</b> The chart below compares the root mean square of <span class="nw">|<i>z</i><sub><i>n</i></sub>|</span> over all starts with a random word. At lags up to about 50, the root mean square is 5 to 26&nbsp;% larger for the long words than for the random word. From about lag 20 to lag <span class="nw"><i>N</i>/8</span>, a least-squares fit of the growth exponent gives 0.58 for aa2f25379, 0.52 for aa2f15796, 0.44 for aa2fr3268 and 0.51 for the random word. So at large lags the words behave like random walks, and they avoid abelian squares with small margins rather than by a systematic drift.</li>
+</ul>
+<figure><div class="frame">{{GROWTH}}</div><figcaption>Root mean square of <span class="nw">|<i>z</i><sub><i>n</i></sub>(<i>t</i>)|</span> over all starts <i>t</i>, against the lag <i>n</i>, on log-log axes. The dashed curve is a random ternary word of length 25379.</figcaption></figure>
+
+<h3>Is the field self-similar?</h3>
+<p>For a fixed point of a <i>k</i>-uniform morphism with Parikh matrix <i>M</i>, the field is exactly self-similar: <span class="nw"><i>D</i><sub><i>kn</i></sub>(<i>kt</i>)&nbsp;= <i>M</i>&nbsp;<i>D</i><sub><i>n</i></sub>(<i>t</i>)</span>. In the complex picture, this is a real-linear map <span class="nw"><i>z</i>&nbsp;↦ α<i>z</i>&nbsp;+ β<i>z̄</i></span> with complex constants α and β. If a long aa2f word were a projection of a morphic word, traces of such a relation should remain. We fitted α and β by least squares between rows <i>n</i> and <i>kn</i>, for <span class="nw"><i>n</i>&nbsp;∈ {3, 5, 8, 13, 21, 34}</span>, every scale <span class="nw"><i>k</i>&nbsp;= 2, …, 13</span> and every offset <i>s</i>, that is, comparing <span class="nw"><i>z</i><sub><i>n</i></sub>(<i>t</i>)</span> with <span class="nw"><i>z</i><sub><i>kn</i></sub>(<i>kt</i>&nbsp;+ <i>s</i>)</span>. For the fixed point of the 5-uniform morphism a&nbsp;→ aabcb, b&nbsp;→ bbcac, c&nbsp;→ ccaba, the test finds the relation with residual 0 and <span class="nw">α&nbsp;= e<sup>π<span class="iu">i</span>/3</sup></span>. For aa2f25379 the relative residual is at least 0.995 for every <i>k</i> and <i>s</i>, the same as for a random word. So aa2f25379 shows no trace of a uniform morphism of length at most 13.</p>
+
+<h2>2 · Forced letters and the choice code</h2>
+<p>In this section we read a word from left to right, the way a search builds it, and we look at the prefix only. At the position <i>j</i> we ask which letters keep the prefix <span class="nw"><i>x</i><sub>0</sub>⋯<i>x</i><sub><i>j</i></sub></span> aa2f. Only the abelian squares that end at the new letter <i>x</i><sub><i>j</i></sub> need to be checked, that is, the factors with <span class="nw"><i>t</i>&nbsp;+ 2<i>n</i>&nbsp;= <i>j</i>&nbsp;+ 1</span> and <span class="nw"><i>z</i><sub><i>n</i></sub>(<i>t</i>)&nbsp;= 0</span>. A letter is <b>forced</b> if only one letter is possible there, and it is a <b>choice</b> if two or three letters are possible. The letters after <i>x</i><sub><i>j</i></sub> play no role here; the next subsection but one looks at the whole word. We use the aa2f rule for all words, so for the aa2fr words some choices are in fact forced by the rule on runs.</p>
+<div class="tw"><table class="t">
+<tr><th>word</th><th class="n">length</th><th class="n">forced</th><th class="n">two letters possible</th><th class="n">three letters possible</th><th class="n">digits in the choice code</th></tr>
+{{FREEDOM_ROWS}}
+</table></div>
+<p>No position has zero possible letters, of course, since the words exist. Almost half of the letters of the two aa2f words are forced, so a long aa2f word is only half free. Which lag does the forcing? For each excluded letter we take the smallest lag <i>n</i> of an abelian square that it would complete.</p>
+<figure><div class="frame">{{HIST}}</div><figcaption>Smallest forcing lag of the {{HIST_TOTAL}} excluded letters in aa2f25379. The last bar collects the {{HIST_TAIL}} cases with lag 40 or more.</figcaption></figure>
+<p>The median forcing lag is 3, 90&nbsp;% are at most 18, and 99&nbsp;% are at most 306; the largest is 6058. So the forcing is mostly local, but {{TAILPCT}}&nbsp;% of the excluded letters are excluded only by lags of 40 or more. These long-range constraints are the ones a local rule or a short look-ahead cannot foresee, and they are a reason why the searches meet dead ends far from the place where the wrong choice was made.</p>
+
+<h3>The choice code</h3>
+<p>We write down, at each choice, the index of the chosen letter among the possible ones in the order <span class="w a">a</span>, <span class="w b">b</span>, <span class="w c">c</span>. This <b>choice code</b> determines the word, since the forced letters can be recomputed. The code of aa2f25379 has 13212 binary digits and 545 ternary ones, about 14076 bits or 0.555 bits per letter. The general compressor lzma packs the word itself into 3836 bytes, while the choice code needs only about 1760 bytes. The binary digits are balanced, with 48.5&nbsp;% ones, and lzma cannot shorten them: packed into bytes, they give the same lzma output length as the same number of random bytes, 1556 bytes for aa2f25379. The same holds for aa2fr3268.</p>
+<p>This is a strong statement about where the structure of these words lies. Everything that can be seen in them, such as the molecules <span class="w">x</span>, <span class="w">xx</span>, <span class="w">xxx</span>, the fans of the lag field or the near misses, is produced by the forcing. The remaining decisions look like coin flips. Of course, these decisions are not free: most choice codes die soon. A systematic construction would have to explain which of the coin flips survive, and nothing in the surviving codes shows a pattern that a compressor can find.</p>
+
+<h3>Changing one letter in place</h3>
+<p>The forcing above looks only at the prefix. In the whole word a letter is constrained from both sides, and the following question arises: if we change one letter in its place and keep all the others, does the word always get an abelian square of period at least 2? We can answer it exactly for every position and both other letters.</p>
+<p>Changing <i>x</i><sub><i>p</i></sub> from the letter <i>x</i> to the letter <i>y</i> affects only the factors <i>uv</i> that contain the position <i>p</i>. If <i>p</i> lies in <i>u</i>, the first half gains a <i>y</i> and loses an <i>x</i>, so the vector <span class="nw"><i>D</i>&nbsp;= ψ(<i>v</i>)&nbsp;− ψ(<i>u</i>)</span> changes by <span class="nw"><i>e</i><sub><i>x</i></sub>&nbsp;− <i>e</i><sub><i>y</i></sub></span>; here <i>e</i><sub><i>x</i></sub> is the Parikh vector of the single letter <i>x</i>. If <i>p</i> lies in <i>v</i>, the vector changes by <span class="nw"><i>e</i><sub><i>y</i></sub>&nbsp;− <i>e</i><sub><i>x</i></sub></span>. So the change creates an abelian square exactly when some near miss with <span class="nw"><i>D</i>&nbsp;= <i>e</i><sub><i>y</i></sub>&nbsp;− <i>e</i><sub><i>x</i></sub></span> has <i>p</i> in its first half, or some near miss with <span class="nw"><i>D</i>&nbsp;= <i>e</i><sub><i>x</i></sub>&nbsp;− <i>e</i><sub><i>y</i></sub></span> has <i>p</i> in its second half. We list all near misses of the word, mark the positions that each of them covers in its two halves, and read off which changes survive. On pieces of 250 to 300 letters we checked this method against a direct test of all <span class="nw">2<i>N</i></span> changed words.</p>
+<div class="tw"><table class="t">
+<tr><th>word</th><th class="n">length</th><th class="n">near misses</th><th class="n">changes tested</th><th class="n">changes without an abelian square</th><th>the surviving change</th></tr>
+{{MUTATION_ROWS}}
+</table></div>
+<div class="thm"><b class="h">Result</b> In all nine words, every single-letter change at a position that is at least two places from both ends creates an abelian square of period at least 2. Only three changes in all survive, at the positions 1, 2 and 3267 counted from 1, and each of them only makes or lengthens a run at the end: <span class="w">b</span>ccaabbb&nbsp;→ <span class="w">c</span>ccaabbb in aa2f25379, a<span class="w">b</span>accbbb&nbsp;→ a<span class="w">a</span>accbbb in aa2f15796, and …cacb<span class="w">a</span>b&nbsp;→ …cacb<span class="w">b</span>b in aa2fr3268.</div>
+<p>So, seen in the whole word, the letters of these words are rigid: each interior letter is the only letter that fits in its place, even though, read from the left, about half of them were free choices. The near misses do this work. The 147863 near misses of aa2f25379 cover every interior position with both kinds of change, and so every letter is held in place by factors on both sides. This rigidity is one more reason why the words cannot be repaired locally when they meet a dead end. The test uses the aa2f rule; for the aa2fr words the rule on runs excludes even more changes. The program is <code>mutation.py</code>.</p>
+<p><b>Four letters.</b> The same questions can be asked for abelian square-free words over four letters, where also deletions and insertions of letters are natural to study. Carpi built uniform abelian square-free endomorphisms and substitutions on the structure of g<sub>85</sub> [6, 7]. Their image words are very long. With them he proved that the number of abelian square-free words of each length grows exponentially, and that the monoid of uniform abelian square-free endomorphisms of the free monoid over four letters is not finitely generated. The substitution σ<sub>109</sub> gives exponential growth with image words of length 109 [8]. Letter changes in these four-letter words, including those already observed, will be treated in a separate working note.</p>
+
+<h3>The ends of the words</h3>
+<p>The table shows, for each letter, the lags of the abelian squares that it would complete if it were added at the right end or at the left end of the word. A dash means that the letter can be added by the aa2f rule. This happens only at ends of aa2fr words, which were found under the stricter aa2fr rule; for instance, aa2fr2500 ends with <span class="w">cc</span>, and an added <span class="w a">a</span> would leave a run of exactly two letters.</p>
+<div class="tw"><table class="t">
+<tr><th>word</th><th>right end: <span class="w a">a</span></th><th><span class="w b">b</span></th><th><span class="w c">c</span></th><th>left end: <span class="w a">a</span></th><th><span class="w b">b</span></th><th><span class="w c">c</span></th></tr>
+{{KILL_ROWS}}
+</table></div>
+<p>Small lags such as 2 to 20 and large lags such as 1013 or 1347 block the ends together. The large lags show that the obstructions at the ends involve letters far away from the ends.</p>
+
+<h2>3 · Compact pictures of the long words</h2>
+<p>Below, each word is drawn as a mosaic with one cell per letter, row by row. The colour is the letter, and its strength is the number of possible letters at that position: pale for forced letters, medium for two possible letters, dark for three. The words are not stored in this page. They are decoded from their choice codes in your browser, and the result is checked against checksums of the original words.</p>
+<p id="decodeStatus">Decoding …</p>
+<div class="legend"><span><i class="sw" style="background:var(--la);opacity:.3"></i>forced <span class="w a">a</span></span><span><i class="sw" style="background:var(--la);opacity:.78"></i>chosen among two</span><span><i class="sw" style="background:var(--la);filter:brightness(.8)"></i>chosen among three</span><span>and similarly for <span class="w b">b</span> and <span class="w c">c</span></span></div>
+{{MOSAICS}}
+<h3>The choice codes as pictures</h3>
+<p>The choice code of a word is drawn with one cell per digit: background for 0, ink for 1 and violet for 2. These square pictures are complete descriptions of the words, about half as many cells as the mosaics, and they look like noise, which is the content of section&nbsp;2.</p>
+<div class="grid2">{{CODES}}</div>
+
+<h2>4 · Listening to the words</h2>
+<p>The music follows the structure found above. The notes are the runs <span class="w">x</span>, <span class="w">xx</span>, <span class="w">xxx</span> of the word, which last one, two or three steps, so the aa2fr words, which have no runs of length 2, have a rhythm of their own. The letters <span class="w a">a</span>, <span class="w b">b</span>, <span class="w c">c</span> are the root, the third and the fifth of the current chord, in the octave nearest to the previous note. The chord changes every eight notes and depends on the last 24 letters: D major when <span class="w a">a</span> dominates, B minor for <span class="w b">b</span>, G major for <span class="w c">c</span>, and A major when the three letters are nearly balanced. So the Parikh vector of a moving window is heard as harmony. Forced letters, in the sense of section&nbsp;2, are played softly, chosen letters louder, and a choice among three letters adds a small bell an octave higher.</p>
+<p>The strip under the controls shows the letters around the one that sounds, which is framed in the middle; underlined letters are choices. The position slider moves to any place in the word, also while the music plays. The tempo counts beats of two letters per minute, from 60 to 780, so the fastest setting plays 26 letters per second. The music loops at the end of the word; the small round button at the lower right keeps it under control while you scroll.</p>
+<p>The list of words also contains <span class="nw">g<sub>85</sub><sup>2</sup>(a)</span>, that is, <span class="nw">g<sub>85</sub>(g<sub>85</sub>(a))</span>, where g<sub>85</sub> is the 85-uniform abelian square-free morphism over four letters [5]; it is a word of 7225 letters. Here <span class="w d">d</span> is the sixth of the chord, and a letter counts as forced when the three other letters would complete an abelian square of any period ending there. Since g<sub>85</sub><sup>2</sup>(a) has no abelian squares at all, its runs are single letters, and its rhythm is even.</p>
+<div class="player">
+  <div class="row">
+    <button id="mPlay" type="button">Play</button>
+    <label>Word <select id="mWord">{{OPTIONS}}<option value="g85">g85²(a), four letters</option><option value="pasted" disabled>your sequence (below)</option></select></label>
+    <label>Tempo <input id="mTempo" type="range" min="60" max="780" step="10" value="200"> <span id="mTempoV">200</span></label>
+    <label>Volume <input id="mVol" type="range" min="0" max="1" step="0.01" value="0.6"></label>
+  </div>
+  <div class="row seekrow"><label for="mSeek">Position</label><input id="mSeek" type="range" min="0" max="1927" value="0"><span id="mPos"></span></div>
+  <div id="mStrip" class="strip" aria-live="off"></div>
+</div>
+<p>Browsers start sound only after a click, so the music cannot begin by itself when the page opens.</p>
+
+<h3>DNA and RNA</h3>
+<p>The same method applies to any sequence over at most four letters. For DNA and RNA we map A, C, G and T (or U) to the root, the third, the fifth and the sixth of the chord, and the runs again give the rhythm. Biological sequences are full of abelian squares; any short tandem repeat is one. So we use the bell for a different purpose: it marks each letter at which an abelian square of period at least 2 ends. Long passages without bells are then audible as long factors without abelian squares, and the page also reports the longest one. Paste a sequence below; the analysis takes the first 12000 letters. Two buttons below the box load ready-made sequences. The first is the human insulin gene INS on chromosome 11, the 1431 letters of the record NC_000011.10:c2161209-2159779 of the reference assembly GRCh38.p14, with its exons and introns. The second makes a random RNA sequence for comparison. FASTA header lines are ignored, and letters other than A, C, G, T and U are left out and reported.</p>
+<div class="dna">
+  <textarea id="dnaIn" placeholder="Paste a DNA or RNA sequence, for example from a FASTA file without its header line"></textarea>
+  <div class="row" style="margin-top:8px;display:flex;gap:10px"><button id="dnaGo" type="button">Analyse and load into the player</button><button id="dnaInsulin" type="button">Human insulin gene (INS), 1431 letters</button><button id="dnaRandom" type="button">Random RNA, 600 letters</button></div>
+  <div id="dnaOut"></div>
+</div>
+
+<h2>5 · Three ideas that did not help</h2>
+<h3>A search that keeps the field away from 0</h3>
+<p>If dead ends come from rows of the field that drift close to 0, a search that prefers letters keeping the rows far from 0 might go further. We wrote a depth-first search in C with three letter orders: random; one-step look-ahead, which prefers the letter after which most letters remain possible; and look-ahead with a pressure term, which in addition counts the lags where the field is within one or two steps of 0. Each run had a budget of 10<sup>7</sup> nodes, with 12 random seeds.</p>
+<div class="tw"><table class="t">
+<tr><th>letter order</th><th class="n">median longest word</th><th class="n">mean</th><th class="n">largest</th></tr>
+{{DFS_ROWS}}
+</table></div>
+<p>The spread between seeds is much larger than the differences between the orders. Local guidance does not help, which agrees with the long forcing lags of section&nbsp;2: the decisions that cause a dead end are made far before the dead end, where no local measure can see them.</p>
+<h3>Hidden interleaving</h3>
+<p>A multiplexed construction could interleave several simpler words. We counted abelian squares of periods 2 to 60 in the decimations <span class="nw"><i>x</i><sub><i>r</i></sub><i>x</i><sub><i>r</i>+<i>k</i></sub><i>x</i><sub><i>r</i>+2<i>k</i></sub>⋯</span> of aa2f25379 for <span class="nw"><i>k</i>&nbsp;= 2, …, 7</span>. They contain 1300 to 1500 occurrences per 1000 letters, as many as decimations of a random word; for <span class="nw"><i>k</i>&nbsp;= 3</span> they contain even more, since the runs <span class="w">xxx</span> collapse. So the long words are not interleavings of words with few abelian squares.</p>
+<h3>Self-similarity</h3>
+<p>The test of section&nbsp;1 found no relation between rows <i>n</i> and <i>kn</i> of the field. A projection of a uniform morphic word would leave such a relation, so if an infinite aa2f word is morphic, its morphism is not visible in the words found so far, or it is not uniform.</p>
+
+<h2>6 · Where to go from here</h2>
+<ul>
+<li><b>Grow the field, not the word.</b> The lag field suggests searching for words from a centre outwards, two letters at a time, one at each end. Every new pair extends all fans of the centre at once, and the near-miss structure of section&nbsp;1 becomes a local constraint. The long near miss in aa2f25379 is an example of this geometry.</li>
+<li><b>Propagate the forcing.</b> Since almost half of the letters are forced, constraint propagation, as in a SAT solver, could detect dead ends long before a depth-first search meets them. A forced letter at position <i>j</i> depends on the positions <span class="nw"><i>j</i>&nbsp;− <i>n</i></span> and <span class="nw"><i>j</i>&nbsp;− 2<i>n</i></span>, so the forcing forms a directed graph whose long edges are exactly the long-range constraints.</li>
+<li><b>Look for a field with a symmetry.</b> A construction from first principles would give a field with some exact symmetry, for instance the self-similarity of a non-uniform morphism or a periodicity modulo a lattice. A search can be restricted to such fields, and the phase portraits show at once whether a candidate keeps away from 0.</li>
+<li><b>Listen for structure.</b> The rhythm of runs and the harmony of Parikh windows let us compare words by ear. The same player can compare an aa2f word with a word that has abelian squares of period more than 5 only, such as the words of Rao and Rosenfeld&nbsp;[2].</li>
+</ul>
+
+<h2>7 · Programs</h2>
+<p>The programs are in the folder <code>research_phase_field</code>. The Python programs need numpy and Pillow. <code>field.py</code> computes the lag field, <code>portrait.py</code> draws the phase portraits, <code>run1.py</code>, <code>run2.py</code> and <code>run3.py</code> count zeros, row windings and plaquette vortices of the field, <code>growth.py</code> measures its growth, <code>selfsim.py</code> is the self-similarity test, <code>freedom.py</code> and <code>forcing.py</code> compute the forced letters, the forcing lags and the ends, <code>choicecode.py</code> encodes and decodes the choice codes, <code>decim.py</code> is the interleaving test, <code>mutation.py</code> tests all single-letter changes, <code>deletion_g85.py</code> tests single-letter deletions in g<sub>85</sub><sup>3</sup>(a), and <code>guided_dfs.c</code> is the guided depth-first search. The page script <code>page.js</code> contains the decoder and the music; <code>test_decode.js</code> checks the decoder with node, and <code>build_page.py</code> builds this page.</p>
+<p>A remark on the vortices: the discrete winding of the field around a cell of four neighbouring values is not well defined at small lags, where neighbouring values are often opposite. Most of the plaquette vortices that <code>run3.py</code> counts are of this kind, so we do not use them in this note.</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>S. Mäkelä, <i>Patterns in words</i> (in Finnish), M.Sc. thesis, University of Turku, 2002.</li>
+  <li>M. Rao, M. Rosenfeld, Avoidability of long <i>k</i>-abelian repetitions, Mathematics of Computation 85 (2016), <a href="http://dx.doi.org/10.1090/mcom/3085">doi:10.1090/mcom/3085</a>.</li>
+  <li>V. Keränen, A. Gavrilenko, J. Huhta, Aa2f words over 3 letters of lengths 15796 and 25379, and special aa2fr cases of lengths 1928 to 3268, web page, <a href="https://www.algebra.fi/keranen/research/web110117/aa2f15796_aa2f25379_aa2fr1928+More.html">algebra.fi/keranen/research/web110117</a>.</li>
+  <li>F. M. Dekking, Strongly non-repetitive sequences and progression-free sets, Journal of Combinatorial Theory, Series A 27 (1979) 181–185.</li>
+  <li>V. Keränen, Abelian squares are avoidable on 4 letters, in: Automata, Languages and Programming (ICALP 1992), Lecture Notes in Computer Science 623, Springer, 1992, 41–52.</li>
+  <li>A. Carpi, On the number of abelian square-free words on four letters, Discrete Applied Mathematics 81 (1998) 155–167, <a href="https://doi.org/10.1016/S0166-218X(97)88002-X">doi:10.1016/S0166-218X(97)88002-X</a>.</li>
+  <li>A. Carpi, On abelian squares and substitutions, Theoretical Computer Science 218 (1999) 61–81, <a href="https://doi.org/10.1016/S0304-3975(98)00250-3">doi:10.1016/S0304-3975(98)00250-3</a>.</li>
+  <li>V. Keränen, A powerful abelian square-free substitution over 4 letters, Theoretical Computer Science 410 (2009) 3893–3900, <a href="https://doi.org/10.1016/j.tcs.2009.05.027">doi:10.1016/j.tcs.2009.05.027</a>.</li>
+</ol>
+
+<footer>Working notes, 3–4 December 2026. The computations were done with Python, numpy, C and JavaScript; the sound is made with the Web Audio interface of the browser.</footer>
+</div>
+<div id="mini" hidden><button id="miniPlay" type="button" aria-label="Play">▶</button><span id="miniTxt"></span></div>
+<script>
+const WORDS = {{WORDS_JSON}};
+{{SCRIPT}}
+</script>
+</body>
+</html>
