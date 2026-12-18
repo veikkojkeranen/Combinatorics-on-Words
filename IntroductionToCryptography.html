@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduction to Cryptography</title>
+<meta name="description" content="salausmenetelmät - oppimateriaali, Keränen, Teeriaho 2024">
+<meta name="keywords" content="jaollisuus, Eukleideen algoritmi, kongruenssit, Eulerin ja Fermat'n lauseet, salaus, salakirjoitus, kryptologia, tietoturva, salausmenetelmät">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+  :root{
+    --bg:#FBFBF8; --ink:#1D2230; --ink-soft:#505769; --ink-faint:#80869A; --rule:#D9DBD2;
+    --accent:#2F4F8A; --panel:#F1F2EC; --card:#FFFFFF; --hover:#F6F4FC; --hl:#7A5FC8;
+    --la:#e74c3c; --lb:#27ae60; --lc:#f1c40f; --ld:#2980b9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#15171E; --ink:#E7E8E2; --ink-soft:#B0B5C4; --ink-faint:#7C8296; --rule:#33374A;
+      --accent:#8FAAE6; --panel:#1E212B; --card:#1A1D26; --hover:#22203A; --hl:#C9B8FF;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#15171E; --ink:#E7E8E2; --ink-soft:#B0B5C4; --ink-faint:#7C8296; --rule:#33374A;
+    --accent:#8FAAE6; --panel:#1E212B; --card:#1A1D26; --hover:#22203A; --hl:#C9B8FF;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"STIX Two Text",Cambria,"Times New Roman",serif; font-size:18px; line-height:1.55; }
+  .page{ max-width:1120px; margin:0 auto; padding:48px 16px 80px; }
+  a{ color:var(--accent); }
+
+  /* header */
+  .stripe{ display:flex; height:6px; border-radius:3px; overflow:hidden; margin-bottom:26px; max-width:220px; }
+  .stripe i{ flex:1; } .stripe i:nth-child(1){background:var(--la)} .stripe i:nth-child(2){background:var(--lb)} .stripe i:nth-child(3){background:var(--lc)} .stripe i:nth-child(4){background:var(--ld)}
+  .kicker{ font-family:"JetBrains Mono",monospace; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
+  h1{ font-weight:600; font-size:clamp(1.8rem,4.6vw,2.6rem); line-height:1.12; margin:0 0 6px; text-wrap:balance; }
+  .sub{ font-style:italic; color:var(--ink-soft); font-size:1.15rem; margin:0 0 18px; }
+  .byline{ font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--ink-soft); display:flex; flex-wrap:wrap; gap:6px 16px; padding-top:14px; border-top:1px solid var(--rule); }
+  .byline b{ color:var(--ink); }
+
+  /* intro */
+  .intro{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:28px; margin:30px 0 10px; }
+  @media (max-width:820px){ .intro{ grid-template-columns:1fr; } }
+  .intro p{ margin:0 0 .9em; max-width:680px; }
+  .summary{ font-size:1.06rem; }
+  .facts{ background:var(--panel); border-radius:8px; padding:14px 18px; font-size:16px; align-self:start; }
+  .facts h2{ margin:0 0 8px; }
+  .facts dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 12px; }
+  .facts dt{ font-family:"JetBrains Mono",monospace; font-weight:700; font-size:14px; padding-top:2px; }
+  .facts dd{ margin:0; color:var(--ink-soft); }
+
+  /* nav + filter */
+  .tools{ position:sticky; top:0; z-index:5; background:var(--bg); padding:12px 0 10px; margin-top:22px; border-bottom:1px solid var(--rule); display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  .tools input{ flex:1 1 220px; min-width:0; font:15px system-ui,sans-serif; color:var(--ink); background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:7px 10px; }
+  .tools input:focus{ outline:2px solid var(--hl); outline-offset:1px; }
+  nav{ display:flex; flex-wrap:wrap; gap:6px; }
+  nav a{ font:13.5px system-ui,sans-serif; text-decoration:none; color:var(--ink); border:1px solid var(--rule); border-radius:999px; padding:3px 11px; background:var(--card); white-space:nowrap; }
+  nav a:hover{ border-color:var(--hl); color:var(--hl); }
+  #count{ font:13px system-ui,sans-serif; color:var(--ink-faint); }
+
+  /* sections */
+  section{ margin-top:40px; scroll-margin-top:110px; }
+  h2{ font-family:"JetBrains Mono",monospace; font-size:.82rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 6px; }
+  .lede{ color:var(--ink-soft); font-size:16px; margin:0 0 14px; max-width:760px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  .grid.wide{ grid-template-columns:repeat(auto-fill,minmax(440px,1fr)); }
+  @media (max-width:520px){ .grid, .grid.wide{ grid-template-columns:1fr; } }
+  .card{ position:relative; display:flex; flex-direction:column; gap:6px; background:var(--card); border:1px solid var(--rule); border-radius:8px; padding:14px 16px 12px; text-decoration:none; color:var(--ink); transition:border-color .15s, background .15s, transform .15s; }
+  .card:hover{ border-color:var(--hl); background:var(--hover); transform:translateY(-1px); }
+  .card:focus-visible{ outline:2px solid var(--hl); outline-offset:2px; }
+  .card .t{ font-weight:600; line-height:1.3; }
+  .card .d{ font-size:15.5px; color:var(--ink-soft); line-height:1.45; }
+  .card .m{ margin-top:auto; padding-top:4px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font:12.5px "JetBrains Mono",monospace; color:var(--ink-faint); }
+  .tag{ border:1px solid var(--rule); border-radius:4px; padding:0 6px; }
+  .feature{ grid-column:1 / -1; border-left:4px solid var(--hl); }
+  .feature .t{ font-size:1.12rem; }
+  .card.plain{ cursor:default; }
+  .card.plain:hover{ transform:none; }
+
+  /* link buttons inside plain cards */
+  .links{ margin-top:auto; padding-top:6px; display:flex; flex-direction:column; gap:6px; }
+  .row{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font:13px "JetBrains Mono",monospace; color:var(--ink-faint); }
+  .row .lab{ min-width:9.5em; }
+  .row a{ text-decoration:none; border:1px solid var(--rule); border-radius:999px; padding:1px 10px; color:var(--accent); background:var(--bg); }
+  .row a:hover{ border-color:var(--hl); color:var(--hl); }
+
+  /* chapter cards */
+  .chapter .head{ display:flex; gap:12px; align-items:baseline; }
+  .chapter .num{ font:700 1.5rem "JetBrains Mono",monospace; color:var(--accent); line-height:1; }
+  .chapter .t{ font-size:1.12rem; }
+  .chapter ol{ list-style:none; margin:2px 0 4px; padding:0; font-size:15.5px; color:var(--ink-soft); line-height:1.45; }
+  .chapter li{ display:grid; grid-template-columns:2.6em 1fr; padding:2px 0; }
+  .chapter li .sn{ font:13px "JetBrains Mono",monospace; color:var(--ink-faint); padding-top:2px; }
+
+  .hidden{ display:none !important; }
+  .empty{ color:var(--ink-faint); font-style:italic; }
+
+  footer{ margin-top:60px; padding-top:18px; border-top:1px solid var(--rule); font-size:15px; color:var(--ink-soft); }
+  footer p{ margin:0 0 .5em; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <p class="kicker">Lapland UAS · Course material</p>
+  <h1>Introduction to Cryptography – Part&nbsp;1</h1>
+  <p class="sub">Elementary number theory and algorithms</p>
+  <div class="byline"><b>Veikko Keränen, Jouko Teeriaho</b><span>Lapland UAS</span><span>2027</span><span>Part&nbsp;2 is <a href="https://jteeriaho.github.io/cryptolectures/">here</a></span></div>
+</header>
+
+<div class="intro">
+  <div>
+    <p class="summary">In Part&nbsp;1 we lay the number-theoretic foundations of cryptography: divisibility and primes, the Euclidean algorithm, congruences, and the theorems of Euler and Fermat, which make the quick computation of big powers possible.</p>
+    <p>Each chapter is available both as a Mathematica notebook (nb) and as a PDF file, together with its exercises. The whole of Part&nbsp;1 can also be downloaded as a single notebook or a single PDF file. Below the chapters we collect appendices on mathematical induction and groups, videos on group theory, and further reading on post-quantum cryptography, the Riemann hypothesis and the history of codebreaking.</p>
+  </div>
+  <aside class="facts">
+    <h2>In brief</h2>
+    <dl>
+      <dt>nb</dt><dd>Mathematica notebooks; they can be read with the free <a href="https://www.wolfram.com/player/">Wolfram Player</a></dd>
+      <dt>pdf</dt><dd>the same content as PDF files</dd>
+      <dt>Part&nbsp;2</dt><dd>continues the course at <a href="https://jteeriaho.github.io/cryptolectures/">jteeriaho.github.io/cryptolectures</a></dd>
+      <dt>suomeksi</dt><dd><a href="#fi">Salausmenetelmät osa&nbsp;1</a> in Finnish</dd>
+    </dl>
+  </aside>
+</div>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="Filter, e.g. congruence, groups, video, pdf" aria-label="Filter the links">
+  <nav aria-label="Sections">
+    <a href="#start">Getting started</a><a href="#chapters">Chapters 1–4</a><a href="#exercises">Exercises &amp; literature</a><a href="#appendices">Appendices</a><a href="#videos">Videos</a><a href="#pqc">Post-quantum</a><a href="#riemann">Riemann hypothesis</a><a href="#history">History</a><a href="#fi">Suomeksi</a>
+  </nav>
+  <span id="count" aria-live="polite"></span>
+</div>
+
+<section id="start">
+  <h2>Getting started</h2>
+  <div class="grid">
+    <a class="card" href="https://algebra.fi/keranen/Cryptography2024/cryptography_introductioncoursecompletionandevaluation.pdf">
+      <span class="t">Introduction, course completion and evaluation</span>
+      <span class="d">What the course covers and how it is completed and evaluated.</span>
+      <span class="m"><span class="tag">pdf</span></span>
+    </a>
+    <div class="card plain">
+      <span class="t">Part&nbsp;1 as a single unit</span>
+      <span class="d">All four chapters in one Mathematica notebook or in one PDF file.</span>
+      <div class="links">
+        <span class="row"><span class="lab">Part&nbsp;1</span><a href="https://algebra.fi/keranen/Cryptography2024/IntroductionToCryptography_Part1.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/IntroductionToCryptography_Part1.pdf">pdf</a></span>
+      </div>
+    </div>
+    <a class="card" href="https://www.wolfram.com/player/">
+      <span class="t">Wolfram Player</span>
+      <span class="d">A separate program is required to read the nb files; here is the free Wolfram Player.</span>
+      <span class="m"><span class="tag">website</span></span>
+    </a>
+    <a class="card" href="https://jteeriaho.github.io/cryptolectures/">
+      <span class="t">Introduction to Cryptography – Part&nbsp;2</span>
+      <span class="d">The continuation of the course.</span>
+      <span class="m"><span class="tag">website</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="chapters">
+  <h2>Chapters 1–4</h2>
+  <p class="lede">The entire content of Part&nbsp;1 as separate nb and pdf files, with the exercises of each chapter.</p>
+  <div class="grid wide">
+    <div class="card plain chapter">
+      <div class="head"><span class="num">1</span><span class="t">Integers and Division</span></div>
+      <ol>
+        <li><span class="sn">1.1</span><span>Factorisation</span></li>
+        <li><span class="sn">1.2</span><span>Division Algorithm</span></li>
+        <li><span class="sn">1.3</span><span>Primes</span></li>
+        <li><span class="sn">1.4</span><span>Greatest Common Divisor and Least Common Multiple</span></li>
+        <li><span class="sn">1.5</span><span>Fundamental Theorem of Arithmetic</span></li>
+      </ol>
+      <div class="links">
+        <span class="row"><span class="lab">Chapter 1</span><a href="https://algebra.fi/keranen/Cryptography2024/cryptography_1integersanddivision.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/cryptography_1integersanddivision.pdf">pdf</a></span>
+        <span class="row"><span class="lab">Exercises 1–10</span><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1_1integersanddivision.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1_1integersanddivision.pdf">pdf</a></span>
+      </div>
+    </div>
+    <div class="card plain chapter">
+      <div class="head"><span class="num">2</span><span class="t">Euclidean Algorithm</span></div>
+      <ol>
+        <li><span class="sn">2.1</span><span>An Efficient Way of Computing the Greatest Common Divisor</span></li>
+        <li><span class="sn">2.2</span><span>Linear Combination with Integer Coefficients, gcd(<i>a</i>,&nbsp;<i>b</i>)&nbsp;=&nbsp;<i>ua</i>&nbsp;+&nbsp;<i>vb</i></span></li>
+        <li><span class="sn">2.3</span><span>Complexity of Euclidean Algorithm</span></li>
+      </ol>
+      <div class="links">
+        <span class="row"><span class="lab">Chapter 2</span><a href="https://algebra.fi/keranen/Cryptography2024/cryptography_2euclideanalgorithm.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/cryptography_2euclideanalgorithm.pdf">pdf</a></span>
+        <span class="row"><span class="lab">Exercises 11–12, 12*</span><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1_2euclideanalgorithm.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1_2euclideanalgorithm.pdf">pdf</a></span>
+      </div>
+    </div>
+    <div class="card plain chapter">
+      <div class="head"><span class="num">3</span><span class="t">Congruences</span></div>
+      <ol>
+        <li><span class="sn">3.1</span><span>Remainder and Congruence</span></li>
+        <li><span class="sn">3.2</span><span>Residue Class Modulo&nbsp;<i>m</i></span></li>
+        <li><span class="sn">3.3</span><span>Complete Residue System Modulo&nbsp;<i>m</i></span></li>
+        <li><span class="sn">3.4</span><span>Computational Rules for Congruences</span></li>
+      </ol>
+      <div class="links">
+        <span class="row"><span class="lab">Chapter 3</span><a href="https://algebra.fi/keranen/Cryptography2024/cryptography_3congruences.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/cryptography_3congruences.pdf">pdf</a></span>
+        <span class="row"><span class="lab">Exercises 13–23, 22*</span><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1_3congruences.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1_3congruences.pdf">pdf</a></span>
+      </div>
+    </div>
+    <div class="card plain chapter">
+      <div class="head"><span class="num">4</span><span class="t">Euler's and Fermat's Theorems</span></div>
+      <ol>
+        <li><span class="sn">4.1</span><span>Coprime Residue Class (System) and Euler's Totient &#966;-Function</span></li>
+        <li><span class="sn">4.2</span><span>Reduced Residue System Modulo&nbsp;<i>m</i></span></li>
+        <li><span class="sn">4.3</span><span>Euler's and Fermat's Theorems</span></li>
+        <li><span class="sn">4.4</span><span>Euler's Totient Function and Preservation of Multiplication</span></li>
+        <li><span class="sn">4.5</span><span>Quick Computation of Big Powers: Euler's Theorem and Method of Consecutive Squarings</span></li>
+      </ol>
+      <div class="links">
+        <span class="row"><span class="lab">Chapter 4</span><a href="https://algebra.fi/keranen/Cryptography2024/cryptography_4eulerandfermattheorems.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/cryptography_4eulerandfermattheorems.pdf">pdf</a></span>
+        <span class="row"><span class="lab">Exercises 24–30, 30*</span><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1_4eulerandfermattheorems.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1_4eulerandfermattheorems.pdf">pdf</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="exercises">
+  <h2>Exercises &amp; literature</h2>
+  <div class="grid">
+    <div class="card plain">
+      <span class="t">All exercises for Chapters 1–4</span>
+      <span class="d">A summary of exercises 1–30 and the additional tasks 12*, 22* and 30*.</span>
+      <div class="links">
+        <span class="row"><span class="lab">Exercises 1–30</span><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1.nb">nb</a><a href="https://algebra.fi/keranen/Cryptography2024/exercises_part1.pdf">pdf</a></span>
+      </div>
+    </div>
+    <a class="card" href="https://algebra.fi/keranen/Cryptography2024/Salausmenetelmat_Osa1_Kirjallisuutta.pdf">
+      <span class="t">Literature of Cryptography Part&nbsp;1</span>
+      <span class="d">References for the first part of the course.</span>
+      <span class="m"><span class="tag">pdf</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="appendices">
+  <h2>Appendices to Part&nbsp;1</h2>
+  <div class="grid">
+    <div class="card plain">
+      <span class="t">Mathematical induction</span>
+      <span class="d">The principle of mathematical induction, exercises, and some solutions.</span>
+      <div class="links">
+        <span class="row"><span class="lab">Principle</span><a href="https://algebra.fi/keranen/Cryptography2024/01_PrincipleOfMathematicalInduction.pdf">pdf</a></span>
+        <span class="row"><span class="lab">Exercises</span><a href="https://algebra.fi/keranen/Cryptography2024/02_ExercisesOnMathematicalInduction.pdf">pdf</a></span>
+        <span class="row"><span class="lab">Some solutions</span><a href="https://algebra.fi/keranen/Cryptography2024/03_SomeSolutionsForExercisesOnMathematicalInduction.pdf">pdf</a></span>
+      </div>
+    </div>
+    <div class="card plain">
+      <span class="t">Groups</span>
+      <span class="d">A short summary about groups, exercises on groups, and some solutions.</span>
+      <div class="links">
+        <span class="row"><span class="lab">Short summary</span><a href="https://algebra.fi/keranen/Cryptography2024/04_ShortSummaryAboutGroups.pdf">pdf</a></span>
+        <span class="row"><span class="lab">Exercises</span><a href="https://algebra.fi/keranen/Cryptography2024/05_ExercisesOnGroups.pdf">pdf</a></span>
+        <span class="row"><span class="lab">Some solutions</span><a href="https://algebra.fi/keranen/Cryptography2024/06_SomeSolutionsForExercisesOnGroups.pdf">pdf</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <h2>Videos on group theory and abstract algebra</h2>
+  <p class="lede">There are still many more videos on group theory available from All Angles.</p>
+  <div class="grid">
+    <a class="card" href="https://www.youtube.com/watch?v=dYN8Q4Ms5U4">
+      <span class="t">Monoids</span>
+      <span class="d">All Angles: Group theory, episode&nbsp;1 of a video series.</span>
+      <span class="m"><span class="tag">video</span><span>All Angles</span></span>
+    </a>
+    <a class="card" href="https://www.youtube.com/watch?v=pf7PNx8y1zA">
+      <span class="t">Groups, symmetries, Cayley tables and graphs</span>
+      <span class="d">All Angles: Group theory, episode&nbsp;2.</span>
+      <span class="m"><span class="tag">video</span><span>All Angles</span></span>
+    </a>
+    <a class="card" href="https://www.youtube.com/watch?v=nVYPFXJB43E">
+      <span class="t">Permutations, Latin squares, number systems</span>
+      <span class="d">All Angles: Group theory, episode&nbsp;3.</span>
+      <span class="m"><span class="tag">video</span><span>All Angles</span></span>
+    </a>
+    <a class="card" href="https://www.youtube.com/playlist?list=PLi01XoE8jYoi3SgnnGorR_XOW3IcK-TP6">
+      <span class="t">Abstract Algebra</span>
+      <span class="d">Socratica: excellent videos about abstract algebra (groups, rings, fields, and modules).</span>
+      <span class="m"><span class="tag">playlist</span><span>Socratica</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="pqc">
+  <h2>Quantum computers and post-quantum cryptography</h2>
+  <div class="grid">
+    <a class="card" href="https://www.infosecurity-magazine.com/news/nist-post-quantum-cryptography/">
+      <span class="t">Preparing for Q-Day</span>
+      <span class="d">NIST and post-quantum cryptography.</span>
+      <span class="m"><span class="tag">website</span><span>Infosecurity Magazine</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="riemann">
+  <h2>What does the Riemann hypothesis mean?</h2>
+  <p class="lede">Why is the seemingly random distribution of <i>prime numbers</i> intimately connected to the zeros of a strange function in the complex plane? The major breakthrough came on 20 November 2026, when Levent Alpöge announced a formal proof developed using the AI model Claude. Note: the proof has not yet been reviewed by the scientific community.</p>
+  <div class="grid">
+    <a class="card" href="https://www.youtube.com/watch?v=yCZgKep5iBc">
+      <span class="t">What Does the Riemann Hypothesis ACTUALLY Mean?</span>
+      <span class="m"><span class="tag">video</span></span>
+    </a>
+    <a class="card" href="https://www.youtube.com/watch?v=oFX1JteHx5E">
+      <span class="t">So, What Exactly Is the Riemann Hypothesis? And How Was It Solved?</span>
+      <span class="m"><span class="tag">video</span><span>Man-Shi</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="history">
+  <h2>Some history</h2>
+  <div class="grid">
+    <a class="card" href="https://www.amazon.com/Alan-Turing-Enigma-Andrew-Hodges-ebook/dp/B009H4ZB3G/ref=sr_1_1?crid=137QCZGAQ2WXQ&amp;keywords=andrew+hodges+alan+turing+the+enigma&amp;qid=1703010790&amp;sprefix=andrew+hodges%2Caps%2C194&amp;sr=8-1">
+      <span class="t">Alan Turing: The Enigma</span>
+      <span class="d">The biography by Andrew Hodges.</span>
+      <span class="m"><span class="tag">book</span></span>
+    </a>
+    <a class="card" href="https://www.amazon.com/s?k=Joe+Rochefort%27s+War&amp;crid=2O2GP9RUKNXIN&amp;sprefix=joe+rochefort%27s+war%2Caps%2C234&amp;ref=nb_sb_noss_1">
+      <span class="t">Joe Rochefort's War: The Odyssey of the Codebreaker …</span>
+      <span class="m"><span class="tag">book</span></span>
+    </a>
+    <a class="card" href="https://youtu.be/OuEHcJ7CCzg">
+      <span class="t">Bletchley Park Tour</span>
+      <span class="m"><span class="tag">video</span></span>
+    </a>
+    <a class="card" href="https://www.youtube.com/watch?v=XGqbieVcjPU">
+      <span class="t">Alan Turing: The Scientist Who Saved The Allies</span>
+      <span class="m"><span class="tag">video</span></span>
+    </a>
+  </div>
+</section>
+
+<section id="fi" lang="fi">
+  <h2>Materiaalit suomeksi</h2>
+  <div class="grid">
+    <a class="card" href="https://algebra.fi/keranen/salausmenetelmat2019/osa1.html">
+      <span class="t">Salausmenetelmät osa&nbsp;1</span>
+      <span class="d">Kurssin ensimmäisen osan materiaalit suomeksi.</span>
+      <span class="m"><span class="tag">website</span><span>suomeksi</span></span>
+    </a>
+  </div>
+</section>
+
+<p id="none" class="empty hidden">No links match the filter.</p>
+
+<footer>
+  <p>© Veikko Keränen, Jouko Teeriaho, Lapland UAS</p>
+</footer>
+
+</div>
+<script>
+(function () {
+  const q = document.getElementById('q'), cards = [...document.querySelectorAll('.card')],
+        secs = [...document.querySelectorAll('section')], count = document.getElementById('count'),
+        none = document.getElementById('none');
+  const total = cards.length;
+  function apply() {
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const c of cards) {
+      const txt = (c.textContent + ' ' + (c.getAttribute('href') || '')).toLowerCase();
+      const ok = words.every(w => txt.includes(w));
+      c.classList.toggle('hidden', !ok); if (ok) shown++;
+    }
+    for (const s of secs) s.classList.toggle('hidden', !s.querySelector('.card:not(.hidden)'));
+    none.classList.toggle('hidden', shown > 0);
+    count.textContent = words.length ? shown + ' of ' + total : total + ' entries';
+  }
+  q.addEventListener('input', apply); apply();
+})();
+</script>
+<!-- Visit counter: GoatCounter (no cookies, no personal data), site vjk.goatcounter.com -->
+<script data-goatcounter="https://vjk.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
