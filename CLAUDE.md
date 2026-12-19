@@ -8,6 +8,9 @@
 - Write indices as subscripts.
 - Byline: "V. Keränen", the date, and "Computations and drawings with Claude Code".
 - File names of pages and notes have no spaces, so links stay readable (no %20). Join words with underscores or CamelCase, e.g. From_h8_and_h6_to_ternary_aa2f_words-anEigenvalueObstructionAndImageWordSearches.html.
+- Write the names of morphisms and substitutions with subscripts in running text: g<sub>85</sub>, g<sub>98</sub>, g<sub>109</sub>, σ<sub>109</sub> (but not in file names, links or HTML attributes).
+- Write the letters of words in lower case (a, b, c, d), also when describing work from other fields that uses capital letters (e.g. laser pulses A and B in physics); say so once where it matters. Keep capital letters only for established alphabets such as the nucleotides A, C, G, T and U.
+- Do not state as fact what is only supported by experiments: say "in all our experiments", "so far" or "as far as we know", and say when there is no proof.
 - Whenever the index page StructuresGraphicsMusic.html is changed, set the date in its byline ("Updated 5 December 2026") to the date of the change.
 
 <!-- gitnexus:start -->
